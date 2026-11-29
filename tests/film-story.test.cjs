@@ -32,9 +32,11 @@ test('film chapter buttons match the video chapter track', () => {
   const starts = [...read('media/stella-introduction-chapters.vtt').matchAll(/^(\d+):(\d+):(\d+\.\d+) -->/gm)]
     .map(match => Number(match[1]) * 3600 + Number(match[2]) * 60 + Number(match[3]));
   assert.deepEqual(buttons, starts);
-  const categories = [...read('watch.html').matchAll(/data-seek="([\d.]+)" data-analytics-chapter="([\d]+)"/g)]
+  const categories = [...read('watch.html').matchAll(/data-seek="([\d.]+)" data-analytics-chapter="([a-z-]+)"/g)]
     .map(match => [Number(match[1]), match[2]]);
-  assert.deepEqual(categories, [[4, '01'], [11.5, '01'], [42.5, '06'], [46.5, '02']]);
+  assert.deepEqual(categories, [[0,'intro'],[4,'case-create'],[11.5,'case-timeline'],[14,'case-evidence'],
+    [18,'case-research'],[22,'case-citation'],[24.5,'report-export'],[31.5,'reminders'],
+    [38.5,'shortcuts'],[42.5,'workspace-ai'],[46.5,'auto-filing'],[57,'outro']]);
 });
 
 test('film excerpts and poster files come from the recorded source revision', () => {

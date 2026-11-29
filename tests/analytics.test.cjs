@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const source=fs.readFileSync(require('node:path').join(__dirname,'../docs/analytics-20261031.js'),'utf8');
-function setup({dnt=false,blocked=false,path="/stella-downloads/",hash="#updates",statuses=[],hostname='liu-zongjin.github.io'}={}){
+function setup({dnt=false,blocked=false,webdriver=false,embedded=false,path="/stella-downloads/",hash="#updates",statuses=[],hostname='liu-zongjin.github.io'}={}){
  let now=Date.now();class TestDate extends Date{static now(){return now;}}
  const calls=[],timers=[],handlers={},buttons={},saved=new Map(),session=new Map();
  const store=map=>({getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)});
@@ -9,9 +9,10 @@ function setup({dnt=false,blocked=false,path="/stella-downloads/",hash="#updates
  const chapterButtons=['00','01','02','03','04','05','06','07'].map(value=>({dataset:{seek:'1'},querySelector:()=>({textContent:value})}));
  const document={hidden:false,referrer:'https://www.google.com/search?q=private',getElementById:id=>id==='analytics-toggle'?button:{},querySelector:selector=>selector==='video#player'?player:null,querySelectorAll:selector=>selector==='.chapter[data-seek]'?chapterButtons:[],addEventListener:(name,fn)=>handlers[name]=fn};
  const window={document,doNotTrack:null,innerHeight:900,addEventListener(){}};
+ window.self=window;window.top=embedded?{}:window;
  if(blocked){Object.defineProperty(window,'localStorage',{get(){throw Error('blocked');}});Object.defineProperty(window,'sessionStorage',{get(){throw Error('blocked');}});}
  else{window.localStorage=store(saved);window.sessionStorage=store(session);}
- vm.runInNewContext(source,{setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout:()=>{},window,document,navigator:{doNotTrack:dnt?'1':'0'},location:{hash,pathname:path,hostname,href:'https://'+hostname+path+hash},crypto:require('node:crypto').webcrypto,fetch:async(url,options)=>{calls.push({url,...options,event:JSON.parse(options.body)});return {status:statuses.shift()||204};},AbortSignal,URL,Date:TestDate,Set,JSON});
+ vm.runInNewContext(source,{setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout:()=>{},window,document,navigator:{doNotTrack:dnt?'1':'0',webdriver},location:{hash,pathname:path,hostname,href:'https://'+hostname+path+(embedded?'?embedded=1':'')+hash},crypto:require('node:crypto').webcrypto,fetch:async(url,options)=>{calls.push({url,...options,event:JSON.parse(options.body)});return {status:statuses.shift()||204};},AbortSignal,URL,Date:TestDate,Set,JSON});
  const emit=targets=>handlers.click({target:{closest:selector=>targets[selector]||null}});
  const click=(href='https://github.com/liu-zongjin/stella-downloads/releases/download/v1/Stella-macOS-Intel-1.1.5.dmg',target='')=>{
    const anchor={href,dataset:{downloadTarget:target},hasAttribute:name=>name==='data-quark-download'&&!!target,closest:selector=>selector==='section[id]'?{id:'download'}:null};
@@ -31,6 +32,16 @@ test('local previews do not send production analytics, even after interactions',
   const state=setup({hostname});state.click();state.buttons.click();state.click();
   assert.equal(state.calls.length,0,hostname);assert.equal(state.saved.has('stella.website.visitor'),false);
  }
+});
+test('automated browsers do not create production visitor events',()=>{
+ const state=setup({webdriver:true});state.click();state.buttons.click();state.click();
+ assert.equal(state.calls.length,0);assert.equal(state.saved.has('stella.website.visitor'),false);
+});
+test('embedded installation guide does not add a pageview but retains real interactions',()=>{
+ const state=setup({path:'/stella-downloads/download.html',hash:'',embedded:true});
+ assert.equal(state.calls.length,0);
+ state.copy('mac');state.assistant('https://openai.com/codex/');
+ assert.deepEqual(state.calls.map(c=>[c.event.kind,c.event.detail]),[['copy','mac'],['assistant','codex']]);
 });
 test('pageview includes deep landing, only source hostname, no queries; download captures target',()=>{
  const state=setup();assert.equal(state.calls.length,1);assert.equal(state.calls[0].event.section,'updates');assert.equal(state.calls[0].event.referrer,'www.google.com');
@@ -74,8 +85,11 @@ test('video page records its own landing, one play per visit and chapter numbers
 });
 test('chapter telemetry uses an explicit compatible category instead of a timestamp',()=>{
  const state=setup({path:'/stella-downloads/watch.html',hash:''});
- state.chapter('02');state.chapter('');state.chapter('99');
- assert.deepEqual(state.calls.slice(1).map(c=>[c.event.kind,c.event.detail]),[['chapter','02']]);
+ state.chapter('02');state.chapter('case-timeline');state.chapter('');state.chapter('99');
+ assert.deepEqual(state.calls.slice(1).map(c=>[c.event.kind,c.event.detail]),[['chapter','02'],['chapter','case-timeline']]);
+ const html=fs.readFileSync(require('node:path').join(__dirname,'../docs/watch.html'),'utf8');
+ const chapters=[...html.matchAll(/<button class="chapter"[^>]*>/g)].map(match=>match[0]);
+ assert.equal(chapters.length,12);assert.ok(chapters.every(button=>/data-analytics-chapter="[a-z-]+"/.test(button)));
 });
 test('source install copies, platform tabs and assistant links are recorded as allowlisted interactions',()=>{
  const state=setup({path:'/stella-downloads/download.html',hash:''});
@@ -83,7 +97,7 @@ test('source install copies, platform tabs and assistant links are recorded as a
  state.tab('intel');state.tab('intel');state.tab('windows');
  state.assistant('https://www.workbuddy.cn/');state.assistant('https://openai.com/codex/');state.assistant('https://www.deepseek.com/harness/');state.assistant('https://www.trae.cn/');state.assistant('https://example.com/private');
  const interactions=state.calls.filter(c=>c.event.kind!=='pageview');
- assert.deepEqual(interactions.map(c=>[c.event.kind,c.event.detail]),[['copy','mac'],['copy','windows'],['tab','intel'],['tab','windows'],['assistant','workbuddy'],['assistant','deepseek'],['assistant','trae']]);
+ assert.deepEqual(interactions.map(c=>[c.event.kind,c.event.detail]),[['copy','mac'],['copy','windows'],['tab','intel'],['tab','windows'],['assistant','workbuddy'],['assistant','codex'],['assistant','deepseek'],['assistant','trae']]);
  assert.ok(interactions.every(c=>Object.keys(c.event).sort().join(',')===interactionKeys));
  assert.ok(!JSON.stringify(interactions).includes('private'));
 });

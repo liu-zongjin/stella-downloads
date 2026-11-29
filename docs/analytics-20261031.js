@@ -6,6 +6,9 @@ const sections=new Set(['home','cases','knowledge','office','updates','install',
 const path=location.pathname||new URL(location.href).pathname;
 const downloadGuide=/\/download\.html$/.test(path);
 const watchPage=/\/watch\.html$/.test(path);
+// The guide embedded in the homepage is part of that page, not another PV.
+// Its actual copy and assistant-link interactions are still recorded.
+const embeddedGuide=downloadGuide && window.top!==window.self && new URL(location.href).searchParams.get('embedded')==='1';
 const page=downloadGuide?'download-guide':watchPage?'watch':'home';
 const sectionName=id=>downloadGuide&&id==='download'?'download-guide':id;
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -18,7 +21,7 @@ const storageWrite=(store,key,value)=>{if(store)write(store,key,value);};
 const respectPrivacy=()=>navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true;
 let memoryOptout=false;
 const localPreview=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-const disabled=()=>localPreview||memoryOptout||respectPrivacy()||storageRead(local,'stella.website.optout')==='1';
+const disabled=()=>localPreview||navigator.webdriver===true||memoryOptout||respectPrivacy()||storageRead(local,'stella.website.optout')==='1';
 const toggle=document.getElementById('analytics-toggle'),note=document.getElementById('analytics-note');
 let visitor=storageRead(local,'stella.website.visitor'),sessionId='',last=0;
 let started=false,observer=null,pvSent=false;
@@ -69,7 +72,7 @@ function sendInteraction(kind,detail){
   enqueue({kind,page,detail});
 }
 function visibleSections(){
-  if(!observer || disabled() || document.hidden)return;
+  if(embeddedGuide || !observer || disabled() || document.hidden)return;
   for(const el of document.querySelectorAll('section[id],#platform-downloads')){
     if(!sections.has(el.id)||seen.has(el.id))continue;
     const rect=el.getBoundingClientRect();
@@ -79,15 +82,16 @@ function visibleSections(){
 function start(){
   if(disabled()||document.hidden)return;
   if(!UUID.test(visitor)){visitor=crypto.randomUUID();storageWrite(local,'stella.website.visitor',visitor);}
-  if(!pvSent){send('pageview',page==='home'?(location.hash.slice(1)||'home'):page);pvSent=true;}
+  if(!pvSent){if(!embeddedGuide)send('pageview',page==='home'?(location.hash.slice(1)||'home'):page);pvSent=true;}
   if(started){visibleSections();return;}started=true;
-  if('IntersectionObserver' in window){
+  if(!embeddedGuide && 'IntersectionObserver' in window){
     observer=new IntersectionObserver(entries=>{if(disabled()||document.hidden)return;for(const entry of entries){if(entry.isIntersecting&&!seen.has(entry.target.id)){seen.add(entry.target.id);send('section',entry.target.id);}}},{threshold:0});
     for(const el of document.querySelectorAll('section[id],#platform-downloads'))if(sections.has(el.id))observer.observe(el);
   }
 }
 // Only send identifiers accepted by the existing website analytics service.
-const assistantHosts=[['workbuddy.cn','workbuddy'],['deepseek.com','deepseek'],['doubao.com','doubao'],['qwenwork.cn','qwen'],['lingma.aliyun.com','lingma'],['trae.cn','trae']];
+const assistantHosts=[['workbuddy.cn','workbuddy'],['openai.com','codex'],['deepseek.com','deepseek'],['doubao.com','doubao'],['qwenwork.cn','qwen'],['lingma.aliyun.com','lingma'],['trae.cn','trae']];
+const chapterIds=new Set(['00','01','02','03','04','05','06','07','intro','case-create','case-timeline','case-evidence','case-research','case-citation','report-export','reminders','shortcuts','workspace-ai','auto-filing','outro']);
 function assistantName(anchor){
   let host='';try{host=new URL(anchor.href,location.href).hostname.toLowerCase();}catch{return '';}
   const match=assistantHosts.find(([domain])=>host===domain||host.endsWith('.'+domain));
@@ -112,10 +116,9 @@ document.addEventListener('click',event=>{
   }
   const chapter=event.target.closest?.('.chapter[data-seek]');
   if(chapter&&watchPage){
-    // The current film uses timestamps as visible labels. Send a legacy category
-    // only where its meaning still matches the dashboard's existing labels.
+    // Public chapter identifiers distinguish the current film from legacy IDs.
     const value=chapter.dataset.analyticsChapter||'';
-    if(/^0[0-7]$/.test(value))sendInteraction('chapter',value);
+    if(chapterIds.has(value))sendInteraction('chapter',value);
   }
   const chip=event.target.closest?.('.source-chips a[href]');
   if(chip){const name=assistantName(chip);if(name)sendInteraction('assistant',name);}
