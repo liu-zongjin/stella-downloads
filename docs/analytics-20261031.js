@@ -20,8 +20,10 @@ const storageRead=(store,key)=>store?read(store,key):null;
 const storageWrite=(store,key,value)=>{if(store)write(store,key,value);};
 const respectPrivacy=()=>navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true;
 let memoryOptout=false;
-const localPreview=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-const disabled=()=>localPreview||navigator.webdriver===true||memoryOptout||respectPrivacy()||storageRead(local,'stella.website.optout')==='1';
+// The receiver only accepts the official origin. Preview, file and private-LAN
+// pages should not send rejected requests to the production endpoint either.
+const productionSite=new URL(location.href).origin==='https://liu-zongjin.github.io';
+const disabled=()=>!productionSite||navigator.webdriver===true||memoryOptout||respectPrivacy()||storageRead(local,'stella.website.optout')==='1';
 const toggle=document.getElementById('analytics-toggle'),note=document.getElementById('analytics-note');
 let visitor=storageRead(local,'stella.website.visitor'),sessionId='',last=0;
 let started=false,observer=null,pvSent=false;

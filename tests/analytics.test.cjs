@@ -28,7 +28,7 @@ function setup({dnt=false,blocked=false,webdriver=false,embedded=false,path="/st
 }
 const interactionKeys='detail,event_id,kind,page,session_id,visitor_id';
 test('local previews do not send production analytics, even after interactions',()=>{
- for(const hostname of ['localhost','127.0.0.1','[::1]']){
+ for(const hostname of ['localhost','127.0.0.1','[::1]','192.168.1.20','preview.example.test']){
   const state=setup({hostname});state.click();state.buttons.click();state.click();
   assert.equal(state.calls.length,0,hostname);assert.equal(state.saved.has('stella.website.visitor'),false);
  }
