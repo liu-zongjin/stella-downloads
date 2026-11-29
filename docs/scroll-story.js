@@ -36,7 +36,8 @@
       const figure = section.querySelector('.story-figure');
       const art = figure.querySelector('.story-art').cloneNode(true);
       const image = art.querySelector('img');
-      const url = image?.getAttribute('src');
+      const video = art.querySelector('video[data-src]');
+      const url = image?.getAttribute('src') || video?.dataset.src;
       const viewport = image ? document.createElement('div') : null;
       const blueprint = figure.querySelector('template[data-story-detail]');
       const detail = blueprint ? document.createElement('div') : null;
@@ -74,7 +75,7 @@
       });
 
       return {
-        section, art, image, url, detail, assets, delivery,
+        section, art, image, video, url, detail, assets, delivery,
         detailNote: blueprint?.dataset.note,
         note: figure.querySelector('.story-figure-note')?.textContent,
         steps: [...art.querySelectorAll('.story-flow li')],
@@ -97,15 +98,17 @@
     current.step = -1;
     if (current.delivery) current.delivery.current = -1;
 
-    scenes.forEach(({ art, segment, section }, i) => {
+    scenes.forEach(({ art, segment, section, video }, i) => {
       art.classList.toggle('is-current', i === index);
       if (i !== index) section.classList.remove('is-current');
+      if (video && i !== index) video.pause();
       segment.classList.toggle('is-past', i < index);
       segment.classList.toggle('is-current', i === index);
     });
 
+    const chapter = ({ 'case-more': 'cases', delivery: 'messages', fada: 'knowledge', tour: 'knowledge' })[current.chapter] || current.chapter;
     links.forEach(link => {
-      if (link.hash === '#' + current.chapter) link.setAttribute('aria-current', 'location');
+      if (link.hash === '#' + chapter) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
 
@@ -114,8 +117,13 @@
     note.textContent = current.note || '继续滚动，查看流程的下一步。';
     current.art.classList.remove('is-detail');
     view.hidden = !current.detail;
-    original.hidden = !current.image;
-    if (current.url) original.href = current.url;
+    original.hidden = !current.url;
+    if (current.url) {
+      original.href = current.url;
+      original.textContent = current.video ? '打开演示' : '查看原图';
+      original.setAttribute('aria-label', current.video ? '打开演示视频（新标签页）' : '查看原图（新标签页）');
+    }
+    if (current.video && inView && !document.hidden) playVideo(current.video);
 
     // Only the current screenshot and its immediate neighbors are needed.
     scenes.slice(Math.max(0, index - 1), index + 2).forEach(({ assets }) => {
@@ -125,6 +133,12 @@
         img.src = src;
       });
     });
+  }
+
+  function playVideo(video) {
+    if (!video || !canPin.matches || document.hidden) return;
+    if (!video.src) video.src = video.dataset.src;
+    video.play().catch(() => { /* A poster remains visible when autoplay is unavailable. */ });
   }
 
   function renderDetail(scene, progress) {
@@ -255,6 +269,10 @@
 
   const visibility = new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting;
+    if (active >= 0 && scenes?.[active]?.video) {
+      if (inView) playVideo(scenes[active].video);
+      else scenes[active].video.pause();
+    }
     queueUpdate();
   }, { rootMargin: '120px 0px' });
 
@@ -276,6 +294,7 @@
 
     if (!canPin.matches) {
       visibility.disconnect();
+      scenes?.forEach(({ video }) => video?.pause());
       addInlineDetails();
       inView = false;
       links.forEach(link => link.removeAttribute('aria-current'));
@@ -296,6 +315,11 @@
   window.addEventListener('scroll', queueUpdate, { passive: true });
   window.addEventListener('resize', measureNavigation);
   window.addEventListener('pageshow', queueUpdate);
+  document.addEventListener('visibilitychange', () => {
+    if (active < 0 || !scenes?.[active]?.video) return;
+    if (document.hidden) scenes[active].video.pause();
+    else if (inView) playVideo(scenes[active].video);
+  });
   if ('ResizeObserver' in window) {
     new ResizeObserver(measureNavigation).observe(intro);
   }

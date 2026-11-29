@@ -17,7 +17,8 @@ const storageRead=(store,key)=>store?read(store,key):null;
 const storageWrite=(store,key,value)=>{if(store)write(store,key,value);};
 const respectPrivacy=()=>navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true;
 let memoryOptout=false;
-const disabled=()=>memoryOptout||respectPrivacy()||storageRead(local,'stella.website.optout')==='1';
+const localPreview=['localhost','127.0.0.1','[::1]'].includes(location.hostname);
+const disabled=()=>localPreview||memoryOptout||respectPrivacy()||storageRead(local,'stella.website.optout')==='1';
 const toggle=document.getElementById('analytics-toggle'),note=document.getElementById('analytics-note');
 let visitor=storageRead(local,'stella.website.visitor'),sessionId='',last=0;
 let started=false,observer=null,pvSent=false;
@@ -85,6 +86,7 @@ function start(){
     for(const el of document.querySelectorAll('section[id],#platform-downloads'))if(sections.has(el.id))observer.observe(el);
   }
 }
+// Only send identifiers accepted by the existing website analytics service.
 const assistantHosts=[['workbuddy.cn','workbuddy'],['deepseek.com','deepseek'],['doubao.com','doubao'],['qwenwork.cn','qwen'],['lingma.aliyun.com','lingma'],['trae.cn','trae']];
 function assistantName(anchor){
   let host='';try{host=new URL(anchor.href,location.href).hostname.toLowerCase();}catch{return '';}
@@ -110,7 +112,9 @@ document.addEventListener('click',event=>{
   }
   const chapter=event.target.closest?.('.chapter[data-seek]');
   if(chapter&&watchPage){
-    const value=(chapter.querySelector('span')?.textContent||'').trim();
+    // The current film uses timestamps as visible labels. Send a legacy category
+    // only where its meaning still matches the dashboard's existing labels.
+    const value=chapter.dataset.analyticsChapter||'';
     if(/^0[0-7]$/.test(value))sendInteraction('chapter',value);
   }
   const chip=event.target.closest?.('.source-chips a[href]');

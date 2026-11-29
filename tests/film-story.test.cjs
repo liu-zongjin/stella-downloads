@@ -1,0 +1,71 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+
+const docs = path.join(__dirname, '..', 'docs');
+const read = name => fs.readFileSync(path.join(docs, name), 'utf8');
+const home = read('index.html');
+
+test('homepage overview alternates images and video for the six requested functions', () => {
+  const markup = home.match(/<div class="hero-slides"[\s\S]*?<\/div>/)?.[0];
+  assert.ok(markup);
+  const slides = [...markup.matchAll(/<(img|video) class="hero-slide[^>]*data-label="([^"]+)"[^>]*>/g)];
+  assert.deepEqual(slides.map(m => m[1]), ['img', 'video', 'img', 'video', 'img', 'video']);
+  assert.deepEqual(slides.map(m => m[2]), ['案件工作台', '案件事实时间轴', '案件管理', '一张网自动立案', 'WorkBuddy 连接器', 'AI 增强 · 案件研究']);
+  assert.ok(!home.includes('data-hero-count'));
+});
+
+test('each film excerpt appears once in the main narrative and older capabilities remain', () => {
+  const narrative = home.match(/<div class="story-track">([\s\S]*?)<section class="inline-install/)?.[1];
+  assert.ok(narrative);
+  const films = [...narrative.matchAll(/<video[^>]+data-src="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(new Set(films).size, films.length);
+  for (const id of ['cases', 'case-research', 'messages', 'delivery', 'workflow', 'filing', 'case-more', 'knowledge', 'fada', 'office', 'tour', 'install', 'updates', 'questions', 'download']) {
+    assert.ok(home.includes(`id="${id}"`), `missing section ${id}`);
+  }
+});
+
+test('film chapter buttons match the video chapter track', () => {
+  const buttons = [...read('watch.html').matchAll(/data-seek="([\d.]+)"/g)].map(match => Number(match[1]));
+  const starts = [...read('media/stella-introduction-chapters.vtt').matchAll(/^(\d+):(\d+):(\d+\.\d+) -->/gm)]
+    .map(match => Number(match[1]) * 3600 + Number(match[2]) * 60 + Number(match[3]));
+  assert.deepEqual(buttons, starts);
+  const categories = [...read('watch.html').matchAll(/data-seek="([\d.]+)" data-analytics-chapter="([\d]+)"/g)]
+    .map(match => [Number(match[1]), match[2]]);
+  assert.deepEqual(categories, [[4, '01'], [11.5, '01'], [42.5, '06'], [46.5, '02']]);
+});
+
+test('film excerpts and poster files come from the recorded source revision', () => {
+  const manifest = JSON.parse(read('media/story-20261129/manifest.json'));
+  const film = fs.readFileSync(path.join(docs, 'media', manifest.source));
+  assert.equal(crypto.createHash('sha256').update(film).digest('hex'), manifest.source_sha256);
+  for (const { name } of manifest.clips) {
+    for (const ext of ['mp4', 'webp']) assert.ok(fs.existsSync(path.join(docs, 'media', 'story-20261129', `${name}.${ext}`)));
+  }
+});
+
+test('installation walkthrough preserves the real platform prompts and identifies its example', () => {
+  const guide = read('download.html');
+  const walkthrough = read('install-walkthrough.js');
+  for (const platform of ['mac', 'windows']) {
+    assert.ok(guide.includes(`id="source-prompt-${platform}"`));
+    assert.ok(guide.includes(`data-copy-prompt="source-prompt-${platform}"`));
+  }
+  for (const assistant of ['workbuddy.cn', 'doubao.com', 'qwenwork.cn', 'openai.com/codex']) {
+    assert.ok(guide.includes(assistant), `missing assistant link ${assistant}`);
+  }
+  assert.ok(walkthrough.includes('演示画面 · 实际安装指令可在下方复制'));
+  assert.ok(walkthrough.includes('aria-label="安装演示步骤"'));
+});
+
+test('update log includes the public source history and distinguishes unreleased entries', () => {
+  const updates = home.match(/<section class="updates-section wrap"[\s\S]*?<section class="faq-section/)?.[0];
+  assert.ok(updates);
+  assert.ok(updates.includes('https://github.com/liu-zongjin/apex-legal-os/blob/main/CHANGELOG.md'));
+  const dates = [...updates.matchAll(/class="update-date">([^<]+)</g)].map(match => match[1]);
+  assert.deepEqual(dates.slice(0, 4), ['2026-11-29', '2026-11-28', '2026-11-27', '2026-11-26']);
+  assert.equal((updates.match(/class="update-badge">待发布/g) || []).length, 2);
+  assert.ok(dates.includes('2026-11-17'));
+});

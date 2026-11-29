@@ -1,0 +1,61 @@
+{
+  "source": "stella-introduction-20261129.mp4",
+  "source_sha256": "ccf23c8de977d0651affb717b25080b28792e13e2b5ddfa65289c57ce84e35f2",
+  "clips": [
+    {
+      "name": "case-intake",
+      "start_seconds": 4.05,
+      "duration_seconds": 7.25
+    },
+    {
+      "name": "case-timeline",
+      "start_seconds": 11.75,
+      "duration_seconds": 2.2
+    },
+    {
+      "name": "case-evidence",
+      "start_seconds": 14.05,
+      "duration_seconds": 2.35
+    },
+    {
+      "name": "case-research",
+      "start_seconds": 18.05,
+      "duration_seconds": 3.95
+    },
+    {
+      "name": "hero-ai-answer",
+      "start_seconds": 20.65,
+      "duration_seconds": 2.8
+    },
+    {
+      "name": "case-source",
+      "start_seconds": 22.05,
+      "duration_seconds": 2.35
+    },
+    {
+      "name": "case-report",
+      "start_seconds": 24.55,
+      "duration_seconds": 6.85
+    },
+    {
+      "name": "judicial-sms",
+      "start_seconds": 31.65,
+      "duration_seconds": 6.7
+    },
+    {
+      "name": "shortcut",
+      "start_seconds": 38.55,
+      "duration_seconds": 3.8
+    },
+    {
+      "name": "workspace-agent",
+      "start_seconds": 42.55,
+      "duration_seconds": 3.8
+    },
+    {
+      "name": "online-filing",
+      "start_seconds": 46.6,
+      "duration_seconds": 10.15
+    }
+  ]
+}

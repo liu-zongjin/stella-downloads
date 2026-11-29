@@ -1,12 +1,12 @@
 {
-  "source_sha256": "1bce67d513598299431e1d7405d3cf3ef594c98127ca8badc3c7f96d2e40eae2",
-  "web_sha256": "1bce67d513598299431e1d7405d3cf3ef594c98127ca8badc3c7f96d2e40eae2",
+  "source_sha256": "ccf23c8de977d0651affb717b25080b28792e13e2b5ddfa65289c57ce84e35f2",
+  "web_sha256": "ccf23c8de977d0651affb717b25080b28792e13e2b5ddfa65289c57ce84e35f2",
   "duration_seconds": 60,
   "width": 2560,
   "height": 1440,
   "fps": 60,
   "codec": "H.264 / AAC",
-  "web_bytes": 40600259,
+  "web_bytes": 40799145,
   "page": "https://liu-zongjin.github.io/stella-downloads/watch.html",
-  "video": "https://liu-zongjin.github.io/stella-downloads/media/stella-introduction-20261126.mp4"
+  "video": "https://liu-zongjin.github.io/stella-downloads/media/stella-introduction-20261129.mp4"
 }

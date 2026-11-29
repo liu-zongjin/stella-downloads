@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f6f2">
   <meta name="description" content="Stella 法律操作系统。将知识、案件、文书与 AI 工具放进一个本地工作空间。了解并安装 Stella。">
-  <title>Stella · 让案件与知识，连成工作流</title>
+  <title>Stella · 让法律工作有条理地发生</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles-20261019-2.css">
   <link rel="stylesheet" href="navigation-20261019.css?v=2">
-  <script src="analytics-20261031.js?v=20261112" defer></script>
+  <script src="analytics-20261031.js?v=20261129" defer></script>
   <script src="site.js?v=20261019-motion2" defer></script>
 
   <link rel="stylesheet" href="downloads-20261021.css?v=offline1">
@@ -19,49 +19,62 @@
 <link rel="stylesheet" href="typography-20261104.css">
 <link rel="stylesheet" href="scroll-story.css?v=20261126">
 <link rel="stylesheet" href="delivery-story.css?v=5">
-<script src="scroll-story.js?v=20261126" defer></script>
+<script src="scroll-story.js?v=20261129" defer></script>
 <link rel="stylesheet" href="home-workbench-story.css?v=20261126">
 <script defer src="scroll-preview.js?v=2"></script>
 <script src="home-workbench-story.js?v=20261126" defer></script>
 <link rel="stylesheet" href="inline-install.css?v=20261111">
-<script defer src="inline-install.js?v=20261111"></script>
-<link rel="stylesheet" href="install-walkthrough.css?v=1">
-<script defer src="install-walkthrough.js?v=scroll-2"></script>
+<script defer src="inline-install.js?v=20261129"></script>
+<link rel="stylesheet" href="install-walkthrough.css?v=2">
+<script defer src="install-walkthrough.js?v=scroll-3"></script>
+<link rel="stylesheet" href="film-story-20261129.css">
+<script defer src="film-story-20261129.js"></script>
+<script defer src="hero-carousel-20261129.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至主要内容</a>
 <header class="site-header">
 <div class="header-inner">
   <a class="wordmark" href="#" aria-label="Stella 首页"><img src="assets/stella-brand.svg" alt="Stella 法律操作系统" width="990" height="378" style="height:auto;object-fit:contain"></a>
-  <nav aria-label="主导航"><a href="#cases">案件管理</a><a href="#knowledge">知识与阅读</a><a href="#office">邮箱与发票</a><a href="#tour">研究与工具</a><a href="#install">安装指引</a><a href="#updates">更新日志</a></nav>
-  <a class="header-download" href="#install">下载 Stella <span aria-hidden="true">↗</span></a>
+  <nav aria-label="主导航"><a href="#cases">案件中台</a><a href="#messages">司法短信</a><a href="#filing">自动立案</a><a href="#knowledge">知识与工具</a><a href="#office">邮箱与发票</a><a href="#install">安装指引</a></nav>
+  <a class="header-download" href="#install">安装 Stella</a>
 </div>
 </header>
 <main id="main">
-<section class="hero wrap">
+<section class="hero wrap" aria-labelledby="hero-title">
   <div class="hero-lead">
     <div class="hero-atmosphere" aria-hidden="true"><canvas></canvas></div>
-    <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> 法律人的本地工作空间 <span class="edition">公开体验版 · macOS</span></div>
-    <h1>让法律工作，<br><span class="hero-second">有条理地发生<span class="period">。</span></span></h1>
+    <p class="eyebrow hero-eyebrow">STELLA <span></span> 法律人的本地工作空间</p>
+    <h1 id="hero-title">让法律工作<br><span class="hero-second">有条理地发生<span class="period">。</span></span></h1>
     <div class="hero-bottom">
-      <p class="hero-description">在 Stella，你可以把法院短信归入对应案件，<br class="desktop-break">把文章和批注整理进知识库。查案情、找资料、处理邮件，<br class="desktop-break">都可以在同一个工作台完成。</p>
+      <p class="hero-description">从案件材料、事实梳理，到研究、文书与法院事务。<br>让常用的工作，在同一个空间里自然衔接。</p>
       <div class="hero-actions">
-        <a class="button primary" data-download href="#install">查看安装指引 <span aria-hidden="true">↗</span></a>
-        <a class="hero-film" href="watch.html">
-          <span class="hero-film-play" aria-hidden="true"></span>
-          <span class="hero-film-label">观看介绍片</span>
-          <span class="hero-film-duration">1 分钟</span>
-        </a>
+        <a class="button primary" href="#install">查看安装指引</a>
+        <a class="hero-film" href="watch.html"><span class="hero-film-play" aria-hidden="true"></span><span class="hero-film-label">观看一分钟介绍片</span></a>
         <p class="download-meta" data-device-note>Mac 与 Windows · 使用 AI 助手安装</p>
-        <a class="hero-ai-link" href="#install-instructions"><span>复制指令，让 AI 帮你安装</span><span aria-hidden="true">↗</span></a>
-        <div class="hero-quiet-links">
-          <a class="quiet-link" href="#delivery">一张网送达演示</a>
-          <a class="quiet-link" href="#product-story">浏览产品</a>
-        </div>
       </div>
     </div>
   </div>
-  <div class="workspace-showcase" id="workspace" data-workbench-story>
+  <figure class="hero-feature" data-hero-carousel aria-label="Stella 功能概览">
+    <div class="hero-showreel">
+      <div class="hero-slides" aria-hidden="true">
+        <img class="hero-slide is-active" src="assets/stella-workspace-case.webp" alt="" data-label="案件工作台">
+        <video class="hero-slide" data-carousel-src="media/story-20261129/case-timeline.mp4" data-start="0.1" poster="media/story-20261129/case-timeline.webp" data-label="案件事实时间轴" muted loop playsinline preload="none"></video>
+        <img class="hero-slide" src="assets/stella-cases-showcase.webp" alt="" data-label="案件管理">
+        <video class="hero-slide" data-carousel-src="media/story-20261129/online-filing.mp4" data-start="2.2" poster="media/story-20261129/online-filing.webp" data-label="一张网自动立案" muted loop playsinline preload="none"></video>
+        <img class="hero-slide" src="media/story-20261129/workspace-agent.webp" alt="" data-label="WorkBuddy 连接器">
+        <video class="hero-slide" data-carousel-src="media/story-20261129/hero-ai-answer.mp4" data-start="0.2" poster="media/story-20261129/hero-ai-answer.webp" data-label="AI 增强 · 案件研究" muted loop playsinline preload="none"></video>
+      </div>
+      <div class="hero-carousel-controls" role="group" aria-label="切换功能预览">
+        <button type="button" data-hero-prev aria-label="上一项">‹</button>
+        <button type="button" data-hero-next aria-label="下一项">›</button>
+        <button type="button" data-hero-toggle aria-label="暂停轮播">Ⅱ</button>
+      </div>
+    </div>
+  </figure>
+  <details class="workbench-extra">
+    <summary><span>探索案件与知识工作台</span><span aria-hidden="true">＋</span></summary>
+    <div class="workspace-showcase" id="workspace" data-workbench-story>
     <figure class="wb-pinned">
       <div class="wb-viewport">
         <div class="wb-window">
@@ -75,20 +88,22 @@
       <div class="wb-story-meter" aria-hidden="true"><i></i></div>
     </figure>
   </div>
+  </details>
 </section>
 <section class="scroll-story" id="product-story" aria-labelledby="story-title">
   <div class="wrap">
     <div class="story-intro-slot">
       <div class="story-intro">
         <div class="story-intro-inner">
-          <h2 id="story-title">产品导览</h2>
+          <h2 id="story-title">一项工作，接着下一项。</h2>
           <nav class="story-nav" aria-label="产品导览章节">
-            <a href="#delivery">一张网送达</a>
-            <a href="#cases">案件管理</a>
-            <a href="#knowledge">知识与阅读</a>
-            <a href="#fada">法答网</a>
+            <a href="#cases">案件中台</a>
+            <a href="#case-research">案件研究</a>
+            <a href="#messages">司法短信</a>
+            <a href="#workflow">工作台与协作</a>
+            <a href="#filing">自动立案</a>
+            <a href="#knowledge">知识与工具</a>
             <a href="#office">邮箱与发票</a>
-            <a href="#tour">研究与实务工具</a>
           </nav>
         </div>
       </div>
@@ -112,6 +127,171 @@
       </div>
 
       <div class="story-track">
+        <section id="cases" aria-label="案件中台">
+          <article class="story-scene film-scene" id="film-case-intake">
+            <div class="scene-copy">
+              <p class="story-kicker">案件中台</p>
+              <h3 id="cases-title">从材料开始，<br>建立案件。</h3>
+              <p>绑定已有文件夹，选择案件材料。Stella 辅助识别当事人、案由和案件信息，确认后进入同一个案件工作区。</p>
+              <p>材料留在本地，案件信息可以继续核对和修改。</p>
+            </div>
+            <figure class="story-figure">
+              <div class="story-art story-film">
+                <video data-inline-film data-src="media/story-20261129/case-intake.mp4" poster="media/story-20261129/case-intake.webp" muted loop playsinline preload="none" aria-label="从材料建立案件"></video>
+              </div>
+              <figcaption>从材料建立案件 <span>实机演示 · 虚构资料</span><small class="story-figure-note">绑定文件夹、选择材料、确认案件信息。</small></figcaption>
+            </figure>
+          </article>
+          <article class="story-scene film-scene" id="film-case-timeline">
+            <div class="scene-copy">
+              <p class="story-kicker">案件事实时间轴</p>
+              <h3>事实，沿时间展开。</h3>
+              <p>把不同材料中的事件放到一条时间轴上，按来源区分双方观点。向下浏览时，左侧日期目录随当前位置同步定位。</p>
+              <p>日期、事件和来源可继续筛选、复核。</p>
+            </div>
+            <figure class="story-figure">
+              <div class="story-art story-film">
+                <video data-inline-film data-src="media/story-20261129/case-timeline.mp4" poster="media/story-20261129/case-timeline.webp" muted loop playsinline preload="none" aria-label="案件事实时间轴"></video>
+              </div>
+              <figcaption>案件事实时间轴 <span>实机演示 · 虚构资料</span><small class="story-figure-note">滚动时间轴，左侧日期目录同步定位。</small></figcaption>
+            </figure>
+          </article>
+          <article class="story-scene film-scene" id="film-case-evidence">
+            <div class="scene-copy">
+              <p class="story-kicker">时间轴 · 核对案件材料</p>
+              <h3>从事件，<br>回到案件材料。</h3>
+              <p>从时间轴上的事件打开关联材料，查看对应段落和上下文。对需要确认的事件，可以继续复核。</p>
+            </div>
+            <figure class="story-figure">
+              <div class="story-art story-film">
+                <video data-inline-film data-src="media/story-20261129/case-evidence.mp4" poster="media/story-20261129/case-evidence.webp" muted loop playsinline preload="none" aria-label="核对关联原文"></video>
+              </div>
+              <figcaption>核对关联原文 <span>实机演示 · 虚构资料</span><small class="story-figure-note">从事件直达材料中的对应段落。</small></figcaption>
+            </figure>
+          </article>
+        <section id="case-more" aria-labelledby="cases-more-title">
+          <article class="story-scene" id="story-cases">
+            <div class="scene-copy">
+              <p class="story-kicker">案件管理</p>
+              <h3 id="cases-more-title">案件在这里，<br>进展也在这里。</h3>
+              <p>把普通案件、系列案件、开庭、待办、保全和诉讼期限放在同一个台账。从这里进入案件，继续处理材料和庭前事项。</p>
+              <p>支持 Excel 批量导入、更新和回退。各类期限可分别记录和提醒，案件日历可同步 Apple 日历，委托人可同步 iCloud 联系人。</p>
+              <a class="story-image-link" href="assets/stella-cases-showcase.webp" target="_blank" rel="noopener" aria-label="查看原图：案件台账（新标签页）">查看原图</a>
+            </div>
+            <figure class="story-figure">
+              <div class="story-art"><img src="assets/stella-cases-showcase.webp" width="1600" height="1050" loading="lazy" decoding="async" alt="案件台账实机界面，显示普通案件、系列案件和关联的待办、开庭、保全与期限"></div>
+              <figcaption>案件台账 <span>实机界面 · 演示资料</span><small class="story-figure-note">紫色标签标出系列案件，同类案件在台账里分组。</small></figcaption>
+            </figure>
+          </article>
+
+          <article class="story-scene" id="story-case-detail">
+            <div class="scene-copy">
+              <p class="story-kicker">案件详情</p>
+              <h3>一份案件，串起材料和待办。</h3>
+              <p>委托人、对方当事人、庭前待办、开庭提醒和保全记录集中在同一案件详情页，也能查看「一张网」同步动态。</p>
+              <details class="story-details">
+                <summary>一张网同步</summary>
+                <p>登录本人的人民法院在线服务账户后，可同步待办、消息、电子送达、案件和立案预约，并按案号关联本地案件。支持预览、下载和归档附件。</p>
+              </details>
+              <a class="story-image-link" href="assets/stella-case-detail-showcase.webp" target="_blank" rel="noopener" aria-label="查看原图：案件详情（新标签页）">查看原图</a>
+            </div>
+            <figure class="story-figure">
+              <div class="story-art"><img src="assets/stella-case-detail-showcase.webp" width="1216" height="1050" loading="lazy" decoding="async" alt="案件详情实机界面，显示待办事项、开庭提醒、财产保全和同步记录"></div>
+              <template data-story-detail data-note="同一案件的三组记录 · 庭前待办、开庭提醒和财产保全"><img src="assets/stella-story-case-tasks.webp" width="857" height="496" loading="lazy" decoding="async" alt="待办事项、开庭提醒和财产保全三个完整区块"></template>
+              <figcaption>案件详情 <span>实机界面 · 演示资料</span><small class="story-figure-note">同一案件的待办、开庭和保全记录集中在详情页。</small></figcaption>
+            </figure>
+          </article>
+
+          <article class="story-scene" id="story-case-ai">
+            <div class="scene-copy">
+              <p class="story-kicker">案件 AI 管理</p>
+              <h3>把手上的工作，直接问出来。</h3>
+              <p>选择查询范围后，可以从开庭准备、立案补正、费用核对等常用问题开始，也可以自己输入问题。</p>
+              <a class="story-image-link" href="assets/stella-story-case-ai.webp" target="_blank" rel="noopener" aria-label="查看原图：案件 AI 管理（新标签页）">查看原图</a>
+            </div>
+            <figure class="story-figure">
+              <div class="story-art"><img src="assets/stella-story-case-ai.webp" width="1740" height="860" loading="lazy" decoding="async" alt="案件 AI 管理实机的九个常用问题和查询输入框"></div>
+              <figcaption>案件 AI 管理 <span>实机界面 · 演示资料</span><small class="story-figure-note">日程与期限、一张网跟进、案件管理，三组常用问题同屏。</small></figcaption>
+            </figure>
+          </article>
+
+          <article class="story-scene" id="story-case-stats">
+            <div class="scene-copy">
+              <p class="story-kicker">案件可视化</p>
+              <h3>从单个案件，退一步看全局。</h3>
+              <p>在办与已结案件、案由分布、诉讼阶段和近期提醒汇总成图表。切换统计口径后，仍可回到具体案件继续处理。</p>
+              <a class="story-image-link" href="assets/stella-case-stats.webp" target="_blank" rel="noopener" aria-label="查看原图：案件可视化（新标签页）">查看原图</a>
+            </div>
+            <figure class="story-figure">
+              <div class="story-art"><img src="assets/stella-case-stats.webp" width="1600" height="900" loading="lazy" decoding="async" alt="案件可视化实机界面，显示案件状态、案由分布、诉讼阶段和近期提醒"></div>
+              <figcaption>案件可视化 <span>实机界面 · 演示资料</span><small class="story-figure-note">近期提醒和案件统计并列，先看到手上的紧要事项。</small></figcaption>
+            </figure>
+          </article>
+        </section>
+
+        </section>
+        <section id="case-research" aria-label="案件研究与成果">
+          <article class="story-scene film-scene" id="film-research">
+            <div class="scene-copy">
+              <p class="story-kicker">AI 增强 · 案件研究</p>
+              <h3>案件文件与知识库，<br>一起工作。</h3>
+              <p>选择本案文件和知识库，提出研究问题。处理进度、检索来源与回答依据随任务展示。</p>
+              <details class="story-details" id="story-research">
+                <summary>更多研究来源与工具</summary>
+                <p>也可选择公开案例和已连接的资料来源，按时间、来源、领域或关键词检索，将议题设为长期监测。</p>
+                <p>同一入口还提供企业尽调和每日法律情报简报。</p>
+              </details>
+            </div>
+            <figure class="story-figure">
+              <div class="story-art story-film">
+                <video data-inline-film data-src="media/story-20261129/case-research.mp4" poster="media/story-20261129/case-research.webp" muted loop playsinline preload="none" aria-label="组合来源开展研究"></video>
+              </div>
+              <figcaption>组合来源开展研究 <span>实机演示 · 虚构资料</span><small class="story-figure-note">选定案件文件和知识库，查看处理进度。</small></figcaption>
+            </figure>
+          </article>
+          <article class="story-scene film-scene" id="film-source">
+            <div class="scene-copy">
+              <p class="story-kicker">AI 回答 · 追溯知识原文</p>
+              <h3>观点背后，<br>看到依据。</h3>
+              <p>归纳争议焦点和双方观点后，点击回答中的依据，直接打开对应文章并定位原文。</p>
+            </div>
+            <figure class="story-figure">
+              <div class="story-art story-film">
+                <video data-inline-film data-src="media/story-20261129/case-source.mp4" poster="media/story-20261129/case-source.webp" muted loop playsinline preload="none" aria-label="点击依据，打开原文"></video>
+              </div>
+              <figcaption>点击依据，打开原文 <span>实机演示 · 虚构资料</span><small class="story-figure-note">从 AI 增强的回答依据直接跳转到原文。</small></figcaption>
+            </figure>
+          </article>
+          <article class="story-scene film-scene" id="film-report">
+            <div class="scene-copy">
+              <p class="story-kicker">Word 报告</p>
+              <h3>研究成果，<br>带回本地。</h3>
+              <p>选择文书排版格式，将研究结果生成可编辑的 Word 报告。完成后可从下载中心打开本地成果，继续完善。</p>
+            </div>
+            <figure class="story-figure">
+              <div class="story-art story-film">
+                <video data-inline-film data-src="media/story-20261129/case-report.mp4" poster="media/story-20261129/case-report.webp" muted loop playsinline preload="none" aria-label="生成并打开 Word 报告"></video>
+              </div>
+              <figcaption>生成并打开 Word 报告 <span>实机演示 · 虚构资料</span><small class="story-figure-note">选择格式、归入下载中心，再打开本地报告。</small></figcaption>
+            </figure>
+          </article>
+        </section>
+        <section id="messages" aria-label="司法短信与日历">
+          <article class="story-scene film-scene" id="film-messages">
+            <div class="scene-copy">
+              <p class="story-kicker">司法短信</p>
+              <h3>从一条短信，<br>接上案件工作。</h3>
+              <p>在已完成同步与授权的 Mac 上，司法短信可以归入案件文件夹，识别后的事项可加入 Stella 与 iCloud 日历，或记为待办。</p>
+              <p>Windows 也可通过文本、TXT 或截图预览确认后导入。</p>
+            </div>
+            <figure class="story-figure">
+              <div class="story-art story-film">
+                <video data-inline-film data-src="media/story-20261129/judicial-sms.mp4" poster="media/story-20261129/judicial-sms.webp" muted loop playsinline preload="none" aria-label="司法短信与日历"></video>
+              </div>
+              <figcaption>司法短信与日历 <span>实机演示 · 虚构资料</span><small class="story-figure-note">从短信同步到案件、日程与待办。</small></figcaption>
+            </figure>
+          </article>
+        </section>
         <section id="delivery" aria-labelledby="delivery-title">
           <article class="story-scene delivery-scene" id="story-court" data-story-delivery>
             <div class="scene-copy delivery-copy">
@@ -257,68 +437,56 @@
             </figure>
           </article>
         </section>
-        <section id="cases" aria-labelledby="cases-title">
-          <article class="story-scene" id="story-cases">
+        <section id="workflow" aria-label="快捷键与 AI 助手">
+          <article class="story-scene film-scene" id="film-shortcut">
             <div class="scene-copy">
-              <p class="story-kicker">案件管理</p>
-              <h3 id="cases-title">案件在这里，<br>进展也在这里。</h3>
-              <p>把普通案件、系列案件、开庭、待办、保全和诉讼期限放在同一个台账。从这里进入案件，继续处理材料和庭前事项。</p>
-              <p>支持 Excel 批量导入、更新和回退。各类期限可分别记录和提醒，案件日历可同步 Apple 日历，委托人可同步 iCloud 联系人。</p>
-              <a class="story-image-link" href="assets/stella-cases-showcase.webp" target="_blank" rel="noopener" aria-label="查看原图：案件台账（新标签页）">查看原图</a>
+              <p class="story-kicker">快捷键</p>
+              <h3>常用动作，<br>按自己的习惯打开。</h3>
+              <p>为常用功能设置快捷键，保留熟悉的操作方式。</p>
             </div>
             <figure class="story-figure">
-              <div class="story-art"><img src="assets/stella-cases-showcase.webp" width="1600" height="1050" loading="lazy" decoding="async" alt="案件台账实机界面，显示普通案件、系列案件和关联的待办、开庭、保全与期限"></div>
-              <figcaption>案件台账 <span>实机界面 · 演示资料</span><small class="story-figure-note">紫色标签标出系列案件，同类案件在台账里分组。</small></figcaption>
+              <div class="story-art story-film">
+                <video data-inline-film data-src="media/story-20261129/shortcut.mp4" poster="media/story-20261129/shortcut.webp" muted loop playsinline preload="none" aria-label="快捷键设置"></video>
+              </div>
+              <figcaption>快捷键设置 <span>实机演示 · 虚构资料</span><small class="story-figure-note">设置组合键，打开常用功能。</small></figcaption>
             </figure>
           </article>
-
-          <article class="story-scene" id="story-case-detail">
+          <article class="story-scene film-scene film-noir" id="film-agent">
             <div class="scene-copy">
-              <p class="story-kicker">案件详情</p>
-              <h3>一份案件，串起材料和待办。</h3>
-              <p>以设备采购争议为例，委托人、对方当事人、材料文件夹、庭前待办和保全记录都已关联。「一张网」同步与关联动态也在同一页。</p>
-              <p>案件可绑定本地文件夹，直接浏览、预览、整理材料，也可以对选定的案件材料发起 AI 问答。</p>
-              <details class="story-details">
-                <summary>一张网同步与立案辅助</summary>
-                <p>登录本人的人民法院在线服务账户后，可同步待办、消息、电子送达、案件和立案预约，并按案号关联本地案件。支持预览、下载和归档附件。</p>
-                <p>立案辅助可识别本地材料，协助填写立案草稿和安排附件上传。身份核验、验证码、电子签名及最终提交由律师本人完成。</p>
+              <p class="story-kicker">工作台与 AI Agent</p>
+              <h3>你常用的 AI Agent 助手，<br>Stella 也听话。</h3>
+              <p>工作台支持切换外观。通过连接器，可以让已连接的 AI 助手在授权范围内读取知识、案件概况和待办。</p>
+              <details class="story-details" id="story-settings">
+                <summary>工作台自定义与更多能力</summary>
+                <p>案件和知识工作台可分别设置背景、蒙版、快捷按钮、展示内容、自动轮播与配色，设置保存在本机。</p>
+                <p>工作空间也提供录音转写、AI 与 MCP 接入和案卷归档。</p>
               </details>
-              <a class="story-image-link" href="assets/stella-case-detail-showcase.webp" target="_blank" rel="noopener" aria-label="查看原图：案件详情（新标签页）">查看原图</a>
             </div>
             <figure class="story-figure">
-              <div class="story-art"><img src="assets/stella-case-detail-showcase.webp" width="1216" height="1050" loading="lazy" decoding="async" alt="案件详情实机界面，显示待办事项、开庭提醒、财产保全和同步记录"></div>
-              <template data-story-detail data-note="同一案件的三组记录 · 庭前待办、开庭提醒和财产保全"><img src="assets/stella-story-case-tasks.webp" width="857" height="496" loading="lazy" decoding="async" alt="待办事项、开庭提醒和财产保全三个完整区块"></template>
-              <figcaption>案件详情 <span>实机界面 · 演示资料</span><small class="story-figure-note">同一案件的待办、开庭和保全记录集中在详情页。</small></figcaption>
-            </figure>
-          </article>
-
-          <article class="story-scene" id="story-case-ai">
-            <div class="scene-copy">
-              <p class="story-kicker">案件 AI 管理</p>
-              <h3>把手上的工作，直接问出来。</h3>
-              <p>选择查询范围后，可以从开庭准备、立案补正、费用核对等常用问题开始，也可以自己输入问题。</p>
-              <a class="story-image-link" href="assets/stella-story-case-ai.webp" target="_blank" rel="noopener" aria-label="查看原图：案件 AI 管理（新标签页）">查看原图</a>
-            </div>
-            <figure class="story-figure">
-              <div class="story-art"><img src="assets/stella-story-case-ai.webp" width="1740" height="860" loading="lazy" decoding="async" alt="案件 AI 管理实机的九个常用问题和查询输入框"></div>
-              <figcaption>案件 AI 管理 <span>实机界面 · 演示资料</span><small class="story-figure-note">日程与期限、一张网跟进、案件管理，三组常用问题同屏。</small></figcaption>
-            </figure>
-          </article>
-
-          <article class="story-scene" id="story-case-stats">
-            <div class="scene-copy">
-              <p class="story-kicker">案件可视化</p>
-              <h3>从单个案件，退一步看全局。</h3>
-              <p>在办与已结案件、案由分布、诉讼阶段和近期提醒汇总成图表。切换统计口径后，仍可回到具体案件继续处理。</p>
-              <a class="story-image-link" href="assets/stella-case-stats.webp" target="_blank" rel="noopener" aria-label="查看原图：案件可视化（新标签页）">查看原图</a>
-            </div>
-            <figure class="story-figure">
-              <div class="story-art"><img src="assets/stella-case-stats.webp" width="1600" height="900" loading="lazy" decoding="async" alt="案件可视化实机界面，显示案件状态、案由分布、诉讼阶段和近期提醒"></div>
-              <figcaption>案件可视化 <span>实机界面 · 演示资料</span><small class="story-figure-note">近期提醒和案件统计并列，先看到手上的紧要事项。</small></figcaption>
+              <div class="story-art story-film film-noir">
+                <video data-inline-film data-src="media/story-20261129/workspace-agent.mp4" poster="media/story-20261129/workspace-agent.webp" muted loop playsinline preload="none" aria-label="工作台与 WorkBuddy 连接器"></video>
+              </div>
+              <figcaption>工作台与 WorkBuddy 连接器 <span>实机演示 · 虚构资料</span><small class="story-figure-note">切换工作台外观，并按需设置本机读取权限。</small></figcaption>
             </figure>
           </article>
         </section>
-
+        <section id="filing" aria-label="一张网自动立案">
+          <article class="story-scene film-scene film-noir" id="film-filing">
+            <div class="scene-copy">
+              <p class="story-kicker">一张网自动立案</p>
+              <h3>网上立案，<br>本该简单。</h3>
+              <p>绑定材料文件夹，扫描识别并核对信息，协助准备法院官网草稿和附件。</p>
+              <p>身份核验、电子签名和最终提交，由律师本人完成。</p>
+            </div>
+            <figure class="story-figure">
+              <div class="story-art story-film film-noir">
+                <video data-inline-film data-src="media/story-20261129/online-filing.mp4" poster="media/story-20261129/online-filing.webp" muted loop playsinline preload="none" aria-label="一张网自动立案"></video>
+              </div>
+              <figcaption>一张网自动立案 <span>实机演示 · 虚构资料</span><small class="story-figure-note">从材料识别到官网草稿，提交前由律师复核。</small></figcaption>
+            </figure>
+          </article>
+        </section>
+        <div class="story-divider"><p>更多工作，仍在同一处。</p><span>继续了解 Stella 的知识与实务工具</span></div>
         <section id="knowledge" aria-labelledby="knowledge-title">
           <article class="story-scene" id="story-reading">
             <div class="scene-copy">
@@ -333,7 +501,7 @@
               <a class="story-image-link" href="assets/stella-reading-showcase.webp" target="_blank" rel="noopener" aria-label="查看原图：文章阅读工作台（新标签页）">查看原图</a>
             </div>
             <figure class="story-figure">
-              <div class="story-art"><img src="assets/stella-reading-showcase.webp" width="1600" height="1050" loading="lazy" decoding="async" alt="文章阅读工作台实机界面，显示智能目录、摘要、正文和原文批注"></div>
+              <div class="story-art"><img src="assets/stella-reading-showcase.webp" width="1600" height="1050" loading="lazy" decoding="async" alt="文章阅读工作台，显示原文、智能目录与阅读笔记"></div>
               <template data-story-detail data-note="正文里的标记 1 对应笔记 1，可以回到原文核对上下文。"><div class="story-reading-pair"><figure><figcaption>正文标记</figcaption><img src="assets/stella-story-reading-passage.webp" width="993" height="144" loading="lazy" decoding="async" alt="原文中的第一处批注标记及完整段落"></figure><figure><figcaption>对应批注</figcaption><img src="assets/stella-story-reading-note.webp" width="308" height="205" loading="lazy" decoding="async" alt="与正文标记对应的第一条完整笔记"></figure></div></template>
               <figcaption>文章阅读工作台 <span>实机界面 · 演示资料</span><small class="story-figure-note">右栏批注对应正文里的标记，可沿标记回看原文。</small></figcaption>
             </figure>
@@ -385,24 +553,11 @@
         </section>
 
         <section id="tour" aria-labelledby="tour-title">
-          <article class="story-scene" id="story-research">
-            <div class="scene-copy">
-              <p class="story-kicker">法律研究</p>
-              <h3 id="tour-title">先选检索来源，再核对依据。</h3>
-              <p>在 AI 增强中，可以按问题选择本地知识库、公开案例或已连接的资料来源。</p>
-              <p>按时间、来源、领域和关键词检索，把需要跟进的议题设为长期监测。同一入口还提供企业尽调和每日法律情报简报。</p>
-              <a class="story-image-link" href="assets/stella-story-research-sources.webp" target="_blank" rel="noopener" aria-label="查看原图：AI 增强的检索来源（新标签页）">查看原图</a>
-            </div>
-            <figure class="story-figure">
-              <div class="story-art"><img src="assets/stella-story-research-sources.webp" width="1630" height="1080" loading="lazy" decoding="async" alt="AI 增强的检索来源及回答范围设置"></div>
-              <figcaption>AI 增强的检索来源 <span>实机界面 · 演示资料</span><small class="story-figure-note">法律法规、案例和企业信息按类别排列，可选择回答范围。</small></figcaption>
-            </figure>
-          </article>
 
           <article class="story-scene" id="story-calculation">
             <div class="scene-copy">
               <p class="story-kicker">计算工具</p>
-              <h3>利息算得清楚，依据也能复核。</h3>
+              <h3 id="tour-title">利息算得清楚，依据也能复核。</h3>
               <p>支持固定利率、LPR 倍数和 BP 加点，按日期和利率变动分段计算。可粘贴判决文字来辅助识别本金和期限，并导出保留计算公式的 Excel。</p>
               <a class="story-image-link" href="assets/stella-interest.webp" target="_blank" rel="noopener" aria-label="查看原图：分段利息计算（新标签页）">查看原图</a>
             </div>
@@ -426,19 +581,6 @@
             </figure>
           </article>
 
-          <article class="story-scene" id="story-settings">
-            <div class="scene-copy">
-              <p class="story-kicker">工作台设置</p>
-              <h3>把首页调成自己的工作台。</h3>
-              <p>案件和知识两个工作台可以分别设置背景、蒙版、快捷按钮和展示内容，也能调整自动轮播与配色。设置保存在本机。</p>
-              <p class="story-note">工作空间也提供录音转写、AI 与 MCP 接入和案卷归档。</p>
-              <a class="story-image-link" href="assets/stella-story-workbench-backgrounds.webp" target="_blank" rel="noopener" aria-label="查看原图：案件工作台的两种背景（新标签页）">查看原图</a>
-            </div>
-            <figure class="story-figure">
-              <div class="story-art"><img src="assets/stella-story-workbench-backgrounds.webp" width="1600" height="745" loading="lazy" decoding="async" alt="同一案件工作台采用行星和朱红两款背景"></div>
-              <figcaption>案件工作台的两种背景 <span>实机界面 · 演示资料</span><small class="story-figure-note">切换背景时，快捷操作和案件统计始终在同一位置。</small></figcaption>
-            </figure>
-          </article>
         </section>
       </div>
     </div>
@@ -457,11 +599,20 @@
     </ol>
   </div>
 </section>
-<div id="install-instructions"><iframe class="inline-install-frame" src="download.html?embedded=1&amp;v=20261122" title="Stella 安装指引" loading="lazy" scrolling="no"></iframe><p class="inline-install-fallback"><a href="download.html">在独立页面打开安装指引 ↗</a></p></div></section>
-<section class="updates-section wrap" id="updates" aria-labelledby="updates-title"><div class="updates-intro"><p class="eyebrow section-number">更新日志</p><h2 id="updates-title">Stella，<br>继续向前。</h2><p>依据已合并的项目更新记录，<br>整理新增功能与体验改进。</p><span class="updates-scope">按功能实际加入或升级时间归纳</span></div><div class="updates-list"><article class="update-entry"><span class="update-date">2026-11-17</span><div><h3>系列案件与窄窗口体验</h3><ul><li>修复系列主表保存、列设置和切换系列时的状态问题，改善子案编辑、自动编号与批量归档的可靠性。</li><li>优化 AI 输入区、案件文件、提醒卡片与发票操作栏在窄窗口中的排版，减少按钮遮挡和文字挤压。</li></ul></div></article>
+<div id="install-instructions"><iframe class="inline-install-frame" src="download.html?embedded=1&amp;v=20261129" title="Stella 安装指引" loading="lazy" scrolling="no"></iframe><p class="inline-install-fallback"><a href="download.html">在独立页面打开安装指引 ↗</a></p></div></section>
+<section class="updates-section wrap" id="updates" aria-labelledby="updates-title"><div class="updates-intro"><p class="eyebrow section-number">更新日志</p><h2 id="updates-title">Stella，<br>继续向前。</h2><p>依据公开源码仓库的更新记录整理。标为“待发布”的条目已进入公开源码，具体支持情况以使用的版本为准。</p><a class="updates-source" href="https://github.com/liu-zongjin/apex-legal-os/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">查看完整源码更新记录 ↗</a></div><div class="updates-list"><article class="update-entry"><span class="update-date">2026-11-29</span><div><h3>时间轴来源、复核与导出<span class="update-badge">待发布</span></h3><ul><li>首次选择时间轴材料时可确认来源方；可基于原材料重新生成，历史结果和人工修改保留。</li><li>导出时可选择文件格式，双侧时间轴支持横版、竖版和逐页 PDF 预览，成果可在下载中心查看。</li><li>改进提炼进度与任务定位，查看历史时保留最新生成结果。</li></ul></div></article>
+<article class="update-entry"><span class="update-date">2026-11-28</span><div><h3>案件时间轴与知识库+<span class="update-badge">待发布</span></h3><ul><li>绑定案件文件夹后，可从诉讼文书提炼双侧时间轴，按来源和事件类型筛选、追加材料并核对原文。</li><li>支持手动补录事件并关联案件文件；日期索引随浏览定位，复核时可并排查看事实和依据。</li><li>知识库+ 组合回答可标注并核验原文依据；Word 报告支持律所标识并可保存到案件成果目录。</li></ul></div></article>
+<article class="update-entry"><span class="update-date">2026-11-27</span><div><h3>自动立案与多源 AI 问答</h3><ul><li>自动化立案可核验法院、案件类型、案由及当前账号；草稿或电子签名需要确认时提示用户处理。</li><li>AI 增强可组合知识库、法答网、公开案例与本地或案件文件，一次回答统一标注并跳转依据。</li><li>Windows 源码版默认通过本机浏览器启动，法院自动化所需的浏览器组件可按需安装。</li></ul></div></article>
+<details class="updates-history"><summary>查看更早的更新日志 <span aria-hidden="true">＋</span></summary><article class="update-entry"><span class="update-date">2026-11-26</span><div><h3>计算结果与案件备忘</h3><ul><li>利息识别填充支持粘贴截图；利息、诉讼仲裁费和风险代理费结果可保存至案件备忘录并回看计算参数。</li><li>公开案例原站暂时无法访问时，可查看本机已保存的来源文本和缓存时间。</li></ul></div></article>
+<article class="update-entry"><span class="update-date">2026-11-25</span><div><h3>阅读笔记与法规目录</h3><ul><li>阅读笔记可关联多个案件，在案件详情中查看、检索、导出并跳回原文。</li><li>改进法规智能目录，对正文前有公告等标题的材料仍可识别连续条文并跳转。</li></ul></div></article>
+<article class="update-entry"><span class="update-date">2026-11-24</span><div><h3>WorkBuddy 连接与案例研究</h3><ul><li>WorkBuddy 连接器可按需授权读取知识、案件、开庭和待办等资料，查询结果可跳回 Stella，授权可撤销。</li><li>公开案例检索加强对适用条件与原文依据的核验；司法短信写入和自动立案显示更清晰的处理进度。</li></ul></div></article>
+<article class="update-entry"><span class="update-date">2026-11-23</span><div><h3>新手引导与法规检测</h3><ul><li>新增可再次打开的新手引导，介绍 AI、快捷键、一张网、邮箱、短信及通讯录等设置。</li><li>知识库法规检测可对照官方来源、查看正文差异并保留更新前快照；检测支持停止和重新开始。</li><li>网页文章导入与阅读改善目录、段落、图片和搜索命中位置。</li></ul></div></article>
+<article class="update-entry"><span class="update-date">2026-11-22</span><div><h3>案由选择与本地工作区</h3><ul><li>案件管理、系列案件与文书工具共用分层案由目录，支持搜索和常用案由；自动立案保留专用候选。</li><li>整理备份管理和本地存储统计，工作区侧栏适配窄窗口，刷新后保留工作区和对话状态。</li><li>AI 长期记忆按当前问题与案件范围使用，并改进保存状态和版本校验。</li></ul></div></article>
+<article class="update-entry"><span class="update-date">2026-11-21</span><div><h3>AI 历史对话与 Windows 工作台</h3><ul><li>AI 增强与案件 AI 管理统一历史侧栏，可按案件、类型和时间浏览，并将临时对话归入案件。</li><li>优化 Windows 首页在窄窗口中的布局与本机启动体验。</li></ul></div></article>
+<article class="update-entry"><span class="update-date">2026-11-17</span><div><h3>系列案件与窄窗口体验</h3><ul><li>修复系列主表保存、列设置和切换系列时的状态问题，改善子案编辑、自动编号与批量归档的可靠性。</li><li>优化 AI 输入区、案件文件、提醒卡片与发票操作栏在窄窗口中的排版，减少按钮遮挡和文字挤压。</li></ul></div></article>
 <article class="update-entry"><span class="update-date">2026-11-16</span><div><h3>法答网与案件编辑</h3><ul><li>法答网接入统一 AI 增强工作区，支持模型、思考档位、Skill、历史会话等功能，并保留所选答问范围。</li><li>调整法答网检索区和专题卡片布局，修复系列子案联系人以及案件提醒编辑中的数据问题。</li></ul></div></article>
 <article class="update-entry"><span class="update-date">2026-11-14—15</span><div><h3>首页提醒与 AI 设置</h3><ul><li>首页提醒中心可按事项分组查看近期提醒，工作台背景支持悬浮预览，刷新后保留设置页面位置。</li><li>AI 增强支持保存常用配置搭配，调整思考深度；未单独配置的功能跟随全局默认模型。</li><li>文章标签可搜索已有标签，过长的邮件收件人列表可展开查看，下载中心可打开关联案件文件夹。</li></ul></div></article>
-<details class="updates-history"><summary>查看更早的更新日志 <span aria-hidden="true">＋</span></summary><article class="update-entry"><span class="update-date">2026-11-12—13</span><div><h3>AI 思考深度与设置整理</h3><ul><li>DeepSeek 模型增加思考深度选项，设置目录重新整理，自动备份计划支持关闭和重新开启。</li><li>修复快捷键批量替换和联系与备忘区域的显示问题。</li></ul></div></article>
+<article class="update-entry"><span class="update-date">2026-11-12—13</span><div><h3>AI 思考深度与设置整理</h3><ul><li>DeepSeek 模型增加思考深度选项，设置目录重新整理，自动备份计划支持关闭和重新开启。</li><li>修复快捷键批量替换和联系与备忘区域的显示问题。</li></ul></div></article>
 <article class="update-entry"><span class="update-date">2026-11-09—11</span><div><h3>公开类案与知识阅读</h3><ul><li>公开类案检索扩展候选来源，并对裁判原文和遗漏候选进行补充核验；可提交公开裁判链接供读取核验。</li><li>文章阅读新增 AI 排版预览和确认替换，保留正文、笔记与高亮。案件备忘录和台账支持同步为待办。</li><li>优化联系人智能分列预览、司法短信文书签收回执及邮件成员标注。</li></ul></div></article>
 <article class="update-entry"><span class="update-date">2026-11-07</span><div><h3>首页工作台与导航更顺手</h3><ul><li>知识和案件首页工作台支持分别设置背景、蒙版透明度、快捷按钮与轮播，设置页二级类目可折叠、搜索直达。</li><li>侧边栏、顶部工作区、一张网、知识中心和设置分类增加随选中项移动的滑动选中效果；案件可视化改在应用内打开。</li><li>优化案件联系人与备忘的录入、排版和智能分列。</li></ul></div></article><article class="update-entry"><span class="update-date">2026-11-05—06</span><div><h3>系列案件表格与归档</h3><ul><li>系列案件表头与工具栏按用途分组，编辑工具合并为单行，切换编辑时保持表头位置。</li><li>主表支持拖选行列与单元格、复制剪切粘贴、查找替换、多级排序、条件筛选和撤销保护。</li><li>结案确认后可一并归档系列案及在办子案；总列表中系列案与普通案件共用案件文件、案卷归档和查看入口。</li></ul></div></article><article class="update-entry"><span class="update-date">2026-11-05</span><div><h3>使用统计与下载体验</h3><ul><li>源码安装及客户端默认上报基础使用统计，首次运行不再弹出授权提示；仍可在设置中关闭，并保留已有关闭选择。</li><li>网络失败改为有上限的延后重试；官网区分点击复制与确认复制成功，补计仅互动访客。</li><li>首页下载入口文案统一，下载页按设备给出更清晰的安装选择，并优先展示「复制指令让 AI 帮你安装」；长文案换行与排版同步优化。</li></ul></div></article>
 

@@ -1,6 +1,6 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const source=fs.readFileSync(require('node:path').join(__dirname,'../docs/analytics-20261031.js'),'utf8');
-function setup({dnt=false,blocked=false,path="/stella-downloads/",hash="#updates",statuses=[]}={}){
+function setup({dnt=false,blocked=false,path="/stella-downloads/",hash="#updates",statuses=[],hostname='liu-zongjin.github.io'}={}){
  let now=Date.now();class TestDate extends Date{static now(){return now;}}
  const calls=[],timers=[],handlers={},buttons={},saved=new Map(),session=new Map();
  const store=map=>({getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)});
@@ -11,7 +11,7 @@ function setup({dnt=false,blocked=false,path="/stella-downloads/",hash="#updates
  const window={document,doNotTrack:null,innerHeight:900,addEventListener(){}};
  if(blocked){Object.defineProperty(window,'localStorage',{get(){throw Error('blocked');}});Object.defineProperty(window,'sessionStorage',{get(){throw Error('blocked');}});}
  else{window.localStorage=store(saved);window.sessionStorage=store(session);}
- vm.runInNewContext(source,{setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout:()=>{},window,document,navigator:{doNotTrack:dnt?'1':'0'},location:{hash,pathname:path,hostname:'liu-zongjin.github.io',href:'https://liu-zongjin.github.io'+path+hash},crypto:require('node:crypto').webcrypto,fetch:async(url,options)=>{calls.push({url,...options,event:JSON.parse(options.body)});return {status:statuses.shift()||204};},AbortSignal,URL,Date:TestDate,Set,JSON});
+ vm.runInNewContext(source,{setTimeout:fn=>{timers.push(fn);return timers.length;},clearTimeout:()=>{},window,document,navigator:{doNotTrack:dnt?'1':'0'},location:{hash,pathname:path,hostname,href:'https://'+hostname+path+hash},crypto:require('node:crypto').webcrypto,fetch:async(url,options)=>{calls.push({url,...options,event:JSON.parse(options.body)});return {status:statuses.shift()||204};},AbortSignal,URL,Date:TestDate,Set,JSON});
  const emit=targets=>handlers.click({target:{closest:selector=>targets[selector]||null}});
  const click=(href='https://github.com/liu-zongjin/stella-downloads/releases/download/v1/Stella-macOS-Intel-1.1.5.dmg',target='')=>{
    const anchor={href,dataset:{downloadTarget:target},hasAttribute:name=>name==='data-quark-download'&&!!target,closest:selector=>selector==='section[id]'?{id:'download'}:null};
@@ -19,13 +19,19 @@ function setup({dnt=false,blocked=false,path="/stella-downloads/",hash="#updates
  };
  const copy=platform=>emit({'[data-copy-prompt]':{dataset:{copyPrompt:'source-prompt-'+platform}}});
  const tab=value=>handlers['stella:platform-changed']({detail:value});
- const chapter=value=>emit({'.chapter[data-seek]':{querySelector:()=>({textContent:value})}});
+ const chapter=value=>emit({'.chapter[data-seek]':{dataset:{analyticsChapter:value},querySelector:()=>({textContent:'0:46.5'})}});
  const assistant=href=>emit({'.source-chips a[href]':{href}});
  const hashLink=hash=>tab(hash.slice(1));
  const play=()=>player.listeners.play?.();
  return {advance:ms=>{now+=ms;timers.shift()?.();},calls,buttons,handlers,click,copy,tab,chapter,assistant,hashLink,play,button,saved,document};
 }
 const interactionKeys='detail,event_id,kind,page,session_id,visitor_id';
+test('local previews do not send production analytics, even after interactions',()=>{
+ for(const hostname of ['localhost','127.0.0.1','[::1]']){
+  const state=setup({hostname});state.click();state.buttons.click();state.click();
+  assert.equal(state.calls.length,0,hostname);assert.equal(state.saved.has('stella.website.visitor'),false);
+ }
+});
 test('pageview includes deep landing, only source hostname, no queries; download captures target',()=>{
  const state=setup();assert.equal(state.calls.length,1);assert.equal(state.calls[0].event.section,'updates');assert.equal(state.calls[0].event.referrer,'www.google.com');
  assert.equal(state.calls[0].credentials,'omit');state.click();assert.equal(state.calls[1].event.target,'intel');assert.equal(state.calls[1].event.kind,'download');
@@ -66,11 +72,16 @@ test('video page records its own landing, one play per visit and chapter numbers
  assert.ok(state.calls.slice(1).every(c=>Object.keys(c.event).sort().join(',')===interactionKeys));
  assert.ok(!JSON.stringify(state.calls).includes('文书'));
 });
+test('chapter telemetry uses an explicit compatible category instead of a timestamp',()=>{
+ const state=setup({path:'/stella-downloads/watch.html',hash:''});
+ state.chapter('02');state.chapter('');state.chapter('99');
+ assert.deepEqual(state.calls.slice(1).map(c=>[c.event.kind,c.event.detail]),[['chapter','02']]);
+});
 test('source install copies, platform tabs and assistant links are recorded as allowlisted interactions',()=>{
  const state=setup({path:'/stella-downloads/download.html',hash:''});
  state.copy('mac');state.copy('windows');
  state.tab('intel');state.tab('intel');state.tab('windows');
- state.assistant('https://www.workbuddy.cn/');state.assistant('https://www.deepseek.com/harness/');state.assistant('https://www.trae.cn/');state.assistant('https://example.com/private');
+ state.assistant('https://www.workbuddy.cn/');state.assistant('https://openai.com/codex/');state.assistant('https://www.deepseek.com/harness/');state.assistant('https://www.trae.cn/');state.assistant('https://example.com/private');
  const interactions=state.calls.filter(c=>c.event.kind!=='pageview');
  assert.deepEqual(interactions.map(c=>[c.event.kind,c.event.detail]),[['copy','mac'],['copy','windows'],['tab','intel'],['tab','windows'],['assistant','workbuddy'],['assistant','deepseek'],['assistant','trae']]);
  assert.ok(interactions.every(c=>Object.keys(c.event).sort().join(',')===interactionKeys));
