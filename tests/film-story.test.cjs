@@ -51,10 +51,17 @@ test('film excerpts and poster files come from the recorded source revision', ()
 test('installation walkthrough preserves the real platform prompts and identifies its example', () => {
   const guide = read('download.html');
   const walkthrough = read('install-walkthrough.js');
+  const revisions = [];
   for (const platform of ['mac', 'windows']) {
+    const prompt = guide.match(new RegExp('<textarea id="source-prompt-' + platform + '"[^>]*>([\\s\\S]*?)</textarea>'))?.[1];
+    assert.ok(prompt?.includes('--branch stella-stable'));
+    const revision = prompt.match(/首次安装备用提交 ([a-f0-9]{40})\b/)?.[1];
+    assert.ok(revision);
+    revisions.push(revision);
     assert.ok(guide.includes(`id="source-prompt-${platform}"`));
     assert.ok(guide.includes(`data-copy-prompt="source-prompt-${platform}"`));
   }
+  assert.equal(revisions[0], revisions[1]);
   for (const assistant of ['workbuddy.cn', 'doubao.com', 'qwenwork.cn', 'openai.com/codex']) {
     assert.ok(guide.includes(assistant), `missing assistant link ${assistant}`);
   }
@@ -62,12 +69,14 @@ test('installation walkthrough preserves the real platform prompts and identifie
   assert.ok(walkthrough.includes('aria-label="安装演示步骤"'));
 });
 
-test('update log includes the public source history and distinguishes unreleased entries', () => {
+test('update log distinguishes main and stable while retaining the public history', () => {
   const updates = home.match(/<section class="updates-section wrap"[\s\S]*?<section class="faq-section/)?.[0];
   assert.ok(updates);
   assert.ok(updates.includes('https://github.com/liu-zongjin/apex-legal-os/blob/main/CHANGELOG.md'));
+  assert.ok(updates.includes('https://github.com/liu-zongjin/apex-legal-os/blob/stella-stable/CHANGELOG.md'));
   const dates = [...updates.matchAll(/class="update-date">([^<]+)</g)].map(match => match[1]);
-  assert.deepEqual(dates.slice(0, 4), ['2026-11-29', '2026-11-28', '2026-11-27', '2026-11-26']);
-  assert.equal((updates.match(/class="update-badge">待发布/g) || []).length, 2);
+  assert.deepEqual(dates, [...dates].sort().reverse());
+  assert.ok(updates.includes('class="update-badge">已合入主分支'));
+  assert.ok(updates.includes('class="update-badge">稳定通道'));
   assert.ok(dates.includes('2026-11-17'));
 });
