@@ -69,14 +69,17 @@ test('installation walkthrough preserves the real platform prompts and identifie
   assert.ok(walkthrough.includes('aria-label="安装演示步骤"'));
 });
 
-test('update log distinguishes main and stable while retaining the public history', () => {
+test('update log shows the December 1 and 2 changes in stable and retains older entries', () => {
   const updates = home.match(/<section class="updates-section wrap"[\s\S]*?<section class="faq-section/)?.[0];
   assert.ok(updates);
   assert.ok(updates.includes('https://github.com/liu-zongjin/apex-legal-os/blob/main/CHANGELOG.md'));
   assert.ok(updates.includes('https://github.com/liu-zongjin/apex-legal-os/blob/stella-stable/CHANGELOG.md'));
   const dates = [...updates.matchAll(/class="update-date">([^<]+)</g)].map(match => match[1]);
   assert.deepEqual(dates, [...dates].sort().reverse());
-  assert.ok(updates.includes('class="update-badge">已合入主分支'));
-  assert.ok(updates.includes('class="update-badge">稳定通道'));
+  const decemberEntries = [...updates.matchAll(/class="update-date">2026-12-0[12]<\/span>([\s\S]*?)<\/article>/g)];
+  assert.ok(decemberEntries.length > 0);
+  for (const [, entry] of decemberEntries) {
+    assert.ok(entry.includes('class="update-badge">稳定通道'));
+  }
   assert.ok(dates.includes('2026-11-17'));
 });
