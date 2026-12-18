@@ -3,6 +3,7 @@
   const tools = window.StellaScrollPreview;
   if (document.documentElement.classList.contains('embedded-guide') || !root || !tools) return;
 
+  const excerpt = '请在这台 Mac 上安装 Stella 源码版。<span class="walk-repository">源码仓库是 github.com/liu-zongjin/apex-legal-os。</span>先检查本机环境和已有安装，按指引完成验证……';
   const stage = document.createElement('div');
   stage.className = 'walk-stage';
   stage.hidden = true;
@@ -18,15 +19,16 @@
         <div class="walk-window-top"><div class="walk-window-dots"><i></i><i></i><i></i></div><div class="walk-address"><span>⌕</span> liu-zongjin.github.io/stella-downloads/</div><div class="walk-window-tools">＋ &nbsp; ···</div></div>
         <div class="walk-browser-page">
           <div class="walk-site-header"><img src="assets/stella-brand.svg" alt=""><span>安装指引</span></div>
-          <div class="walk-site-content"><p>STELLA / GET STARTED</p><h4>从这里，开始使用 Stella。</h4><div class="walk-site-subtitle">选择电脑系统，复制指令，交给你的 AI 助手。</div>
+          <div class="walk-site-content"><h4>安装 Stella</h4><div class="walk-site-subtitle">Mac 使用桌面版，Windows 从本机浏览器打开。</div>
             <div class="walk-system-cards">
-              <div class="walk-system-card is-selected"><div class="walk-system-top"><span class="walk-device">⌘</span><span>MAC</span></div><strong>Mac</strong><small>Apple 芯片或 Intel</small><div class="walk-copy-button">复制 Mac 安装指令 <span>▣</span></div></div>
-              <div class="walk-system-card"><div class="walk-system-top"><span class="walk-device">⊞</span><span>WINDOWS</span></div><strong>Windows</strong><small>Windows 10 / 11</small><div class="walk-copy-button is-muted">复制 Windows 安装指令 <span>▣</span></div></div>
+              <div class="walk-system-card is-selected"><div class="walk-system-top"><span class="walk-device">⌘</span><span>MAC</span></div><strong>Mac</strong><small>Apple 芯片或 Intel</small><div class="walk-copy-button">复制 Mac 安装指令
+          <svg class="walk-pointer" data-pointer viewBox="0 0 28 34"><path d="M3 2 3 26l6-5 4 10 5-2-4-10 8-1z" fill="#232222" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
+          <div class="walk-click-ring" data-click-ring></div>
+          </div></div>
+              <div class="walk-system-card"><div class="walk-system-top"><span class="walk-device">⊞</span><span>WINDOWS</span></div><strong>Windows</strong><small>Windows 10 / 11</small><div class="walk-copy-button is-muted">复制 Windows 安装指令</div></div>
             </div>
           </div>
           <div class="walk-copy-toast" data-copy-feedback><span>✓</span> 安装指令已复制</div>
-          <svg class="walk-pointer" data-pointer viewBox="0 0 28 34"><path d="M3 2 3 26l6-5 4 10 5-2-4-10 8-1z" fill="#232222" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>
-          <div class="walk-click-ring" data-click-ring></div>
         </div>
       </div>
       <div class="walk-window walk-agent">
@@ -35,7 +37,7 @@
           <aside class="walk-agent-sidebar"><div class="walk-agent-brand"><span>✦</span><b>工作空间</b></div><div class="walk-agent-new">＋ &nbsp; 新建任务</div><div class="walk-agent-sidebar-label">最近任务</div><div class="walk-agent-selected">安装 Stella</div><div class="walk-agent-sidebar-bottom">⚙ &nbsp; 设置</div></aside>
           <div class="walk-agent-main"><div class="walk-agent-heading"><div><span class="walk-agent-heading-icon">✦</span><strong>安装 Stella</strong></div><span class="walk-local-tag"><i></i> 本机工作</span></div>
             <div class="walk-conversation">
-              <div class="walk-user-message" data-chat-message><span>请在这台 Mac 上安装 Stella 源码版。源码仓库是 github.com/liu-zongjin/apex-legal-os。先检查本机环境和已有安装，按指引完成验证……</span><small>完整安装指令</small></div>
+              <div class="walk-user-message" data-chat-message><span>${excerpt}</span><small>安装指令节选</small></div>
               <div class="walk-assistant-message" data-assistant-message><div class="walk-assistant-avatar">✦</div><div class="walk-assistant-response"><p>我会先检查环境和现有安装，按指引准备并验证，不覆盖已有资料。</p>
                 <div class="walk-task-card"><div class="walk-task-head"><strong>安装 Stella</strong><span data-task-status>正在处理</span></div>
                   <ol class="walk-task-list"><li><span class="walk-task-icon"></span><div><strong>检查电脑环境</strong><small>确认系统、依赖与现有安装</small></div></li><li><span class="walk-task-icon"></span><div><strong>获取源码并核对版本</strong><small>确认来源与提交信息</small></div></li><li><span class="walk-task-icon"></span><div><strong>准备依赖并构建</strong><small>按照部署文档执行</small></div></li><li><span class="walk-task-icon"></span><div><strong>启动并验证</strong><small>检查窗口与工作台</small></div></li></ol>
@@ -43,7 +45,7 @@
                 </div>
               </div></div>
             </div>
-            <div class="walk-compose"><div class="walk-compose-placeholder" data-composer-placeholder>给助手发送消息…</div><div class="walk-compose-text" data-composer-text>请在这台 Mac 上安装 Stella 源码版。源码仓库是 github.com/liu-zongjin/apex-legal-os。先检查本机环境和已有安装，按指引完成验证……</div><div class="walk-compose-bottom"><span>＋ &nbsp; 本机工作</span><b data-send>↑</b></div><div class="walk-paste-key" data-paste-key><span>⌘</span><span>V</span></div><svg class="walk-send-pointer" data-send-pointer viewBox="0 0 28 34"><path d="M3 2 3 26l6-5 4 10 5-2-4-10 8-1z" fill="#232222" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
+            <div class="walk-compose"><div class="walk-compose-placeholder" data-composer-placeholder>给助手发送消息…</div><div class="walk-compose-text" data-composer-text>${excerpt}</div><div class="walk-compose-bottom"><span>＋ &nbsp; 本机工作</span><b data-send>↑</b></div><div class="walk-paste-key" data-paste-key><span>⌘</span><span>V</span></div><svg class="walk-send-pointer" data-send-pointer viewBox="0 0 28 34"><path d="M3 2 3 26l6-5 4 10 5-2-4-10 8-1z" fill="#232222" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div>
           </div>
         </div>
       </div>
@@ -55,9 +57,12 @@
       <button type="button" data-walk-step="2"><span>03</span><strong>助手执行</strong></button>
       <button type="button" data-walk-step="3"><span>04</span><strong>打开 Stella</strong></button>
     </div>
+    <p class="walk-step-description" role="status"></p>
     <div class="walk-guide-note">演示画面 · 实际安装指令可在下方复制</div>`;
 
   const fallback = root.querySelector('.walk-fallback');
+  const stepDescription = stage.querySelector('.walk-step-description');
+  const explanations = [...fallback.querySelectorAll('li')].map(item => item.lastChild.textContent.trim());
   root.append(stage);
   const scrollMode = matchMedia('(min-width: 761px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)');
   const canvas = stage.querySelector('[data-walk-canvas]');
@@ -88,6 +93,7 @@
     if (current !== index) {
       current = index;
       canvas.dataset.phase = String(index);
+      stepDescription.textContent = explanations[index];
       buttons.forEach((button, i) => {
         button.classList.toggle('is-current', i === index);
         button.classList.toggle('is-complete', i < index);

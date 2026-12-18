@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Stella · 本地手机布局预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #edeae5; color: #242121; font: 14px/1.5 system-ui, sans-serif; }
+    header, nav { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    header { min-height: 64px; padding: 12px; background: #faf9f6; border-bottom: 1px solid #ded8d1; gap: 12px 24px; }
+    button, a { font: inherit; cursor: pointer; border-radius: 7px; padding: 7px 11px; color: #701e22; background: none; border: 1px solid #ded8d1; text-decoration: none; }
+    button[aria-pressed=true] { color: white; background: #981f29; border-color: #981f29; }
+    main { display: grid; place-items: center; padding-block: 20px; overflow: hidden; }
+    section { position: relative; }
+    iframe { display: block; border: 0; border-radius: 14px; box-shadow: 0 12px 45px #45352b22, 0 0 0 4px #332f2e; transform-origin: left top; }
+  </style>
+</head>
+<body>
+  <header>
+    <strong>Stella · 手机布局预览</strong>
+    <nav aria-label="视口宽度">
+      <button data-size="320,568">320</button><button data-size="375,667">375</button>
+      <button data-size="390,844" aria-pressed="true">390</button><button data-size="430,932">430</button>
+    </nav>
+    <button id="rotate">切换横屏</button><a href="/">桌面版 ↗</a>
+  </header>
+  <main>
+    <section><iframe src="/" title="Stella 官网本地预览"></iframe></section>
+  </main>
+  <script>
+    const sizes = document.querySelectorAll('[data-size]');
+    const rotate = document.querySelector('#rotate');
+    const view = document.querySelector('section');
+    const frame = view.querySelector('iframe');
+    let landscape = false;
+    function fit() {
+      const size = document.querySelector('[aria-pressed=true]').dataset.size.split(',').map(Number);
+      const [w, h] = landscape ? size.reverse() : size;
+      const space = Math.max(300, innerHeight - document.querySelector('header').offsetHeight - 40);
+      const scale = Math.min(1, space / h, (innerWidth - 28) / w);
+      frame.width = w;
+      frame.height = h;
+      frame.style.transform = 'scale(' + scale + ')';
+      view.style.width = w * scale + 'px';
+      view.style.height = h * scale + 'px';
+    }
+    sizes.forEach(button => button.onclick = () => {
+      sizes.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      fit();
+    });
+    rotate.onclick = () => {
+      landscape = !landscape;
+      rotate.textContent = landscape ? '切换竖屏' : '切换横屏';
+      fit();
+    };
+    addEventListener('resize', fit);
+    fit();
+  </script>
+</body>
+</html>

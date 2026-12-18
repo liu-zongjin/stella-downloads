@@ -9,12 +9,58 @@ const read = name => fs.readFileSync(path.join(docs, name), 'utf8');
 const home = read('index.html');
 
 test('homepage overview alternates images and video for the six requested functions', () => {
-  const markup = home.match(/<div class="hero-slides"[\s\S]*?<\/div>/)?.[0];
+  const hero = home.match(/<section class="hero wrap"[\s\S]*?<\/section>/)?.[0];
+  const markup = hero?.match(/<div class="hero-slides"[\s\S]*?<\/div>/)?.[0];
   assert.ok(markup);
   const slides = [...markup.matchAll(/<(img|video) class="hero-slide[^>]*data-label="([^"]+)"[^>]*>/g)];
   assert.deepEqual(slides.map(m => m[1]), ['img', 'video', 'img', 'video', 'img', 'video']);
   assert.deepEqual(slides.map(m => m[2]), ['案件工作台', '案件事实时间轴', '案件管理', '一张网自动立案', 'WorkBuddy 连接器', 'AI 增强 · 案件研究']);
   assert.ok(!home.includes('data-hero-count'));
+  for (const [slide] of slides) {
+    for (const [, file] of slide.matchAll(/(?:src|poster)="([^"]+)"/g)) {
+      assert.ok(fs.existsSync(path.join(docs, file)), file);
+    }
+  }
+});
+
+test('the opening film fades into the page without masking its controls', () => {
+  const reel = home.match(/<figure class="hero-feature"[\s\S]*?<\/figure>/)[0];
+  const media = reel.match(/<div class="hero-slides"[\s\S]*?<\/div>/)[0];
+  assert.match(media, /<video class="hero-slide is-active"[^>]*muted playsinline/);
+  assert.doesNotMatch(media, /<button|<figcaption/);
+  assert.match(reel, /data-hero-toggle/);
+  assert.match(reel, /class="reel-open"/);
+  const mask = read('film-story-20261129.css').match(/\.hero-slides\s*\{[^}]+\}/)[0];
+  assert.match(mask, /mask-image:/);
+  assert.match(mask, /mask-composite:\s*intersect/);
+  assert.match(mask, /linear-gradient\(to right/);
+  assert.match(mask, /linear-gradient\(to bottom/);
+});
+
+test('each AI pipeline step has a matching example for the fixed and inline layouts', () => {
+  const pipeline = home.match(/<article [^>]*id="ai-pipeline"[\s\S]*?<\/article>/)[0];
+  const items = name => pipeline.match(new RegExp('<ol class="' + name + '"[\\s\\S]*?</ol>'))[0].match(/<li>/g);
+  assert.equal(items('story-flow').length, 4);
+  assert.equal(items('flow-example').length, items('story-flow').length);
+  assert.match(home, /data-scene-prev/);
+  assert.match(home, /data-scene-next/);
+});
+
+test('feature links and chapter navigation land on the same story in both layouts', () => {
+  const features = home.match(/<nav class="highlights"[\s\S]*?<\/nav>/)[0];
+  const chapters = home.match(/<nav class="story-nav"[\s\S]*?<\/nav>/)[0];
+  const narrative = home.match(/<div class="story-track">([\s\S]*?)<section class="inline-install/)[1];
+  for (const id of ['ai-architecture', 'case-home', 'knowledge', 'vector-search']) {
+    assert.ok(features.includes(`href="#${id}"`));
+  }
+  for (const [, id] of (features + chapters).matchAll(/href="#([^"]+)"/g)) {
+    assert.equal(narrative.split(`id="${id}"`).length, 2, id);
+  }
+  for (const [, scene] of narrative.matchAll(/<article class="story-scene[^>]*>([\s\S]*?)<\/article>/g)) {
+    assert.ok(scene.includes('class="scene-copy'));
+    assert.ok(scene.includes('class="story-art'));
+    assert.match(scene, /<figcaption>[^<]+<span>/);
+  }
 });
 
 test('each film excerpt appears once in the main narrative and older capabilities remain', () => {

@@ -1,0 +1,78 @@
+/* Shared by the film and the installation guide, including the inline guide. */
+:root {
+  --paper: #faf9f7;
+  --ink: #1d1d1f;
+  --muted: #646467;
+  --line: #20202a1a;
+  --red: #981f29;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 15px/1.7 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-underline-offset: .25em; }
+a:hover { color: var(--red); }
+button { font: inherit; cursor: pointer; }
+:is(a, button, summary, textarea, video):focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+header, main, footer {
+  width: min(var(--page-width), calc(100% - clamp(36px, 9vw, 140px)));
+  margin-inline: auto;
+}
+header, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: .875rem;
+}
+header {
+  height: clamp(68px, 6vw, 84px);
+  padding: 0;
+
+}
+header a, footer a { text-decoration: none; }
+.brand img { display: block; width: clamp(92px, 8.3vw, 112px); height: auto; }
+header .home {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 17px 9px 12px;
+  border-radius: 999px;
+  background: #ffffffb8;
+  box-shadow: 0 2px 8px #17161c08, inset 0 1px 1px white, 0 0 0 1px #16141b08;
+  font-size: .875rem;
+  font-weight: 500;
+}
+header .home:hover { color: var(--red); }
+
+.intro { padding: clamp(26px, 3.2vw, 54px) 0 clamp(28px, 2.6vw, 42px); }
+.intro h1 {
+  margin: 0;
+  font: 650 clamp(1.85rem, 4.2vw, 4rem)/1.17 var(--sans);
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.intro h1 span { color: var(--red); }
+footer {
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding: 24px 0 36px;
+  border-top: 1px solid var(--line);
+  font-size: .8125rem;
+}
+footer p { margin: 0; }
+footer .analytics-toggle { padding: 8px 12px; border-color: transparent; background: #24242708; border-radius: 999px; }
+footer .analytics-toggle:hover { color: var(--red); border-color: currentColor; }
+footer #analytics-note { max-width: none; font-size: .75rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  a, button { transition: color .18s, background-color .18s, border-color .18s; }
+}

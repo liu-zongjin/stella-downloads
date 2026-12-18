@@ -22,6 +22,39 @@
   updateHeader();
 
   const links = [...document.querySelectorAll('.site-header nav a')];
+  function setupMenu(container, toggle, breakpoint) {
+    if (!container || !toggle) return;
+    const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+    const setOpen = open => {
+      menu.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', (open ? '收起' : '展开') + menu.getAttribute('aria-label'));
+    };
+    toggle.hidden = false;
+    toggle.addEventListener('click', event => {
+      const open = !menu.classList.contains('is-open');
+      setOpen(open);
+      if (open && !event.detail) menu.querySelector('a').focus();
+    });
+    document.addEventListener('click', event => {
+      if (menu.classList.contains('is-open') && !toggle.contains(event.target)) setOpen(false);
+    });
+    container.addEventListener('focusout', event => {
+      if (event.relatedTarget && !container.contains(event.relatedTarget)) setOpen(false);
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    matchMedia(breakpoint).addEventListener('change', () => setOpen(false));
+    new MutationObserver(() => {
+      if (container.inert && menu.classList.contains('is-open')) setOpen(false);
+    }).observe(container, { attributes: true, attributeFilter: ['inert'] });
+  }
+  setupMenu(header?.querySelector('.header-inner'), header?.querySelector('.nav-toggle'), '(max-width: 800px)');
+  setupMenu(document.querySelector('.story-intro'), document.querySelector('.chapter-toggle'), '(max-width: 960px)');
   const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
   if (!('IntersectionObserver' in window)) return;
   const visible = new Set();
@@ -39,7 +72,7 @@
   sections.forEach(section => navigation.observe(section));
 
   if (motion.matches) return;
-  const elements = document.querySelectorAll('.hero > .eyebrow, .hero h1, .hero-description, .hero-actions, .section-heading > *, .product-shot, .case-showcase-detail, .reading-stage, .detail-grid article, .sms-story, .court-card, .reading-features article, .mail-visual, .mail-copy article, .tool-card, .updates-intro, .updates-list > .update-entry, .package-details, .install-steps, .download-inner');
+  const elements = document.querySelectorAll('.updates-intro, .updates-list > .update-entry, .download-inner');
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -49,9 +82,6 @@
       }
     });
   }, { threshold: 0, rootMargin: '0px 0px -12% 0px' });
-  document.querySelectorAll('.section-heading, .detail-grid, .court-grid, .reading-features, .tool-grid').forEach(group => {
-    [...group.children].forEach((child, index) => child.style.setProperty('--reveal-delay', `${index * 110}ms`));
-  });
   elements.forEach(element => { element.classList.add('reveal'); observer.observe(element); });
   motion.addEventListener('change', event => {
     if (event.matches) {

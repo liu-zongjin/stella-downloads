@@ -9,10 +9,10 @@
   position: relative;
   min-width: 0;
   aspect-ratio: 2940 / 1846;
-  border: 1px solid #ddd8d6;
-  border-radius: 13px;
+  border: 1px solid #211c2914;
+  border-radius: clamp(14px,1.5vw,24px);
   background: #f3f4f7;
-  box-shadow: 0 24px 58px -32px #34232365;
+  box-shadow: 0 18px 54px -24px #31243c43, 0 4px 14px #29243308;
 }
 
 .wb-window {
@@ -28,26 +28,25 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 5px;
-  margin-top: 9px;
+  gap: 3px; margin: 14px auto 0; width: fit-content; max-width: 100%; padding: 4px;
+  border-radius: 26px; background: var(--glass); box-shadow: var(--glass-edge);
 }
 
 .wb-story-meter { display: none; }
 .wb-switch[hidden] { display: none; }
 .wb-switch button {
-  min-height: 34px;
-  padding: 4px 9px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: #faf9f7;
+  min-height: 38px;
+  padding: 4px 16px;
+  border: none;
+  border-radius: 22px;
+  background: transparent;
   color: var(--ink);
   cursor: pointer;
   font: 500 .875rem/1.4 var(--sans);
 }
 .wb-switch button[aria-pressed="true"] {
   color: var(--red);
-  border-color: #cda7a2;
-  background: #f7eeeb;
+  background: #971c2b0d;
 }
 .wb-switch button:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
 
@@ -59,8 +58,8 @@
 .is-scroll-workbench .wb-pinned {
   position: sticky;
   top: calc(var(--header-compact) + 14px);
-  width: min(100%, 1200px, calc((100vh - var(--header-compact) - 96px) * 1.5926));
-  width: min(100%, 1200px, calc((100svh - var(--header-compact) - 96px) * 1.5926));
+  width: min(100%, 1200px, calc((100vh - var(--header-compact) - 112px) * 1.5926));
+  width: min(100%, 1200px, calc((100svh - var(--header-compact) - 112px) * 1.5926));
 }
 
 .is-scroll-workbench iframe {
@@ -80,3 +79,6 @@
 
 .is-scroll-workbench .wb-story-meter { display: block; height: 2px; margin-top: 6px; background: #ddd2ca; }
 .wb-story-meter i { display: block; height: 100%; background: var(--red); transform: scaleX(var(--wb-story-progress, 0)); transform-origin: left; }
+@media (max-width: 455px) {
+  .wb-switch button { min-height: 42px; padding-inline: 9px; font-size: .79rem; }
+}

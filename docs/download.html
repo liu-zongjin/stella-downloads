@@ -1,5 +1,47 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><script>if(new URLSearchParams(location.search).get("embedded")==="1")document.documentElement.classList.add("embedded-guide");</script><meta name="viewport" content="width=device-width, initial-scale=1"><title>下载与安装 · Stella</title><meta name="description" content="复制适合电脑系统的安装指令，让 AI 助手从源码安装 Stella。"><link rel="stylesheet" href="download-guide-20261024.css"><link rel="stylesheet" href="analytics-20261021.css"><script defer src="analytics-20261031.js?v=20261130-stats"></script><link rel="stylesheet" href="source-install.css?v=20261122"><link rel="stylesheet" href="windows-beta-20261031.css?v=20261031"><script defer src="source-install.js?v=20261105"></script><link rel="stylesheet" href="install-walkthrough.css?v=2"><script defer src="scroll-preview.js?v=1"></script><script defer src="install-walkthrough.js?v=scroll-3"></script><script defer src="windows-beta-20261031.js?v=20261031"></script><link rel="stylesheet" href="typography-20261104.css">
-</head><body><header><a class="brand" href="index.html"><img src="assets/stella-brand.svg" alt="Stella" width="132" height="50"></a><a href="index.html">返回官网 ↗</a></header><main><section id="download"><div class="intro"><p class="eyebrow">STELLA / DOWNLOAD</p><h1 id="agent-title">从这里，开始使用 Stella。</h1><p>复制安装指令，交给能操作这台电脑的 AI 助手。</p><aside class="beta-notice" data-windows-beta hidden aria-labelledby="beta-notice-title"><p class="eyebrow">重要提示 / RELEASE STATUS</p><h2 id="beta-notice-title">Windows 版本仍在开发中，现为测试版。</h2><ul><li><strong>部分组件按需安装。</strong>首次启动只下载运行所需的依赖。法院浏览器自动化等功能需要另行准备组件。</li><li><strong>部分功能可能不可用：</strong>安装完成后，个别依赖组件可能无法正常安装、无法启动，导致对应功能无法正常使用。</li><li><strong>建议：</strong>如无 Windows 环境的特殊需要，日常使用请优先选择 Mac 版；试用 Windows 版时请在升级前备份重要资料。</li></ul><p class="beta-notice-link"><a href="#source-prompt-windows">查看 Windows 安装指令 ↗</a> · <a href="https://github.com/liu-zongjin/stella-downloads/issues/new">反馈使用中的问题 ↗</a></p></aside></div><section class="source-agent" id="agent-install" aria-labelledby="agent-title"><div class="source-intro"><span class="eyebrow">AI 助手安装 · 试验方式</span><p class="source-lead">选择电脑系统，复制对应指令，粘贴并发送给本机 AI 助手。助手会检查环境、获取源码并尝试安装。</p><p class="source-benefit"><strong>安装前请准备</strong> 一台联网电脑，以及能够操作本机的 AI 助手。安装中请留意助手的提示。</p></div><div class="source-def"><p><strong>AI 助手是什么？</strong>能直接操作电脑的 AI。你授权后，它可以下载文件、安装软件、运行命令，不只是回答问题。</p><div class="source-chips" aria-label="可用的 AI 助手"><a href="https://www.workbuddy.cn/" target="_blank" rel="noopener noreferrer">腾讯 WorkBuddy <span aria-hidden="true">↗</span></a><a href="https://openai.com/codex/" target="_blank" rel="noopener noreferrer">Codex（本地模式） <span aria-hidden="true">↗</span></a><a href="https://www.deepseek.com/harness/" target="_blank" rel="noopener noreferrer">DeepSeek Harness <span aria-hidden="true">↗</span></a><a href="https://www.doubao.com/download" target="_blank" rel="noopener noreferrer">豆包（桌面版 · 工作模式） <span aria-hidden="true">↗</span></a><a href="https://qwenwork.cn/" target="_blank" rel="noopener noreferrer">千问办公 <span aria-hidden="true">↗</span></a><a href="https://lingma.aliyun.com/download" target="_blank" rel="noopener noreferrer">通义灵码（智能体模式） <span aria-hidden="true">↗</span></a><a href="https://www.trae.cn/" target="_blank" rel="noopener noreferrer">TRAE（智能体模式） <span aria-hidden="true">↗</span></a></div></div><section class="walkthrough" aria-label="安装演示" data-walkthrough>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<script>if(new URLSearchParams(location.search).get("embedded")==="1")document.documentElement.classList.add("embedded-guide");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安装指引 · Stella</title>
+<meta name="description" content="复制适合电脑系统的安装指令，让 AI 助手从源码安装 Stella。">
+<link rel="stylesheet" href="analytics-20261021.css">
+<script defer src="analytics-20261031.js?v=20261130-stats"></script>
+<link rel="stylesheet" href="windows-beta-20261031.css?v=20261031">
+<script defer src="source-install.js?v=20261105"></script>
+<link rel="stylesheet" href="install-walkthrough.css?v=20261218.2">
+<script defer src="scroll-preview.js?v=1"></script>
+<script defer src="install-walkthrough.js?v=20261218.2"></script>
+<script defer src="windows-beta-20261031.js?v=20261031"></script>
+<link rel="stylesheet" href="typography-20261104.css">
+
+<meta name="theme-color" content="#faf9f7">
+<link rel="stylesheet" href="subpage.css?v=20261218.2">
+<link rel="stylesheet" href="source-install.css?v=20261218.2">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img src="assets/stella-brand.svg" alt="Stella" width="132" height="50"></a>
+  <a class="home" href="index.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m10 3-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>返回首页</a>
+</header>
+<main>
+<section id="download">
+  <div class="intro">
+    <h1 id="agent-title">安装 Stella</h1>
+    <p>Mac 使用桌面版，Windows 从本机浏览器打开。</p>
+    <a class="skip-demo" href="#install-options">前往安装指令 <span aria-hidden="true">↓</span></a>
+    <aside class="beta-notice" data-windows-beta hidden aria-labelledby="beta-notice-title">
+      <h2 id="beta-notice-title">Windows 源码网页版仍在测试中</h2>
+      <ul>
+        <li>首次安装仅准备浏览器版的基本依赖。法院自动化等功能需要另行安装组件。</li>
+        <li>部分组件可能无法安装或启动，影响相应功能。如有条件，建议日常使用 Mac 版。升级前请备份重要资料。</li>
+      </ul>
+      <p class="beta-notice-link"><a href="#windows">查看 Windows 安装指令</a> · <a href="https://github.com/liu-zongjin/stella-downloads/issues/new">反馈问题 ↗</a></p>
+    </aside>
+  </div>
+  <section class="source-agent" id="agent-install" aria-labelledby="agent-title">
+    <section class="walkthrough" aria-label="安装演示" data-walkthrough>
   <div class="walk-fallback">
     <h3>从一条指令，到打开 Stella</h3>
     <p>以下是安装流程。实际指令可在下方按电脑系统复制。</p>
@@ -10,7 +52,22 @@
       <li><strong>验证并打开。</strong>确认助手已在你的电脑上完成安装验证。</li>
     </ol>
   </div>
-</section><div class="source-cards"><div class="source-card"><h3>Mac</h3><p>macOS 12+ · Apple 芯片或 Intel</p><details class="source-prompt"><summary>查看完整指令</summary><textarea id="source-prompt-mac" readonly aria-label="Mac AI 安装指令">请在这台 Mac 上首次安装 Stella 源码版。按没有代理的中国内地网络准备。若发现正在使用的 Stella 源码版，直接转到下方更新步骤。
+</section>
+    <div class="source-cards" id="install-options">
+      <div class="source-card" id="mac">
+        <h3>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>
+          Mac <span>桌面版</span>
+        </h3>
+        <p>macOS 12+ · <span>Apple 芯片或 Intel</span></p>
+        <button class="source-copy" type="button" data-copy-prompt="source-prompt-mac">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M13 4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2"/></svg>
+          复制 Mac 安装指令
+        </button>
+        <span class="source-copy-status" aria-live="polite"></span>
+        <details class="source-prompt">
+          <summary>查看完整指令</summary>
+          <textarea id="source-prompt-mac" readonly aria-label="Mac AI 安装指令">请在这台 Mac 上首次安装 Stella 源码版。按没有代理的中国内地网络准备。若发现正在使用的 Stella 源码版，直接转到下方更新步骤。
 
 1. 检查系统、架构、磁盘空间、Git 和适用的 Python 3.12，复用符合要求的工具。用当前用户可写、长期保留的新目录。缺少系统组件时按平台文档从官方渠道补齐，遇到系统授权提示时说明用途。
 
@@ -26,7 +83,23 @@
 
 7. verify 会使用临时空白资料自检。再打开建好的 Stella Source.app 看实际窗口和首页，通过应用菜单退出，确认后台停止后，从日常使用的入口重新打开，点击应用菜单「检查更新…」，确认能显示已是最新或有可用更新。不要结束归属不明的端口进程。分别报告安装入口、提交号、下载线路、启动和更新检查结果；失败时报告所处步骤和具体错误。
 
-更新：先用应用菜单「检查更新…」，只跟踪 stella-stable。遇到 GitHub 无法访问、更新失败或旧版没有该入口，读取 docs/MACOS_SOURCE_DEPLOYMENT.md 的手动更新流程和 StellaSourceUpdates/logs 中的日志，按失败阶段排查。核对实际应用的 StellaSourceRoot 与 .git。保留 .git 及其关联的工作树缓存。若菜单提供「核对并修复」，可确认后先离线核验。无法恢复时保留原源码、应用和资料，不在原地 git init。核实官方目标及新旧提交关系后，在独立长期目录克隆 stella-stable，按第 4–6 步重建，client 和 verify 都用 STELLA_SOURCE_APP_DIR 指向同一候选应用。按文档备份并切换实际入口，再按第 7 步复测。如果本机曾手动安装领先于稳定通道的 main 提交，等待稳定通道追上，或按文档手动更新到已核验的后续 main。无法核验目标时暂停更新。</textarea></details><button class="source-copy" type="button" data-copy-prompt="source-prompt-mac">复制 Mac 安装指令</button><span class="source-copy-status" aria-live="polite"></span></div><div class="source-card"><h3>Windows</h3><p>Windows 10 1909+ / 11 · Intel / AMD 64 位 · 浏览器启动</p><details class="source-prompt"><summary>查看完整指令</summary><textarea id="source-prompt-windows" readonly aria-label="Windows AI 安装指令">请在这台 Windows 电脑上首次安装 Stella 源码网页版。按没有代理的中国内地网络准备。若发现正在使用的 Stella 源码网页版，直接转到下方更新步骤。
+更新：先用应用菜单「检查更新…」，只跟踪 stella-stable。遇到 GitHub 无法访问、更新失败或旧版没有该入口，读取 docs/MACOS_SOURCE_DEPLOYMENT.md 的手动更新流程和 StellaSourceUpdates/logs 中的日志，按失败阶段排查。核对实际应用的 StellaSourceRoot 与 .git。保留 .git 及其关联的工作树缓存。若菜单提供「核对并修复」，可确认后先离线核验。无法恢复时保留原源码、应用和资料，不在原地 git init。核实官方目标及新旧提交关系后，在独立长期目录克隆 stella-stable，按第 4–6 步重建，client 和 verify 都用 STELLA_SOURCE_APP_DIR 指向同一候选应用。按文档备份并切换实际入口，再按第 7 步复测。如果本机曾手动安装领先于稳定通道的 main 提交，等待稳定通道追上，或按文档手动更新到已核验的后续 main。无法核验目标时暂停更新。</textarea>
+        </details>
+      </div>
+      <div class="source-card" id="windows">
+        <h3>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.3M9 6.5h.3"/></svg>
+          Windows <span>源码网页版</span>
+        </h3>
+        <p>Windows 10 1909+ / 11 · <span>Intel / AMD 64 位</span></p>
+        <button class="source-copy" type="button" data-copy-prompt="source-prompt-windows">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M13 4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2"/></svg>
+          复制 Windows 安装指令
+        </button>
+        <span class="source-copy-status" aria-live="polite"></span>
+        <details class="source-prompt">
+          <summary>查看完整指令</summary>
+          <textarea id="source-prompt-windows" readonly aria-label="Windows AI 安装指令">请在这台 Windows 电脑上首次安装 Stella 源码网页版。按没有代理的中国内地网络准备。若发现正在使用的 Stella 源码网页版，直接转到下方更新步骤。
 
 1. 检查系统、架构、磁盘空间、Git 和适用的 Python 3.12，复用符合要求的工具。用当前用户可写、长期保留的新目录。缺少系统组件时按平台文档从官方渠道补齐，遇到系统授权提示时说明用途。
 
@@ -40,4 +113,35 @@
 
 6. 打开桌面的 Stella Source (Browser)，确认 http://127.0.0.1:18865/ 实际显示工作台。双击桌面「退出 Stella」，确认 18865 端口不再监听，从同一快捷方式重新打开，点击工作台「检查更新」，确认能显示已是最新或有可用更新。只关闭网页会让服务继续运行。端口被占用时先核实进程归属。分别报告安装入口、提交号、下载线路、启动和更新检查结果；失败时查看 %LOCALAPPDATA%\StellaSource\browser-server.log，并报告所处步骤和具体错误。
 
-更新：先用工作台「检查更新」，只跟踪 stella-stable。遇到 GitHub 无法访问、更新失败或旧版没有该入口，查看 %LOCALAPPDATA%\StellaSourceUpdateLogs 中的日志，核对桌面快捷方式指向的源码目录及 .git。保留 .git 及其关联的工作树缓存。元数据缺失时保留原源码、快捷方式和资料，不在原地 git init。使用独立的 stella-stable 克隆，按 docs/WINDOWS_SOURCE_DEPLOYMENT.md 的手动浏览器更新流程核实版本、备份并切换，按第 6 步复测。依赖下载失败时可在启动手动更新的 PowerShell 进程用第 4 步的 PyPI 源。Windows 手动更新仍需访问官方 GitHub 验证并获取目标分支。若网络暂不可用，可换一条能访问官方仓库的网络再试。如果本机曾手动安装领先于稳定通道的 main 提交，等待稳定通道追上，或按文档显式选择 main 通道，并核实目标是后续提交。无法连接或核验时暂停更新。</textarea></details><button class="source-copy" type="button" data-copy-prompt="source-prompt-windows">复制 Windows 安装指令</button><span class="source-copy-status" aria-live="polite"></span></div></div><p class="source-footnote">首次安装需要联网和可用磁盘空间。安装指令提供中国内地网络可尝试的备用线路。首次安装和应用内更新均使用稳定通道。</p></section><aside class="support"><h3>需要帮助？</h3><p>安装中遇到问题，请向 AI 助手提供错误提示，或反馈系统版本和问题经过；请勿附上真实案件资料。</p><a href="https://github.com/liu-zongjin/stella-downloads/issues/new">反馈问题 ↗</a></aside></section></main><footer><a href="index.html">Stella · 为日常法律工作，留一处清晰的空间。</a><button id="analytics-toggle" class="analytics-toggle" type="button" aria-pressed="false">关闭匿名访问统计</button><p id="analytics-note">本站使用匿名访问统计，不使用 Cookie，仅记录访问与安装指引、视频互动；可随时关闭。</p></footer></body></html>
+更新：先用工作台「检查更新」，只跟踪 stella-stable。遇到 GitHub 无法访问、更新失败或旧版没有该入口，查看 %LOCALAPPDATA%\StellaSourceUpdateLogs 中的日志，核对桌面快捷方式指向的源码目录及 .git。保留 .git 及其关联的工作树缓存。元数据缺失时保留原源码、快捷方式和资料，不在原地 git init。使用独立的 stella-stable 克隆，按 docs/WINDOWS_SOURCE_DEPLOYMENT.md 的手动浏览器更新流程核实版本、备份并切换，按第 6 步复测。依赖下载失败时可在启动手动更新的 PowerShell 进程用第 4 步的 PyPI 源。Windows 手动更新仍需访问官方 GitHub 验证并获取目标分支。若网络暂不可用，可换一条能访问官方仓库的网络再试。如果本机曾手动安装领先于稳定通道的 main 提交，等待稳定通道追上，或按文档显式选择 main 通道，并核实目标是后续提交。无法连接或核验时暂停更新。</textarea>
+        </details>
+      </div>
+    </div>
+    <p class="source-footnote">将指令发送给能操作本机的 AI 助手。首次安装和应用内更新均使用稳定通道。</p>
+    <div class="source-def">
+      <h2>可用的 AI 助手</h2>
+      <p>请保持联网、预留磁盘空间，并开启助手的本地工作或智能体模式。授权前，请核对下载内容和执行命令。</p>
+      <div class="source-chips" aria-label="可用的 AI 助手">
+        <a href="https://www.workbuddy.cn/" target="_blank" rel="noopener noreferrer">腾讯 WorkBuddy <span aria-hidden="true">↗</span></a>
+        <a href="https://openai.com/codex/" target="_blank" rel="noopener noreferrer">Codex（本地模式） <span aria-hidden="true">↗</span></a>
+        <a href="https://www.deepseek.com/harness/" target="_blank" rel="noopener noreferrer">DeepSeek Harness <span aria-hidden="true">↗</span></a>
+        <a href="https://www.doubao.com/download" target="_blank" rel="noopener noreferrer">豆包（桌面版 · 工作模式） <span aria-hidden="true">↗</span></a>
+        <a href="https://qwenwork.cn/" target="_blank" rel="noopener noreferrer">千问办公 <span aria-hidden="true">↗</span></a>
+        <a href="https://lingma.aliyun.com/download" target="_blank" rel="noopener noreferrer">通义灵码（智能体模式） <span aria-hidden="true">↗</span></a>
+        <a href="https://www.trae.cn/" target="_blank" rel="noopener noreferrer">TRAE（智能体模式） <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+  <aside class="support">
+    <h2>需要帮助？</h2>
+    <p>可把错误提示交给 AI 助手排查。反馈问题时，请隐去账号和真实案件资料。</p>
+    <a href="https://github.com/liu-zongjin/stella-downloads/issues/new">反馈问题 ↗</a>
+  </aside>
+</section>
+</main>
+<footer>
+  <a href="index.html">Stella 法律操作系统</a>
+  <button id="analytics-toggle" class="analytics-toggle" type="button" aria-pressed="false">关闭匿名访问统计</button>
+  <p id="analytics-note">本站使用匿名访问统计，不使用 Cookie，仅记录访问与安装指引互动。可随时关闭。</p>
+</footer>
+</body></html>

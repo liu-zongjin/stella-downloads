@@ -18,7 +18,7 @@
       return;
     }
     video.controls = false;
-    if (!pinnedOriginal && visible.has(video) && !document.hidden) {
+    if (!pinnedOriginal && visible.has(video) && !document.hidden && !document.querySelector('.media-view[open]')?.open) {
       load(video);
       video.play().catch(error => {
         // Autoplay may be blocked (for example in low-power mode). Let the
@@ -43,6 +43,7 @@
   }
   motion.addEventListener('change', () => videos.forEach(sync));
   document.addEventListener('visibilitychange', () => videos.forEach(sync));
+  document.addEventListener('stella:preview', () => videos.forEach(sync));
   window.addEventListener('resize', () => videos.forEach(sync), { passive: true });
   videos.forEach(sync);
 })();

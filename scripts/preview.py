@@ -19,6 +19,12 @@ class PreviewHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
+    def translate_path(self, path):
+        # The viewport picker is local tooling, outside the Pages document root.
+        if path.partition('?')[0] == '/mobile-preview.html':
+            return str(Path(__file__).with_name('mobile-preview.html'))
+        return super().translate_path(path)
+
     def end_headers(self):
         self.send_header('Accept-Ranges', 'bytes')
         super().end_headers()
@@ -79,6 +85,7 @@ if __name__ == '__main__':
     args = parser.parse_args()
     server = PreviewServer(('127.0.0.1', args.port), PreviewHandler)
     print(f'本地预览：http://127.0.0.1:{server.server_port}/', flush=True)
+    print(f'手机布局：http://127.0.0.1:{server.server_port}/mobile-preview.html', flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:

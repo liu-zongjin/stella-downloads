@@ -11,6 +11,8 @@
   const primaryNav = primaryHeader.querySelector('.header-inner');
   const canPin = matchMedia('screen and (min-width: 1000px) and (min-height: 690px) and (prefers-reduced-motion: no-preference)');
   const links = [...intro.querySelectorAll('.story-nav a')];
+  const chapterLabel = intro.querySelector('.chapter-toggle span');
+  const chapters = links.map(link => document.getElementById(link.hash.slice(1)));
   const visual = layout.querySelector('.story-visual');
   const screen = visual.querySelector('.story-screen');
   const caption = visual.querySelector('[data-story-caption]');
@@ -19,6 +21,17 @@
   const view = visual.querySelector('[data-story-view]');
   const original = visual.querySelector('[data-story-original]');
   const progress = visual.querySelector('.story-progress');
+  const position = visual.querySelector('[data-story-position]');
+  const previous = visual.querySelector('[data-scene-prev]');
+  const next = visual.querySelector('[data-scene-next]');
+  const focusLine = () => Math.min(Math.round(document.documentElement.clientHeight * .48), 475);
+  // Keep the first and last steps visible while their heading enters and leaves the viewport.
+  const flowInset = .2;
+  const compactFlow = matchMedia('screen and (max-width: 760px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)');
+  const pipeline = layout.querySelector('#ai-pipeline .pipeline');
+  const example = layout.querySelector('#ai-pipeline .flow-example');
+  const mobileSteps = [...pipeline.querySelectorAll('.story-flow li')];
+  let mobileStep = -1;
 
   let scenes;
   let active = -1;
@@ -79,6 +92,7 @@
         detailNote: blueprint?.dataset.note,
         note: figure.querySelector('.story-figure-note')?.textContent,
         steps: [...art.querySelectorAll('.story-flow li')],
+        examples: [...figure.querySelectorAll('.flow-example p')],
         step: -1,
         title: figure.querySelector('figcaption').firstChild.textContent.trim(),
         kind: figure.querySelector('figcaption span').textContent,
@@ -106,13 +120,13 @@
       segment.classList.toggle('is-current', i === index);
     });
 
-    const chapter = ({ 'case-more': 'cases', delivery: 'messages', fada: 'knowledge', tour: 'knowledge' })[current.chapter] || current.chapter;
-    links.forEach(link => {
-      if (link.hash === '#' + chapter) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
+    const chapter = ({ 'case-more': 'cases', delivery: 'messages', fada: 'knowledge', tour: 'office' })[current.chapter] || current.chapter;
+    markChapter(links.findIndex(link => link.hash === '#' + chapter));
 
     caption.textContent = current.title;
+    position.textContent = String(index + 1).padStart(2, '0') + ' / ' + scenes.length;
+    previous.disabled = index === 0;
+    next.disabled = index === scenes.length - 1;
     kind.textContent = current.kind;
     note.textContent = current.note || '继续滚动，查看流程的下一步。';
     current.art.classList.remove('is-detail');
@@ -151,15 +165,48 @@
   }
 
   function renderFlow(scene, progress) {
-    const step = Math.min(scene.steps.length - 1, Math.floor(progress * scene.steps.length));
+    const position = clamp((progress - flowInset) / (1 - 2 * flowInset), 0, 1);
+    const step = Math.min(scene.steps.length - 1, Math.floor(position * scene.steps.length));
     if (step === scene.step) return;
     scene.step = step;
     scene.steps.forEach((item, i) => {
       item.classList.toggle('is-current', i === step);
       item.classList.toggle('is-past', i < step);
     });
-    note.textContent = scene.steps[step].querySelector('strong').textContent + ' · ' +
-      scene.steps[step].querySelector('span').textContent;
+    note.textContent = scene.examples[step]?.textContent ||
+      scene.steps[step].querySelector('strong').textContent + ' · ' + scene.steps[step].querySelector('span').textContent;
+  }
+
+  function updateCompactFlow() {
+    const bounds = example.getBoundingClientRect();
+    if (bounds.top > innerHeight || bounds.bottom < 0) return;
+    const line = innerHeight * .73;
+    const phase = clamp((line - bounds.top) / bounds.height, 0, 1);
+    pipeline.style.setProperty('--phase', phase.toFixed(3));
+    let index = 0;
+    while (index + 1 < mobileSteps.length && example.children[index + 1].getBoundingClientRect().top <= line) index++;
+    if (index === mobileStep) return;
+    mobileStep = index;
+    mobileSteps.forEach((item, i) => {
+      item.classList.toggle('is-current', i === index);
+      item.classList.toggle('is-past', i < index);
+      example.children[i].classList.toggle('is-current', i === index);
+    });
+  }
+
+  function fitCompactFlow() {
+    // A short viewport or larger type must leave room to read the example below the chart.
+    const fits = compactFlow.matches && pipeline.offsetHeight + intro.offsetHeight + 7 < innerHeight * .63;
+    layout.classList.toggle('has-pinned-flow', fits);
+    if (!fits && mobileStep !== -1) {
+      mobileStep = -1;
+      mobileSteps.forEach((item, i) => {
+        item.classList.remove('is-current', 'is-past');
+        example.children[i].classList.remove('is-current');
+      });
+      pipeline.style.removeProperty('--phase');
+    }
+    queueUpdate();
   }
 
   function renderDelivery({ delivery, art }, line) {
@@ -212,6 +259,17 @@
     art.classList.toggle('is-verified', phase > verifyIndex || (phase === verifyIndex && depth >= 0.64));
   }
 
+  let currentChapter = -1;
+  function markChapter(index) {
+    if (index === currentChapter) return;
+    currentChapter = index;
+    links.forEach((link, i) => {
+      if (i === index) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    if (chapterLabel) chapterLabel.textContent = links[index]?.textContent || '全部章节';
+  }
+
   function updateNavigation() {
     const y = Math.max(0, window.scrollY);
     if (Math.abs(y - directionY) >= 5) {
@@ -220,9 +278,18 @@
     }
 
     const headerHeight = primaryHeader.offsetHeight;
+    const guideBounds = guide.getBoundingClientRect();
     const docked = introSlot.getBoundingClientRect().top <= headerHeight &&
-      guide.getBoundingClientRect().bottom > headerHeight;
+      guideBounds.bottom > headerHeight;
     const visible = docked && scrollingDown;
+    if (!canPin.matches && docked) {
+      const line = Math.min(innerHeight * .38, 360);
+      const progress = clamp((line - guideBounds.top) / guideBounds.height, 0, 1);
+      intro.style.setProperty('--guide-progress', progress.toFixed(4));
+      let index = chapters.length - 1;
+      while (index > 0 && chapters[index].getBoundingClientRect().top > line) index--;
+      markChapter(index);
+    }
     intro.classList.toggle('is-docked', docked);
     intro.classList.toggle('is-visible', visible);
     intro.inert = docked && !visible;
@@ -234,15 +301,16 @@
     const height = `${intro.offsetHeight}px`;
     guide.style.setProperty('--story-nav-height', height);
     if (!intro.classList.contains('is-docked')) introSlot.style.setProperty('--story-intro-space', height);
-    queueUpdate();
+    fitCompactFlow();
   }
 
   function update() {
     frame = 0;
     updateNavigation();
+    if (layout.classList.contains('has-pinned-flow')) updateCompactFlow();
     if (!canPin.matches || !inView) return;
 
-    const line = Math.min(Math.round(document.documentElement.clientHeight * 0.48), 475);
+    const line = focusLine();
     // Most frames stay in the same scene; cross a boundary before checking the other text blocks.
     let bounds = scenes[active].section.getBoundingClientRect();
     if (line < bounds.top || line >= bounds.bottom) {
@@ -258,6 +326,9 @@
     scene.section.classList.add('is-current');
     const progress = clamp((line - bounds.top) / bounds.height, 0, 1);
     scene.segment.style.setProperty('--scene-progress', progress);
+    if (scene.art.classList.contains('exhibit')) {
+      scene.art.style.setProperty('--phase', progress.toFixed(3));
+    }
     if (scene.detail) renderDetail(scene, progress);
     if (scene.delivery) renderDelivery(scene, line);
     if (scene.steps.length) renderFlow(scene, progress);
@@ -265,6 +336,23 @@
 
   function queueUpdate() {
     if (!frame) frame = requestAnimationFrame(update);
+  }
+
+  // Move the document itself. Buttons, native scrolling and trackpads all use the same trigger line.
+  function moveBy(delta) {
+    if (!canPin.matches || active < 0) return;
+    let scene = scenes[active];
+    let beat = scene.delivery?.beats[scene.delivery.current + delta];
+    let step = scene.step + delta;
+    if (!beat && !scene.steps[step]) {
+      scene = scenes[active + delta];
+      if (!scene) return;
+      if (scene.delivery) beat = scene.delivery.beats.at(delta > 0 ? 0 : -1);
+      step = delta > 0 ? 0 : scene.steps.length - 1;
+    }
+    const rect = (beat || scene.section).getBoundingClientRect();
+    const fraction = scene.steps.length ? flowInset + (1 - 2 * flowInset) * (step + .5) / scene.steps.length : .5;
+    window.scrollTo({ top: scrollY + rect.top + rect.height * fraction - focusLine(), behavior: 'smooth' });
   }
 
   const visibility = new IntersectionObserver(([entry]) => {
@@ -289,7 +377,9 @@
   }
 
   function syncLayout() {
+    layout.classList.toggle('is-compact-flow', compactFlow.matches);
     layout.classList.toggle('is-pinned', canPin.matches);
+    fitCompactFlow();
     visual.hidden = !canPin.matches;
 
     if (!canPin.matches) {
@@ -297,7 +387,8 @@
       scenes?.forEach(({ video }) => video?.pause());
       addInlineDetails();
       inView = false;
-      links.forEach(link => link.removeAttribute('aria-current'));
+      markChapter(-1);
+      queueUpdate();
       return;
     }
 
@@ -310,8 +401,11 @@
   view.addEventListener('click', () => {
     fullImage = !fullImage;
     view.setAttribute('aria-pressed', String(fullImage));
+    view.textContent = fullImage ? '自动特写' : '固定全图';
     queueUpdate();
   });
+  previous.addEventListener('click', () => moveBy(-1));
+  next.addEventListener('click', () => moveBy(1));
   window.addEventListener('scroll', queueUpdate, { passive: true });
   window.addEventListener('resize', measureNavigation);
   window.addEventListener('pageshow', queueUpdate);
@@ -322,8 +416,10 @@
   });
   if ('ResizeObserver' in window) {
     new ResizeObserver(measureNavigation).observe(intro);
+    new ResizeObserver(fitCompactFlow).observe(pipeline);
   }
   canPin.addEventListener('change', syncLayout);
+  compactFlow.addEventListener('change', syncLayout);
   measureNavigation();
   syncLayout();
 })();
