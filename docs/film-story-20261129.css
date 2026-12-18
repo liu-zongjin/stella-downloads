@@ -115,7 +115,7 @@
   .hero-feature { margin-right: -4.5vw; margin-left: -12%; }
 }
 @media (max-width: 960px) {
-  .hero-feature { margin-left: -10%; }
+  .hero-feature { margin-left: -7%; }
   .hero-feature figcaption { font-size: .78rem; gap: 8px; }
 }
 @media (max-width: 760px) {

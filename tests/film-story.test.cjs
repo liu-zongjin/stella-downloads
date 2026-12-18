@@ -37,6 +37,14 @@ test('the opening film fades into the page without masking its controls', () => 
   assert.match(mask, /linear-gradient\(to bottom/);
 });
 
+test('the opening reel scales only its soft backdrop and keeps each source frame intact', () => {
+  const css = read('film-story-20261129.css') + '\n' + read('hero-20261126.css');
+  const slides = [...css.matchAll(/\.hero-slide\b[^{}]*\{([^{}]*)\}/g)].map(match => match[1]).join('\n');
+  assert.match(slides, /object-fit:\s*contain/);
+  assert.doesNotMatch(slides, /object-fit:\s*cover|transform:\s*[^;}]*(?:scale|translate)/);
+  assert.match(css, /\.reel-halo\s*\{[^}]*filter:\s*blur\(/);
+});
+
 test('each AI pipeline step has a matching example for the fixed and inline layouts', () => {
   const pipeline = home.match(/<article [^>]*id="ai-pipeline"[\s\S]*?<\/article>/)[0];
   const items = name => pipeline.match(new RegExp('<ol class="' + name + '"[\\s\\S]*?</ol>'))[0].match(/<li>/g);
