@@ -21,16 +21,24 @@
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type =>
     window.addEventListener(type, clearPendingHash, { passive: true })
   );
+  function resizeFrame(height) {
+    if (Math.abs(frame.getBoundingClientRect().height - height) < 1) return;
+    frame.style.height = `${height}px`;
+    requestAnimationFrame(realignPendingHash);
+  }
+  if (location.protocol === 'file:') {
+    window.addEventListener('message', event => {
+      if (event.source !== frame.contentWindow || event.origin !== 'null') return;
+      const { type, height } = event.data || {};
+      if (type === 'apex:install-height' && Number.isSafeInteger(height) && height > 0) resizeFrame(height);
+    });
+    return;
+  }
   frame.addEventListener('load', () => {
     try {
       const doc = frame.contentDocument;
       if (!doc || !doc.documentElement.classList.contains('embedded-guide')) return;
-      const resize = () => {
-        const height = Math.ceil(doc.querySelector('main').getBoundingClientRect().bottom + frame.contentWindow.scrollY);
-        if (Math.abs(frame.getBoundingClientRect().height - height) < 1) return;
-        frame.style.height = `${height}px`;
-        requestAnimationFrame(realignPendingHash);
-      };
+      const resize = () => resizeFrame(Math.ceil(doc.querySelector('main').getBoundingClientRect().bottom + frame.contentWindow.scrollY));
       if (observer) observer.disconnect();
       observer = new ResizeObserver(resize);
       observer.observe(doc.body);

@@ -5,11 +5,11 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../docs/inline-install.js'), 'utf8');
 
-function setup({ hash = '#updates', targetFollows = true } = {}) {
+function setup({ hash = '#updates', targetFollows = true, protocol = 'https:' } = {}) {
   const handlers = {};
   const calls = [];
   let resize;
-  const location = { hash };
+  const location = { hash, protocol };
   const target = { scrollIntoView: options => calls.push(options) };
   const doc = {
     documentElement: { classList: { contains: () => true } },
@@ -36,6 +36,19 @@ test('resizing the embedded guide realigns a pending link below it', () => {
   assert.equal(state.frame.style.height, '900px');
   assert.equal(state.calls.length, 1);
   assert.equal(state.calls[0].block, 'start');
+});
+
+test('a local file uses only the embedded installation guide to measure its height', () => {
+  const { frame, handlers, calls } = setup({ protocol: 'file:' });
+  assert.equal(handlers['frame:load'], undefined);
+  const message = { source: frame.contentWindow, origin: 'null', data: { type: 'apex:install-height', height: 886 } };
+  handlers.message({ ...message, source: {} });
+  handlers.message({ ...message, origin: 'https://example.org' });
+  handlers.message({ ...message, data: { type: 'apex:install-height', height: -42 } });
+  assert.equal(frame.style.height, undefined);
+  handlers.message(message);
+  assert.equal(frame.style.height, '886px');
+  assert.equal(calls.length, 1);
 });
 
 test('resizing never overrides user input or a target above the guide', () => {

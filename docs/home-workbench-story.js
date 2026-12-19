@@ -6,6 +6,7 @@
   const stage = root.querySelector('.wb-pinned');
   const screen = root.querySelector('.wb-viewport');
   const frame = screen.querySelector('iframe');
+  const localFile = location.protocol === 'file:';
   const viewControls = root.querySelector('.wb-switch');
   const views = [...viewControls.querySelectorAll('button')];
   const motion = matchMedia('(min-width: 740px) and (min-height: 650px) and (prefers-reduced-motion: no-preference)');
@@ -21,7 +22,9 @@
 
   function render(progress) {
     value = motion.matches ? progress : 0;
-    frame.contentWindow?.setWorkbenchProgress?.(value);
+    // Local files have opaque origins. Only send progress (0–1) or the selected view (knowledge/case).
+    if (localFile) frame.contentWindow?.postMessage({ type: 'apex:wb-progress', value }, '*');
+    else frame.contentWindow?.setWorkbenchProgress?.(value);
     stage.style.setProperty('--wb-story-progress', value);
     renderHandoff(value);
   }
@@ -41,8 +44,12 @@
 
   function applyView() {
     const preview = frame.contentWindow;
-    if (typeof preview?.selectWorkbenchView !== 'function') return;
-    preview.selectWorkbenchView(currentView);
+    if (localFile) {
+      preview?.postMessage({ type: 'apex:wb-view', value: currentView }, '*');
+    } else {
+      if (typeof preview?.selectWorkbenchView !== 'function') return;
+      preview.selectWorkbenchView(currentView);
+    }
     viewControls.hidden = false;
     views.forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.wbView === currentView));

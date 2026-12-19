@@ -1,4 +1,12 @@
 (() => {
+  // The local preview receives only the embedded guide height in CSS pixels.
+  if (location.protocol === 'file:' && window.parent !== window && document.documentElement.classList.contains('embedded-guide')) {
+    const main = document.querySelector('main');
+    new ResizeObserver(() => {
+      const height = Math.ceil(main.getBoundingClientRect().bottom + window.scrollY);
+      window.parent.postMessage({ type: 'apex:install-height', height }, '*');
+    }).observe(main);
+  }
   document.querySelectorAll('[data-copy-prompt]').forEach(button => {
     button.addEventListener('click', async () => {
       const field = document.getElementById(button.dataset.copyPrompt);

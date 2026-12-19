@@ -23,16 +23,19 @@
       <button data-size="320,568">320</button><button data-size="375,667">375</button>
       <button data-size="390,844" aria-pressed="true">390</button><button data-size="430,932">430</button>
     </nav>
-    <button id="rotate">切换横屏</button><a href="/">桌面版 ↗</a>
+    <button id="rotate">切换横屏</button><a href="../docs/index.html">桌面版 ↗</a>
   </header>
   <main>
-    <section><iframe src="/" title="Stella 官网本地预览"></iframe></section>
+    <section><iframe title="Stella 官网本地预览"></iframe></section>
   </main>
   <script>
     const sizes = document.querySelectorAll('[data-size]');
     const rotate = document.querySelector('#rotate');
     const view = document.querySelector('section');
     const frame = view.querySelector('iframe');
+    const desktop = document.querySelector('header a');
+    // preview.py serves this file at the document root, one level above its on-disk location.
+    if (location.protocol !== 'file:') desktop.href = './';
     let landscape = false;
     function fit() {
       const size = document.querySelector('[aria-pressed=true]').dataset.size.split(',').map(Number);
@@ -56,6 +59,7 @@
     };
     addEventListener('resize', fit);
     fit();
+    frame.src = desktop.href;
   </script>
 </body>
 </html>

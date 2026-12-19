@@ -54,4 +54,12 @@
   };
 
   window.setWorkbenchProgress(0);
+  if (location.protocol === 'file:' && window.parent !== window) {
+    window.addEventListener('message', event => {
+      if (event.source !== window.parent || event.origin !== 'null') return;
+      const { type, value } = event.data || {};
+      if (type === 'apex:wb-progress' && Number.isFinite(value)) window.setWorkbenchProgress(clamp(value));
+      if (type === 'apex:wb-view' && (value === 'knowledge' || value === 'case')) window.selectWorkbenchView(value);
+    });
+  }
 })();
