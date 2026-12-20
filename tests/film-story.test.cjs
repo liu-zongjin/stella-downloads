@@ -76,8 +76,26 @@ test('each film excerpt appears once in the main narrative and older capabilitie
   assert.ok(narrative);
   const films = [...narrative.matchAll(/<video[^>]+data-src="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(films).size, films.length);
+  for (const [video] of narrative.matchAll(/<video\b[^>]+>/g)) {
+    for (const key of ['data-src', 'poster']) {
+      const file = video.match(new RegExp(key + '="([^"]+)"'))?.[1];
+      assert.ok(file && fs.statSync(path.join(docs, file)).size > 0, video);
+    }
+  }
   for (const id of ['cases', 'case-research', 'messages', 'delivery', 'workflow', 'filing', 'case-more', 'knowledge', 'fada', 'office', 'tour', 'install', 'updates', 'questions', 'download']) {
     assert.ok(home.includes(`id="${id}"`), `missing section ${id}`);
+  }
+});
+
+test('links from the film and update entries reach unique homepage sections', () => {
+  const updates = home.match(/<div class="updates-list">[\s\S]*?<section class="faq-section/)[0];
+  const groups = [
+    [...updates.matchAll(/href="#([^"]+)"/g)],
+    [...read('watch.html').matchAll(/href="index\.html#([^"]+)"/g)],
+  ];
+  for (const links of groups) {
+    assert.ok(links.length > 0);
+    for (const [, id] of links) assert.equal(home.split(`id="${id}"`).length, 2, id);
   }
 });
 

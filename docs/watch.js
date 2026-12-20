@@ -4,7 +4,7 @@
   const status = document.querySelector('#play-status');
   const label = document.querySelector('#start-label');
   const chapters = [...document.querySelectorAll('[data-seek]')];
-  const autoplay = !matchMedia('(pointer: coarse)').matches;
+  const touch = matchMedia('(pointer: coarse)').matches;
   let started = false;
   let requestedTime = Number(new URL(location.href).searchParams.get('t'));
   if (!Number.isFinite(requestedTime) || requestedTime < 0) requestedTime = 0;
@@ -22,7 +22,7 @@
   video.addEventListener('playing', () => { started = true; start.hidden = true; status.textContent = ''; });
   video.addEventListener('ended', () => { label.textContent = '重新播放'; start.hidden = false; });
   video.addEventListener('error', () => { status.textContent = '视频暂时无法加载，请刷新页面后重试。'; });
-  video.addEventListener('loadedmetadata', () => { if (requestedTime > 0) seek(requestedTime, autoplay); });
+  video.addEventListener('loadedmetadata', () => { if (requestedTime > 0) seek(requestedTime, false); });
   video.addEventListener('timeupdate', () => {
     let active = -1;
     chapters.forEach((button, index) => { if (video.currentTime >= Number(button.dataset.seek)) active = index; });
@@ -30,13 +30,12 @@
   });
   chapters.forEach(button => button.addEventListener('click', () => {
     seek(Number(button.dataset.seek));
-    if (autoplay) return;
+    if (!touch) return;
     const bounds = video.getBoundingClientRect();
     if (bounds.top < 0 || bounds.bottom > innerHeight) {
       video.scrollIntoView({ block: 'center', behavior: 'instant' });
     }
   }));
-  // Touch browsers may pause autoplay immediately after firing "play".
-  // Keep the poster and the play button until the viewer starts the film.
-  if (autoplay) play();
+  // Start muted on touch and desktop. Keep the play button until playback begins.
+  play();
 })();

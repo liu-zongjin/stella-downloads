@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f7">
-  <meta name="description" content="Stella 是法律人的本地工作空间。用案件首页管理日程与送达，向整卷材料提问，建立自己的法律数据库，用关键词和向量检索查找原文。">
+  <meta name="description" content="Stella 是法律人的本地工作空间。自定义案件首页，跟进日程、送达与财产保全。向整卷材料提问，逐笔核对收付和引文。在本地法律知识库检索原文，选中段落追问。">
   <title>Stella · 让法律工作有条理地发生</title>
   <link rel="canonical" href="https://liu-zongjin.github.io/stella-downloads/">
   <meta property="og:title" content="Stella · 法律人的本地工作空间">
-  <meta property="og:description" content="管理案件，建立本地法律数据库，沿着 AI 的引文回到证据原页。">
-  <meta property="og:image" content="https://liu-zongjin.github.io/stella-downloads/assets/stella-case-home.webp">
+  <meta property="og:description" content="把常用日程和送达放在案件首页。向整卷提问，逐笔核对收付，沿着引文回到证据原页。">
+  <meta property="og:image" content="https://liu-zongjin.github.io/stella-downloads/media/guide-20261220/grid.webp">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles-20261019-2.css">
   <link rel="stylesheet" href="navigation-20261019.css?v=2">
@@ -25,7 +25,7 @@
   <script defer src="scroll-preview.js?v=2"></script>
   <script src="home-workbench-story.js?v=20261219-4" defer></script>
   <link rel="stylesheet" href="inline-install.css?v=20261111">
-  <script defer src="inline-install.js?v=20261219-4"></script>
+  <script defer src="inline-install.js?v=20261220"></script>
   <link rel="stylesheet" href="install-walkthrough.css?v=20261218">
   <script defer src="install-walkthrough.js?v=20261218"></script>
   <link rel="stylesheet" href="film-story-20261129.css?v=20261219-3">
@@ -33,9 +33,9 @@
   <link rel="stylesheet" href="research-story.css?v=20261219">
   <link rel="stylesheet" href="diagram-scenes.css?v=20261219">
   <link rel="stylesheet" href="closing.css?v=20261219">
-  <script defer src="film-story-20261129.js?v=20261218"></script>
+  <script defer src="film-story-20261129.js?v=20261220"></script>
   <script defer src="media-view.js?v=20261219"></script>
-  <script defer src="hero-carousel-20261129.js?v=20261219-3"></script>
+  <script defer src="hero-carousel-20261129.js?v=20261220"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">跳至主要内容</a>
@@ -64,7 +64,7 @@
   <div class="hero-lead">
     <p class="eyebrow hero-eyebrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.4 9.2 14.8 10.6 24 12 14.8 13.4 13.4 14.8 12 24 10.6 14.8 9.2 13.4 0 12 9.2 10.6 10.6 9.2 12 0Z"/></svg>法律人的本地工作空间</p>
     <h1 id="hero-title">让法律工作<br><span class="hero-second">有条理地发生<span class="period">。</span></span></h1>
-    <p class="hero-description">在本机管理案件，建立自己的法律知识库。<br>向整卷提问，从 AI 引文回到证据原页。</p>
+    <p class="hero-description">在本机管理案件，建立自己的法律知识库。<br>向整卷提问，逐笔核算，回到原页查证。</p>
     <div class="hero-actions">
       <a class="button primary" href="#install">开始使用 Stella<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></a>
       <a class="hero-film" href="watch.html"><span class="hero-film-play" aria-hidden="true"></span>观看介绍片 <span class="hero-duration">01:00</span></a>
@@ -73,7 +73,7 @@
   <figure class="hero-feature" data-hero-carousel aria-label="Stella 功能概览">
     <div class="hero-showreel">
       <div class="hero-slides" aria-hidden="true">
-        <img class="hero-slide" src="assets/stella-case-home.webp" alt="" data-label="案件工作台" data-caption="案件管理首页">
+        <img class="hero-slide" src="media/guide-20261220/grid.webp" alt="" data-label="案件工作台" data-caption="案件首页 · 双栏名片">
         <video class="hero-slide is-active" data-carousel-src="media/story-20261129/case-timeline.mp4" data-start="0.1" poster="media/story-20261129/case-timeline.webp" data-label="案件事实时间轴" muted playsinline preload="none"></video>
         <img class="hero-slide" src="assets/stella-cases-showcase.webp" alt="" data-label="案件管理">
         <video class="hero-slide" data-backdrop="dark" data-carousel-src="media/story-20261129/online-filing.mp4" data-start="2.05" poster="media/story-20261129/online-filing.webp" data-label="一张网自动立案" muted playsinline preload="none"></video>
@@ -95,15 +95,15 @@
   <nav class="highlights" aria-label="近期功能亮点">
     <a href="#ai-architecture">
       <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M22 7C13 4 4 10 4 20c0 3 .9 5.8 2.5 8.2L5 35l7-2a15 15 0 0 0 21-13"/><path d="M27 2q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10Z"/><path d="M10 22h.5m4 0h.5m4 0h.5" stroke-width="2.8"/></svg>
-      <span><strong>AI 增强<span class="new-mark">全新架构</span></strong><small>整案提问，逐条溯源</small></span>
+      <span><strong>AI 增强<span class="new-mark">逐笔核算</span></strong><small>整案提问，复核引文</small></span>
     </a>
     <a href="#case-home">
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="28" rx="4"/><path d="M4 14h32M16 14v20m5-13h10m-10 6h6M9 10h.3m4 0h.3"/></svg>
-      <span><strong>案件管理首页</strong><small>速查案件，统筹日程</small></span>
+      <span><strong>自定义案件首页</strong><small>自选卡片，统筹日程</small></span>
     </a>
     <a href="#knowledge">
       <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 8q8-3 16 2 8-5 16-2v24q-8-3-16 2-8-5-16-2ZM20 10v24M9 15q3-1 6 1m-6 5q3-1 6 1"/><path d="M26 7v13l3-3 3 2V7"/></svg>
-      <span><strong>本地私有法律数据库</strong><small>归集法规、文章与笔记</small></span>
+      <span><strong>本地法律知识库</strong><small>选中原文提问，随文记笔记</small></span>
     </a>
     <a href="#vector-search">
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="19" r="5"/><circle cx="26" cy="6" r="3.5"/><circle cx="33" cy="26" r="3.5"/><circle cx="10" cy="33" r="3.5"/><circle cx="6" cy="8" r="2.5"/><path d="m8 10 5 5m6 0 5-6m-3 12 9 4M14 24l-3 6M28 9l4 13M14 32l16-5"/></svg>
@@ -174,17 +174,22 @@
       </div>
 
       <div class="story-track">
-        <section id="ai-architecture" aria-label="AI 增强全新架构">
+        <section id="ai-architecture" aria-label="AI 增强与引文核查">
           <article class="story-scene" id="case-question">
             <div class="scene-copy">
-              <p class="story-kicker">AI 增强 · 全新架构</p>
+              <p class="story-kicker">AI 增强 · 整案问答</p>
               <h3>向整卷提问，<br>回原页核对。</h3>
-              <p>第一笔货款按时付了吗？选中整个案件文件夹，Stella 会按问题查找合同、补充协议和付款凭证，分别列出约定与实际到账的依据。</p>
-              <p>点击引文，回到对应原页。回答会说明实际调阅范围，方便你判断还缺哪些材料。</p>
+              <p>首笔货款哪天到期，哪天到账？在「添加文件」中选择「整个案件文件夹」，Stella 会按问题查找合同、补充协议和银行回单。</p>
+              <p>点开引文，分别核对付款约定和到账记录。回答会说明实际调阅范围，方便你判断还缺哪些材料。</p>
               <details class="story-details">
                 <summary>智能检索与全卷审阅</summary>
-                <p>智能检索按需读取相关页。需要逐份核对时，可以切换到全卷审阅，并检查跳过和未能识读的材料。</p>
-                <p>选择在线模型或云端识读服务时，相关文字或页面会发送给对应服务。使用前请核对材料范围和授权。</p>
+                <p>智能检索按需读取相关页。对比诉请和终审判项时，会优先查找起诉状及各审级判决。需要逐份核对时，可切换到全卷审阅，查看哪些材料被跳过或未能识读。</p>
+                <p>使用在线模型时，智能检索会发送候选文件的相对路径和相关片段，全卷审阅会分批发送所选材料。启用云端识读时，相关页面也会发给对应服务。发送前请核对范围与授权。</p>
+              </details>
+              <details class="story-details">
+                <summary>怎样请模型复核引文？</summary>
+                <p>在文件问答或组合问答开头输入「深度复核：」，再写问题。模型可对照本轮最多 6 处文件引文节选检查结论，提示依据不足或冲突之处。这可能增加一次模型调用。</p>
+                <p>引文无法定位或回答超过 12,000 字时会提示未执行复核。原件真伪和法律适用仍需自行核验。</p>
               </details>
               <a class="technical-link" href="#ai-pipeline">了解技术架构 <span aria-hidden="true">↓</span></a>
             </div>
@@ -211,16 +216,16 @@
               <p class="story-kicker">AI 增强 · 技术架构</p>
               <h3>一条回答，<br>如何生成？</h3>
               <p>先确定本次问题可以使用的来源。案卷按需调页，知识库检索相关段落，法答网和公开案例各自查找原文。</p>
-              <p>组合问答为模型输出预留空间，再把可用的输入额度分给不同来源。每段依据都有编号，回答生成后按编号定位出处。</p>
+              <p>组合问答为不同来源分配篇幅，给原文片段编号。生成回答后，按编号回查出处，提示可能混淆的主体、金额或日期。</p>
               <details class="story-details">
                 <summary>按需调卷的工具与上限</summary>
                 <p>先查文件名和缓存正文（find、grep），按编号调阅原页（read）。遇到附件或补充协议，可继续追查。智能模式最多追加 3 轮检索，每轮最多请求 3 项工具，视觉识读和云端 OCR 合计最多尝试 5 页。</p>
-                <p>统计文件数量这类明确的目录问题可在本机直接完成，无需向模型发送文件正文。</p>
+                <p>小卷中即使文件名没有关键词，也能按正文找线索。短材料已读全且本轮能容纳时，可省去重复检索。统计文件数量这类目录问题可在本机完成。</p>
               </details>
               <details class="story-details">
-                <summary>争点检索与引文核查 · 预览</summary>
-                <p>同时选中案件文件和公开案例时，先从问题和原文提取争点词，再检索裁判事实与理由。判断一份裁判是否直接支持某个观点时，在同一裁判里核对事实和说理，保留待核实的出处。</p>
-                <p>对句末只有一条明确文字引文的陈述，系统检查引文能否支持该事实。例如，只凭合同约定认定已付款，就会提示复核。最终判断仍由办案人作出。</p>
+                <summary>争点检索与引文核查</summary>
+                <p>同时选择案件文件和公开案例时，Stella 从问题和原文提取争点，在同一份裁判里核对事实与说理，区分当事人主张、法院查明和裁判理由。</p>
+                <p>如果回答认定已经付款，引用的却只是付款约定，Stella 会提示核对凭证。对已保存的本案文字引文，可点「纠正依据」，选择在下次遇到同一版本、同一位置的匹配引文时再次核对。</p>
               </details>
               <a class="technical-link" href="#vector-search">查看向量检索原理 <span aria-hidden="true">↓</span></a>
             </div>
@@ -232,7 +237,7 @@
                     <li><strong>确定范围</strong><span>解析问题和本轮选定的资料来源</span><code>Scope</code></li>
                     <li><strong>分路检索</strong><span>分别调阅选中的案卷、知识库或外部资料</span><code>Retrieval</code></li>
                     <li><strong>编排上下文</strong><span>按来源分配输入额度，给原文片段编号</span><code>Context</code></li>
-                    <li><strong>回查引文</strong><span>将回答中的引用映射回文件、页码或段落</span><code>Citations</code></li>
+                    <li><strong>回查引文</strong><span>定位原页，核对约定、主张与实际履行</span><code>Citations</code></li>
                   </ol>
                 </div>
               </div>
@@ -245,27 +250,77 @@
               <figcaption>从提问到出处 <span>货款核对示意 · 虚构资料</span><small class="story-figure-note">各来源保留自己的检索方式，组合问答统一组织依据。</small></figcaption>
             </figure>
           </article>
-        </section>
-        <section id="cases" aria-label="案件管理与中台">
-          <article class="story-scene" id="case-home">
+          <article class="story-scene" id="ai-calculation">
             <div class="scene-copy">
-              <p class="story-kicker">案件管理系统首页</p>
-              <h3>今天开哪场庭，<br>收了哪些文书？</h3>
-              <p>打开案件首页，先看近期安排、收件与送达，再查「一张网」动态。三张卡片可以拖动排序，按自己的习惯留出更多空间。</p>
-              <p>输入当事人或案号，切换办理程序，核对受理机构、联系人和电话。选好案件后，直接进入案件中台。</p>
-              <a class="story-image-link" href="assets/stella-case-home.webp" target="_blank" rel="noopener" aria-label="查看原图：案件管理系统首页（新标签页）">查看原图</a>
+              <p class="story-kicker">AI 增强 · 逐笔核算</p>
+              <h3>扣掉退款，<br>实际收了多少？</h3>
+              <p>两笔货款到账后，卖方又退回一笔。让 Stella 按日期列出收付双方、金额和凭证，沿着算式逐笔回查。</p>
+              <p>Stella 在本机复算可识别的算式，提示收付方向写反、分项与合计不符、缺少凭证却记为零等疑点。导出单份 Word 文稿时，待核对提示随文保留。</p>
+              <a class="technical-link" href="#film-report">查看 Word 报告 <span aria-hidden="true">↓</span></a>
             </div>
             <figure class="story-figure">
-              <div class="story-art"><img src="assets/stella-case-home.webp" width="2940" height="1846" loading="lazy" decoding="async" alt="案件首页的手头案件、速查、收件与送达、近期安排和一张网"></div>
-              <figcaption>案件管理首页 <span>实机界面 · 虚构资料</span><small class="story-figure-note">手头案件和近期安排同屏查看，办理程序可随案切换。</small></figcaption>
+              <div class="story-art exhibit">
+                <div class="transcript">
+                  <div class="exhibit-bar"><b>逐笔核算</b><span>设备采购合同纠纷 · 卖方账户</span></div>
+                  <p class="query">截至 6 月底，卖方净收多少？</p>
+                  <div class="answer">
+                    <strong><i aria-hidden="true">✦</i> Stella</strong>
+                    <p>两笔入账<sup>1</sup>，一笔退款<sup>2</sup>。<br>净收（30 + 12 − 2）万元 = <b>40&nbsp;万元</b></p>
+                  </div>
+                  <div class="citations">
+                    <div><header><sup>1</sup>银行流水 <small>第 1 页</small></header><p>6 月 13 日　入账 <mark>30 万元</mark><br>6 月 20 日　入账 <mark>12 万元</mark></p></div>
+                    <div><header><sup>2</sup>退款回单 <small>第 1 页</small></header><p>6 月 26 日　转出 <mark>2 万元</mark><br>附言　退还设备款</p></div>
+                  </div>
+                </div>
+              </div>
+              <figcaption>收款与退款 <span>核算示意 · 虚构资料</span><small class="story-figure-note">两笔入账合计 42 万元，退款从入账合计中扣除一次。</small></figcaption>
+            </figure>
+          </article>
+        </section>
+        <section id="cases" aria-label="案件管理与中台">
+          <article class="story-scene film-scene" id="case-home">
+            <div class="scene-copy">
+              <p class="story-kicker">案件首页 · 自定义布局</p>
+              <h3>把今天要办的事，<br>放在首页。</h3>
+              <p>在「手头案件」旁点「布局」。用「双栏名片」并排查看当事人和联系人，或切到「办案日程」，查看本案未来 30 天的安排，直接添加待办。</p>
+              <p>从七种卡片中选三张放在下方。把「待办清单」放到「收件与送达」旁，拖动调整顺序和高度，点「完成」保存。</p>
+              <details class="story-details">
+                <summary>还有哪些卡片和布局？</summary>
+                <p>还可选「一张网」「近期安排」「开庭日程」「期限提醒」和「置顶联系人」。「近期安排」会记住上次选择的 7 天、14 天或 30 天。</p>
+                <p>上方也可用「经典概览」逐项查看资料。宽屏与窄屏分别记住上下区域的高度比例。<a class="technical-link" href="assets/stella-case-home.webp" target="_blank" rel="noopener">查看经典概览原图 ↗</a></p>
+              </details>
+            </div>
+            <figure class="story-figure">
+              <div class="story-art story-film">
+                <video data-inline-film data-src="media/guide-20261220/grid.mp4" poster="media/guide-20261220/grid.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="切换双栏名片，将一张网卡片替换为待办清单"></video>
+              </div>
+              <figcaption>调整案件首页 <span>实机演示 · 虚构资料</span><small class="story-figure-note">点「布局」，切到「双栏名片」，再把「一张网」换成「待办清单」。</small></figcaption>
+            </figure>
+          </article>
+          <article class="story-scene film-scene" id="case-inbox">
+            <div class="scene-copy">
+              <p class="story-kicker">案件首页 · 收件与送达</p>
+              <h3>这份举证通知书，<br>对应哪件案？</h3>
+              <p>在「收件与送达」点「查看全部」，按来源筛选司法短信、一张网记录和未读司法邮件。打开已关联的送达通知，点「速查本案」查看案号和经办人。</p>
+              <p>看完短信或邮件，返回时筛选条件、搜索词和滚动位置都还在。</p>
+              <details class="story-details">
+                <summary>知道案号，怎么找联系人？</summary>
+                <p>在首页速查框输入当事人或案号，再加上「书记员电话」。切换办理程序，核对受理机构和联系人后复制号码。也可直接打开案件文件夹或进入案件中台。</p>
+              </details>
+            </div>
+            <figure class="story-figure">
+              <div class="story-art story-film">
+                <video data-inline-film data-src="media/guide-20261220/inbox.mp4" poster="media/guide-20261220/inbox.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="筛选一张网送达记录，从举证通知书速查本案并打开详情"></video>
+              </div>
+              <figcaption>从送达通知找到案件 <span>实机演示 · 虚构资料</span><small class="story-figure-note">筛选「一张网」，打开举证通知书，从「速查本案」进入案件详情。</small></figcaption>
             </figure>
           </article>
           <article class="story-scene film-scene" id="film-case-intake">
             <div class="scene-copy">
               <p class="story-kicker">案件中台</p>
               <h3 id="cases-title">从材料开始，<br>建立案件。</h3>
-              <p>绑定已有文件夹，选择案件材料。Stella 辅助识别当事人、案由和案件信息，确认后进入同一个案件工作区。</p>
-              <p>材料留在本地，案件信息可以继续核对和修改。</p>
+              <p>选中起诉状、答辩状或合同，请已配置的模型识别当事人。对照原文标明委托人，核对案号、案由后保存。</p>
+              <p>也可直接手动建案，无需配置 AI。新手引导里有两种建案方式的实机录屏，可按步骤回看，随时打开表单跟着做。</p>
             </div>
             <figure class="story-figure">
               <div class="story-art story-film">
@@ -308,6 +363,10 @@
               <h3 id="cases-more-title">一本台账，<br>跟进每件案。</h3>
               <p>把普通案件、系列案件、开庭、待办、保全和诉讼期限放在同一个台账。从这里进入案件，继续处理材料和庭前事项。</p>
               <p>支持 Excel 批量导入、更新和回退。各类期限可分别记录和提醒，案件日历可同步 Apple 日历，委托人可同步 iCloud 联系人。</p>
+              <details class="story-details">
+                <summary>怎样从日历登记新事项？</summary>
+                <p>点「新增日程」，选择待办、开庭、财产保全或上诉/异议期。可以连续添加材料辅助识别，也可以直接填写。待办可设重复频率，保全可分组录入并单独关联续封材料。</p>
+              </details>
               <a class="story-image-link" href="assets/stella-cases-showcase.webp" target="_blank" rel="noopener" aria-label="查看原图：案件台账（新标签页）">查看原图</a>
             </div>
             <figure class="story-figure">
@@ -367,7 +426,8 @@
             <div class="scene-copy">
               <p class="story-kicker">AI 增强 · 案件研究</p>
               <h3>带着案卷，<br>查找相关观点。</h3>
-              <p>选择本案文件和知识库，提出研究问题。处理进度、检索来源与回答依据随任务展示。</p>
+              <p>选中本案文件和知识库，围绕争点提问。还可以直接点「类案检索」，输入争议问题，无需先绑定案件。</p>
+              <p>用互联网公开信息检索，也可按次授权已配置的专业法律数据库。公开资料不足时，点「MCP 补查」选择要查的库，调用前可查看积分提示。</p>
               <details class="story-details" id="story-research">
                 <summary>更多研究来源与工具</summary>
                 <p>也可选择公开案例和已连接的资料来源，按时间、来源、领域或关键词检索，将议题设为长期监测。</p>
@@ -385,7 +445,8 @@
             <div class="scene-copy">
               <p class="story-kicker">AI 回答 · 追溯知识原文</p>
               <h3>观点背后，<br>看到依据。</h3>
-              <p>归纳争议焦点和双方观点后，点击回答中的依据，直接打开对应文章并定位原文。</p>
+              <p>点击回答中的依据，打开对应文章并定位原文。检索类案时，还能在 Stella 内阅读裁判正文，核对法院采纳了哪些事实、如何说理。</p>
+              <p>当事人的主张、法院查明的事实和裁判理由分开核对。缺少关键依据或说理方向不符的案例，留供复核或对照。</p>
             </div>
             <figure class="story-figure">
               <div class="story-art story-film">
@@ -398,7 +459,8 @@
             <div class="scene-copy">
               <p class="story-kicker">Word 报告</p>
               <h3>研究成果，<br>带回本地。</h3>
-              <p>选择文书排版格式，将研究结果生成可编辑的 Word 报告。完成后可从下载中心打开本地成果，继续完善。</p>
+              <p>从类案检索结果中勾选裁判，选择标准版、紧凑版或专题版，生成可编辑的 Word 核对稿。仅供对照的案例默认不选，手动选入后会标明用途。</p>
+              <p>问答导出的 Word 文稿可保留引文、出处和可编辑表格。打开下载中心，继续核对原文与待核事项。</p>
             </div>
             <figure class="story-figure">
               <div class="story-art story-film">
@@ -413,8 +475,12 @@
             <div class="scene-copy">
               <p class="story-kicker">司法短信</p>
               <h3>收到短信，<br>记入日历。</h3>
-              <p>在已完成同步与授权的 Mac 上，司法短信可以归入案件文件夹，识别后的事项可加入 Stella 与 iCloud 日历，或记为待办。</p>
-              <p>Windows 也可通过文本、TXT 或截图预览确认后导入。</p>
+              <p>在 Mac 上用「同步助手」设置读取权限，也可以在 Mac 或 Windows 上粘贴短信、导入文本文件或截图。核对案号和事项后，记入案件日历或待办。</p>
+              <p>收到查封财产清单等文书时，对照原件逐项核对财产和起止日期。确认后可一次登记多项财产保全，关联相应文书。</p>
+              <details class="story-details">
+                <summary>保全快到期时，如何准备续封？</summary>
+                <p>对符合条件的未结案件，Stella 运行时会从登记的到期日前 45 天起尝试生成续封申请书，存入案件文件夹供核对。请自行确认期限、内容并办理提交。</p>
+              </details>
             </div>
             <figure class="story-figure">
               <div class="story-art story-film">
@@ -460,8 +526,8 @@
               </ol>
               <details class="story-details delivery-requirements">
                 <summary>自动归档需要哪些条件？</summary>
-                <p>需开启 iPhone 到 Mac 的 iCloud 信息同步，授权 Stella 读取「信息」、启用自动扫描，并设置识别服务和收件手机号。导入时间取决于 iCloud 同步和 Stella 的扫描间隔。示例中的案件已绑定可用的本地文件夹。</p>
-                <p>无法匹配案件、核验失败或需要本人登录时，按 Stella 的提示处理。法院账户同步和立案辅助也需要本人按应用提示核对。</p>
+                <p>确认 iPhone 短信已同步到 Mac「信息」，授权读取，设置识别服务和收件手机号，再按需开启定时读取、案件自动处理和文书下载。示例中的案件已绑定本地文件夹。</p>
+                <p>自动下载文书可能产生签收回执，开启前请核对设置。无法匹配案件、核验失败或需要本人登录时，按 Stella 提示处理。</p>
               </details>
             </div>
 
@@ -574,7 +640,8 @@
             <div class="scene-copy">
               <p class="story-kicker">快捷键</p>
               <h3>常用功能，<br>一键打开。</h3>
-              <p>为常用功能设置快捷键，保留熟悉的操作方式。</p>
+              <p>为常用功能设置快捷键。在 Mac 菜单栏点 Stella 图标，也能直接打开案件速查、一张网、AI 增强、知识库搜索或邮箱。</p>
+              <p>点顶栏的「案件系统」或「已打开文章」，按最近查看的顺序切换页面。关掉所有标签后，点「案件管理系统」回到案件首页。</p>
             </div>
             <figure class="story-figure">
               <div class="story-art story-film">
@@ -607,7 +674,7 @@
             <div class="scene-copy">
               <p class="story-kicker">一张网自动立案</p>
               <h3>网上立案，<br>本该简单。</h3>
-              <p>绑定材料文件夹，扫描识别并核对信息，协助准备法院官网草稿和附件。</p>
+              <p>绑定材料文件夹，识别并核对信息，准备法院官网草稿和附件。申请执行国内仲裁裁决时，可单独核对仲裁机构和文号。</p>
               <p>身份核验、电子签名和最终提交，由律师本人完成。</p>
             </div>
             <figure class="story-figure">
@@ -623,12 +690,17 @@
             <div class="scene-copy">
               <p class="story-kicker">本地私有法律数据库</p>
               <h3 id="knowledge-title">建一座自己的<br>法律知识库。</h3>
-              <p>把法规、裁判文书、实务文章与办案笔记收在本机。按专业领域和自定义目录整理，批注可以关联案件，也能跳回原文。</p>
-              <p>在知识中心按争点查找已核验的结论，对照适用条件、例外和原文依据。</p>
+              <p>把法规、裁判文书和实务文章收在本机。读到有疑问的段落，选中原文点「问 AI」，在侧栏追问，再点「定位原文」回看上下文。</p>
+              <p>切回阅读笔记，草稿还在。批注可以关联多个案件，选文问答按文章和选段保存，方便下次接着读。</p>
+              <details class="story-details">
+                <summary>选文问答会联网吗？</summary>
+                <p>默认优先使用模型联网，可点「自动联网」关闭网页搜索。回答会标明模型返回的来源、补充检索的网页，或提示缺少可核验的来源。</p>
+                <p>关闭搜索后，所选在线模型仍需接收问题、选文和相关上下文。选文问答可按组删除，不进入全局问答历史或长期记忆。</p>
+              </details>
               <details class="story-details">
                 <summary>从收录、整理到范围问答</summary>
-                <p>收录来源还包括国家法规库、会议录音与飞书链接。知识可按自定义库、标签组、专业领域和作者整理，全文检索覆盖标题、摘要、正文与笔记，并高亮命中位置。</p>
-                <p>可对一篇文章、一组标签、一个目录或案件文件提问。知识中心组织法律问题、规则结论与原文依据，供后续检索和核验。</p>
+                <p>网页收录可在后台继续，关闭弹窗后仍会提示结果。国家法规库、会议录音与飞书链接等资料可按目录、标签、专业领域和作者整理。全文检索覆盖标题、摘要、正文与笔记。</p>
+                <p>可对一篇文章、一组标签、一个目录或案件文件提问。在知识中心按争点查找已核验的结论，对照适用条件、例外和原文依据。</p>
               </details>
               <a class="story-image-link" href="assets/stella-reading-showcase.webp" target="_blank" rel="noopener" aria-label="查看原图：文章阅读工作台（新标签页）">查看原图</a>
             </div>
@@ -763,25 +835,78 @@
     </ol>
   </div>
 </section>
-<div id="install-instructions"><iframe class="inline-install-frame" src="download.html?embedded=1&amp;v=20261219-4" title="Stella 安装指引" loading="lazy" scrolling="no"></iframe><p class="inline-install-fallback"><a href="download.html">在独立页面打开安装指引 ↗</a></p></div></section>
+<div id="install-instructions"><iframe class="inline-install-frame" src="download.html?embedded=1&amp;v=20261220" title="Stella 安装指引" loading="lazy" scrolling="no"></iframe><p class="inline-install-fallback"><a href="download.html">在独立页面打开安装指引 ↗</a></p></div></section>
 <section class="updates-section wrap" id="updates" aria-labelledby="updates-title">
   <div class="updates-intro">
     <p class="eyebrow section-number">更新日志</p>
     <h2 id="updates-title">Stella 近况</h2>
-    <p>在 Stella 内检查更新，即可获取稳定通道的新功能。开发预览中的变化，以后续稳定版记录为准。</p>
+    <p>在 Mac 应用菜单或 Windows 工作台点「检查更新」，确认后即可更新到稳定版。</p>
     <div class="updates-links">
       <a class="updates-source" href="https://github.com/liu-zongjin/apex-legal-os/blob/stella-stable/CHANGELOG.md" target="_blank" rel="noopener noreferrer">稳定通道记录 ↗</a>
       <a class="updates-source" href="https://github.com/liu-zongjin/apex-legal-os/blob/main/CHANGELOG.md" target="_blank" rel="noopener noreferrer">完整源码记录 ↗</a>
     </div>
   </div>
   <div class="updates-list">
-    <article class="update-entry"><span class="update-date">2026-12-18</span><span class="update-badge preview">开发预览</span><div>
-      <h3>AI 增强全新架构 · 争点与引文核查</h3>
+    <article class="update-entry"><span class="update-date">2026-12-20</span><span class="update-badge">稳定通道</span><div>
+      <h3>逐笔核算与选文问答</h3>
+      <ul>
+        <li>文件和组合问答按收付双方、日期和凭证列明算式。本机复算可识别的等式，提示重复冲抵、合计不符等疑点。单份 Word 文稿保留引文和待核对提示。</li>
+        <li>阅读时选中段落点「问 AI」，可在侧栏追问、定位原文。切回笔记保留草稿，问答按选文分组保存。</li>
+        <li>回答生成时意外断线，本地服务仍在运行的情况下，重连后可取回结果。主动停止会取消本次回答。</li>
+      </ul>
+      <div class="updates-links">
+        <a href="#ai-calculation">看收付核算示例 ↑</a>
+        <a href="#story-reading">了解选文问答 ↑</a>
+      </div>
+    </div></article>
+    <article class="update-entry"><span class="update-date">2026-12-20</span><span class="update-badge">稳定通道</span><div>
+      <h3>司法短信、财产保全与新手引导</h3>
+      <ul>
+        <li>Mac 同步助手可打开系统权限页，在访达中选中需要授权的程序。返回 Stella 自动检测权限，确认后再扫描导入。</li>
+        <li>从送达文书识别多项财产保全，逐项核对财产、期限和原件后一次登记。已归案的短信也能补录。</li>
+        <li>新手引导用实机录屏演示建案、整案问答、案件速查和收件等操作。可调速、按步骤跳转，打开对应功能练习后还能接着看。</li>
+        <li>顶栏可按最近查看顺序切换页面。文章、笔记和 AI 问答关联案件时，长案名自动换行，优先显示命中的案号。</li>
+      </ul>
+      <a href="#messages">了解司法短信与保全 ↑</a>
+    </div></article>
+    <article class="update-entry"><span class="update-date">2026-12-19</span><span class="update-badge">稳定通道</span><div>
+      <h3>自定义案件首页与收件列表</h3>
+      <ul>
+        <li>「手头案件」新增双栏名片和办案日程。可查看本案未来 30 天的安排，直接新建关联待办。</li>
+        <li>从七种卡片中任选三张，替换或拖动排序。「近期安排」记住上次选择的天数。查看短信或邮件后，返回原列表可接着处理下一条。</li>
+        <li>案件日历可直接新增待办、开庭、财产保全和上诉/异议期。司法短信支持手动录入，也可从文本或截图导入。</li>
+        <li>修复窄屏底栏遮挡邮件发送、列表末项及弹窗按钮的问题。从系列案返回列表时，清除残留的加载提示。</li>
+      </ul>
+      <div class="updates-links">
+        <a href="#case-home">看首页布局演示 ↑</a>
+        <a href="#case-inbox">从送达通知查案件 ↑</a>
+      </div>
+    </div></article>
+    <article class="update-entry"><span class="update-date">2026-12-19</span><span class="update-badge">稳定通道</span><div>
+      <h3>整案问答、诉请比对与引文复核</h3>
+      <ul>
+        <li>智能检索可按正文找到文件名未提及的关联材料。对比诉请与终审判项时，优先调阅起诉状和各审级判决，分别标注原判与本审处理的出处。</li>
+        <li>在文件或组合问答开头输入「深度复核：」，可请模型对照本轮最多 6 处文件引文节选核查结论。依据不足、存在冲突或未能复核时会提示。</li>
+        <li>核对二审维持的给付判项时，如果二审主文只列项目和金额，可在已调阅材料里回查一审主文。能唯一对应时补上引文，方便确认谁应向谁付款。</li>
+      </ul>
+      <div class="updates-links">
+        <a href="#case-question">了解整案问答 ↑</a>
+        <a href="#ai-pipeline">查看引文核查流程 ↑</a>
+      </div>
+    </div></article>
+    <details class="updates-history">
+      <summary>更早的更新日志<span aria-hidden="true">＋</span></summary>
+    <article class="update-entry"><span class="update-date">2026-12-18</span><span class="update-badge">次日进入稳定通道</span><div>
+      <h3>AI 增强 · 争点与引文核查</h3>
       <ul>
         <li>同时检索案件文件和公开案例时，从原文提炼争点，按裁判事实和说理补查，提示需要进一步核实的依据。</li>
+        <li>类案检索可按次选择公开信息和专业法律数据库，在应用内核对裁判原文，勾选案例后任选三种版式之一生成 Word 报告。</li>
         <li>文件问答、组合问答和案件中台共用证据核查规则。可纠正已保存的本案文字引文，选择在下次遇到同一版本、同一位置的引文时再次核对。</li>
       </ul>
-      <a href="#ai-pipeline">了解 AI 架构 ↑</a>
+      <div class="updates-links">
+        <a href="#ai-pipeline">了解 AI 架构 ↑</a>
+        <a href="#case-research">查看类案检索 ↑</a>
+      </div>
     </div></article>
     <article class="update-entry"><span class="update-date">2026-12-18</span><span class="update-badge">稳定通道</span><div>
       <h3>案件管理系统首页</h3>
@@ -799,8 +924,6 @@
       </ul>
       <a href="#vector-search">了解向量化知识处理与检索 ↑</a>
     </div></article>
-    <details class="updates-history">
-      <summary>更早的更新日志<span aria-hidden="true">＋</span></summary>
 <article class="update-entry"><span class="update-date">2026-12-02</span><span class="update-badge">稳定通道</span><div><h3>诉讼可视化与案件中台</h3><ul><li>按案件材料和指令生成诉讼图稿，在画布上编辑、核对出处并局部修改，支持导出 SVG 或 PNG。</li><li>材料分析可逐条回看原件，案件研究可拟定要点草稿。核对文书事实时，可并排查看原句和材料依据，再带入证据目录及证据册编排。</li><li>多窗口保存冲突时保留当前草稿供核对，重新打开工作台可继续已有记录。</li></ul></div></article>
 <article class="update-entry"><span class="update-date">2026-12-02</span><span class="update-badge">稳定通道</span><div><h3>探索、首页目录与 AI 增强</h3><ul><li>知识库工具栏可进入「探索」，开展法律检索、企业尽调和动态监测。法律检索结果显示来源覆盖和正文核验状态，可预览、入库或加入研究项目。</li><li>首页侧栏整合目录搜索和管理。AI 增强集中展示回答范围，按检索来源、文件和对话设置组织操作。</li></ul></div></article>
 <article class="update-entry"><span class="update-date">2026-12-01</span><span class="update-badge">稳定通道</span><div><h3>联网搜索、案件目录与自动化立案</h3><ul><li>AI 增强可在已配置的元宝、博查和 Tavily 等搜索服务间切换，展示可用的额度信息。</li><li>工作空间设置集中管理案件文件夹命名。案件中台可确认或重新绑定目录、选择时间轴材料，并合并重复提取的同一事件。</li><li>自动化立案改善扫描材料和授权代理人识别，重新识别时保留已填写内容，并减少送达地址格式差异造成的误报。</li></ul></div></article>
@@ -831,10 +954,12 @@
   </div>
   <div class="faq-list">
     <details><summary>Stella 适合谁？<span aria-hidden="true">＋</span></summary><p>Stella 为律师与法务人员提供本地工作空间。安装后即可整理案件和知识，邮箱、法院与 AI 功能按需配置。律所内部审批、会议和设备接入可联系作者定制。</p></details>
-    <details><summary>案件和知识库资料会发到哪里？<span aria-hidden="true">＋</span></summary><p>案件记录、收录的文章和向量索引保存在本机。使用在线模型、云端 OCR、联网检索或外部数据库时，问题、相关文字、页面或检索词可能发送给相应服务商。处理敏感材料前，请核对本轮选中的范围、服务和授权。</p></details>
+    <details><summary>第一次使用，需要先配置 AI 吗？<span aria-hidden="true">＋</span></summary><p>手动建案、登记日程和整理知识都可以直接开始。要从材料识别建案或向整卷提问，请先接入模型。设置顶部可以重新打开「新手引导」，按步骤看实机录屏，也能直接进入对应功能。</p></details>
+    <details><summary>案件和知识库资料会发到哪里？<span aria-hidden="true">＋</span></summary><p>案件记录、文章和向量索引保存在本机。使用在线模型时，智能检索会发送候选文件的相对路径和相关片段，全卷审阅会分批发送所选材料。选文问答即使关闭网页搜索，也会把问题、选文和相关上下文交给所选模型。启用云端识读或外部数据库前，请核对材料范围与服务授权。</p></details>
+    <details><summary>怎样核对 AI 回答里的金额和出处？<span aria-hidden="true">＋</span></summary><p>先点引文查看原件，逐笔核对收付双方、日期、金额和条件。需要进一步检查时，在文件或组合问答开头输入「深度复核：」，再写问题。模型最多检查本轮 6 处可定位的文件引文节选。算式相符仍需核实凭证和款项归属。</p></details>
     <details><summary>能在什么电脑上运行？<span aria-hidden="true">＋</span></summary><p>Mac 支持 macOS 12 及以上的 Apple 芯片或 Intel 机型。Windows 通过本机浏览器使用，支持 Windows 10 1909 及以上或 Windows 11 的 Intel、AMD 64 位电脑，暂不支持 ARM、32 位或 Windows Server。Windows 版仍在测试，部分组件需另行安装。</p></details>
     <details><summary>在哪里查看源码和许可？<span aria-hidden="true">＋</span></summary><p>可在 <a href="https://github.com/liu-zongjin/apex-legal-os">GitHub 查看应用源码与许可 ↗</a>。第三方材料遵循各自许可，历史安装包以包内的许可为准。</p></details>
-    <details><summary>如何接入司法短信和一张网？<span aria-hidden="true">＋</span></summary><p>在 Mac 上开启「信息」同步，授予相关读取权限并配置识别服务。Windows 支持粘贴文本、导入 TXT 或截图，预览确认后导入。一张网需要登录本人的人民法院在线服务账户，按提示完成核验和最终提交。</p></details>
+    <details><summary>如何接入司法短信和一张网？<span aria-hidden="true">＋</span></summary><p>在 Mac 上先确认手机短信已同步到「信息」，再到「司法短信」点「开始设置」。同步助手会引导授权，检测权限时不会导入短信。Mac 和 Windows 均可手动粘贴原文、读取文本文件或截图，核对后导入。一张网需要登录本人的人民法院在线服务账户，按提示完成核验和最终提交。</p></details>
     <details><summary>使用 AI 和联网功能需要准备什么？<span aria-hidden="true">＋</span></summary><p>AI、邮箱、法院服务及 MCP 等功能使用你自己的账号或密钥。调用外部模型和专业数据库可能产生费用，取决于所选服务。浏览器自动化等功能按提示配置相关组件。</p></details>
     <details><summary>如何更新或反馈问题？<span aria-hidden="true">＋</span></summary><p>在 Mac 应用菜单或 Windows 工作台选择「检查更新」，确认后从稳定通道更新。旧版本或更新失败时，可按<a href="#install-instructions">安装指引</a>请 AI 助手协助。升级前请备份重要资料。反馈问题请前往 <a href="https://github.com/liu-zongjin/apex-legal-os/issues/new">GitHub Issues ↗</a>，避免上传敏感资料。</p></details>
   </div>

@@ -17,6 +17,9 @@
     }
   };
   rememberHash();
+  // The story can grow before the lazy guide is close enough to load. Settle
+  // an initial deep link after layout, then use measured guide heights below.
+  if (pendingHash) window.addEventListener('load', () => requestAnimationFrame(realignPendingHash), { once: true });
   window.addEventListener('hashchange', rememberHash);
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(type =>
     window.addEventListener(type, clearPendingHash, { passive: true })

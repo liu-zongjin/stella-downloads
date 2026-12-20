@@ -28,9 +28,8 @@
     return step;
   });
   carousel.querySelector('.reel-steps').append(...steps);
-  const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-  let running = motion.matches;
-  let current = running ? Math.max(0, slides.findIndex(slide => slide.classList.contains('is-active'))) : 0;
+  let running = true;
+  let current = Math.max(0, slides.findIndex(slide => slide.classList.contains('is-active')));
   let visible = !('IntersectionObserver' in window);
   let timer;
 
@@ -107,7 +106,6 @@
       refresh();
     }
   });
-  motion.addEventListener('change', () => { running = motion.matches; refresh(); });
   document.addEventListener('visibilitychange', refresh);
   document.addEventListener('stella:preview', refresh);
   if ('IntersectionObserver' in window) {

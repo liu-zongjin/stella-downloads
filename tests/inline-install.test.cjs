@@ -31,6 +31,19 @@ function setup({ hash = '#updates', targetFollows = true, protocol = 'https:' } 
   return { frame, handlers, calls, location, resize: () => resize() };
 }
 
+test('an initial updates link settles even before the lazy guide loads, unless the reader has moved', () => {
+  const initial = setup();
+  initial.handlers.load();
+  assert.deepEqual(initial.calls.map(call => call.behavior), ['instant']);
+  const scrolled = setup();
+  scrolled.handlers.touchstart();
+  scrolled.handlers.load();
+  assert.equal(scrolled.calls.length, 0);
+  const above = setup({hash: '#case-home', targetFollows: false});
+  above.handlers.load();
+  assert.equal(above.calls.length, 0);
+});
+
 test('resizing the embedded guide realigns a pending link below it', () => {
   const state = setup();state.handlers['frame:load']();
   assert.equal(state.frame.style.height, '900px');
