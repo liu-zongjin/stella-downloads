@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f7">
-  <meta name="description" content="Stella 是法律人的本地工作空间。整理案件和法律知识，核对整卷材料与引文。按需接入 WorkBuddy 或 Codex，拆分扫描件、起草文书、编排证据并准备一张网立案草稿。">
+  <meta name="description" content="Stella 是法律人的本地工作空间。在电脑上整理案件和法律知识，用手机离线查案、记待办。按需接入 WorkBuddy 或 Codex，拆分扫描件、起草文书、编排证据并准备一张网立案草稿。">
   <title>Stella · 让法律工作有条理地发生</title>
   <link rel="canonical" href="https://liu-zongjin.github.io/stella-downloads/">
   <meta property="og:title" content="Stella · 法律人的本地工作空间">
-  <meta property="og:description" content="在本机管理案件和知识，向整卷提问。接入 WorkBuddy 或 Codex，从一份合同整理时间轴、起草文书和编排证据。">
+  <meta property="og:description" content="在电脑上管理案件和知识，用手机离线查案、记待办。接入 WorkBuddy 或 Codex，从一份合同整理时间轴、起草文书和编排证据。">
   <meta property="og:image" content="https://liu-zongjin.github.io/stella-downloads/media/guide-20261220/grid.webp">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles-20261019-2.css">
@@ -71,8 +71,9 @@
       <a class="hero-film" href="watch.html"><span class="hero-film-play" aria-hidden="true"></span>观看介绍片 <span class="hero-duration">01:00</span></a>
     </div>
     <nav class="hero-latest" aria-label="本期新功能">
-      <a href="#task-center">WorkBuddy 与 Codex</a>
-      <a href="#document-drafting">起草文书与证据</a>
+      <a href="#phone-sync">手机同步</a>
+      <a href="#task-center" aria-label="AI 任务中心，了解 WorkBuddy 与 Codex">AI 任务中心</a>
+      <a href="#document-drafting">起草文书</a>
     </nav>
   </div>
   <figure class="hero-feature" data-hero-carousel aria-label="Stella 功能概览">
@@ -297,14 +298,15 @@
               <p>转交只填好草稿。核对接收方和原件后，在 Stella 发给 Codex，或到 WorkBuddy 客户端发送。办完回到本案，逐条核对事件和出处。</p>
               <details class="story-details">
                 <summary>两个智能体各能看到什么？</summary>
-                <p>从顶栏进入，按需连接其中一个或两个。读取、新增、最近任务和常用设置各自独立。普通提问只关联案件时不会交出整卷。选定文件后，文件名、原文和页图可能交给云端模型。</p>
+                <p>从顶栏进入，分别连接和授权。普通提问或研究时，如果案件已绑定可用目录、智能体已有「材料与归档」权限，关联案件就会预选整个案件文件夹。可改选几份原件或移除本案材料。确认清单并授权后，智能体才可按需调阅。文件名、正文和页图可能发往云端模型。</p>
                 <p>WorkBuddy 可按新增授权直接办理写入。Codex 默认原生模式可使用终端等工具，可能读取工作目录外的文件。敏感材料可选隔离模式，仅开放本次获准的 Stella 工具。</p>
               </details>
               <details class="story-details">
                 <summary>关掉任务页，怎样继续？</summary>
-                <p>从「最近任务」回到进度和答复。在有效的 Codex 普通问答中可追加材料或停止执行。WorkBuddy 可带着上次回答新开任务。到「任务与历史」按案号、关键词或日期查找，有准确记录且权限有效时，还能从操作明细定位原件。</p>
+                <p>刷新后，「最近任务」会展开刚才查看的对话。中断时，在「任务与历史」的「未完成」里找回已保存的进度。复用要求时请重新选材、确认并发送。有效的 Codex 普通问答可追加材料，WorkBuddy 可带着上次回答新开任务。</p>
+                <p>新会话默认在本机长期保留，已设过期限的沿用原设置。敏感任务可选「仅本次临时使用」。保存对话不会延长原件调阅权限，临时成果文件请及时另存。</p>
               </details>
-              <a class="technical-link" href="#release-agents">查看权限与保存方式 <span aria-hidden="true">↓</span></a>
+              <a class="technical-link" href="#release-mobile">查看权限与保存方式 <span aria-hidden="true">↓</span></a>
             </div>
             <figure class="story-figure">
               <div class="story-art exhibit">
@@ -326,7 +328,7 @@
               <p class="story-kicker">整份材料与智能拆分 PDF</p>
               <h3>一卷扫描件，<br>按内容分开。</h3>
               <p>合同、送货单和回单扫进了同一个 PDF？在「快捷操作中心」的「案件」里选「智能拆分 PDF」，加上命名要求。Stella 检查页码是否连续、完整，按原页序分件，另建文件夹。</p>
-              <p>要处理一批材料，可以直接拖入或选择本地文件夹。点目录名核对相对路径和未纳入的文件数，也能整组移除。</p>
+              <p>要补充一批材料，点「添加本地材料」选择文件或文件夹，也可以直接拖入。点目录名核对相对路径和未纳入的文件数，也能整组移除。</p>
               <details class="story-details">
                 <summary>大目录怎样按需调阅？</summary>
                 <p>优先用「选择文件夹」。先在本机列出清单，核对后再发送。普通提问也能从案件里选整卷、子目录或个别原件。任务记录区分获准范围与实际打开的文件，打开过的文件仍可能只读了部分页面。</p>
@@ -359,14 +361,14 @@
               <p class="story-kicker">诉讼与仲裁文书起草</p>
               <h3>起草一份文书，<br>配好一套证据。</h3>
               <p>从案件中台案名旁或任务中心进入「起草文书」。写明我方身份和要求，在「生成内容」里核对文书、证据清单和证据合集。可以先审方案，再生成初稿。</p>
-              <p>关联案件后默认按需调阅整案。可缩小范围，把内部讨论稿标成「仅供分析」。交稿后，按待核事项回看原件、金额和引文。</p>
+              <p>关联案件后可缩小默认的整案范围，把内部讨论稿标成「仅供分析」。拖动证据调整顺序。检查生成的 Word 时，Stella 在本机预览副本，若只能看首页或核对结构，会注明限制。</p>
               <details class="story-details">
                 <summary>旧案只想借版式，怎么做？</summary>
                 <p>在起草页展开「写作技能与范本」，上传 DOC 或 DOCX，选「仅套版式」时只提供本机提取的格式参数。要模仿行文，可为每份文书选技能和多份范本，用「按这份排版」固定其中一份的格式。仿写会提供未脱敏的范本副本，请先处理敏感信息。</p>
               </details>
               <details class="story-details">
                 <summary>补一份证据，原稿还在吗？</summary>
-                <p>回到「本案文稿」打开已保存的版本。可补证、调整编号并联动文中引用，也能导入手改稿另存新版。金额、请求等实质改动逐项确认，上一版保留。</p>
+                <p>已保存到案件的文书，可从任务记录或「本案文稿」打开。可补证、调整编号并联动文中引用，也能导入手改稿另存新版。金额、请求等实质改动逐项确认，上一版保留。</p>
               </details>
             </div>
             <figure class="story-figure">
@@ -407,6 +409,37 @@
                 <video data-inline-film data-src="media/guide-20261220/grid.mp4" poster="media/guide-20261220/grid.webp" width="1280" height="800" muted loop playsinline preload="none" aria-label="切换双栏名片，将一张网卡片替换为待办清单"></video>
               </div>
               <figcaption>调整案件首页 <span>实机演示 · 虚构资料</span><small class="story-figure-note">点「布局」，切到「双栏名片」，再把「一张网」换成「待办清单」。</small></figcaption>
+            </figure>
+          </article>
+          <article class="story-scene" id="phone-sync">
+            <div class="scene-copy">
+              <p class="story-kicker">手机同步 · 离线工作台</p>
+              <h3>开完庭，<br>记下要补的材料。</h3>
+              <p>出门前，用手机打开「离线工作台」，等案件列表更新。到了法院，即使没有网络，也能按案号查到这件案，补一条庭审记录，再给自己加个待办。</p>
+              <p>回到原网络，电脑运行着 Stella，手机把原页面切回前台，记录就会自动传回。没传成功的内容留在「待同步」，可以查看和重试。</p>
+              <details class="story-details">
+                <summary>第一次怎样连接？</summary>
+                <p>手机和电脑连到同一个允许互访的可信 Wi-Fi 或个人热点。在电脑的「设置 → 手机同步」开启连接，扫描一次性二维码，点「确认连接」。若遇到证书提示，请与电脑核对地址和证书指纹，无法核对或不一致时停止连接。</p>
+                <p>在手机首页可按提示添加到主屏幕。首次从图标打开时，若提示重新连接，请在电脑生成新的配对链接。浏览器与主屏幕应用可能分别保存数据。</p>
+              </details>
+              <details class="story-details">
+                <summary>断网后能查到什么？</summary>
+                <p>点云朵按钮，查看已缓存的案件基本信息、未完成待办和最近五条备忘录。案卷文件留在电脑上。还可以新建案件、收录文章链接或正文。已归档案件只供查阅。</p>
+                <p>看到「离线启动已就绪」后，断网时才能从同一入口重新打开。尚未就绪请保留页面。待同步项目传回电脑前，请勿清除网站数据。</p>
+              </details>
+            </div>
+            <figure class="story-figure">
+              <div class="story-art exhibit">
+                <div class="transcript">
+                  <div class="exhibit-bar"><b>离线工作台</b><span>设备采购合同纠纷</span></div>
+                  <ol class="task-events">
+                    <li><b>庭后记录</b><div>对方对送货单上的签名有异议。<small>已存到手机 · 待同步</small></div></li>
+                    <li><b>新增待办</b><div>联系仓库，调取当天的签收底单。<small>已存到手机 · 待同步</small></div></li>
+                    <li><b>回到办公室</b><div>打开原页面，重新连上电脑。<small>同步成功后，在本案核对记录和待办。</small></div></li>
+                  </ol>
+                </div>
+              </div>
+              <figcaption>庭后记录与待办 <span>流程示意 · 虚构资料</span><small class="story-figure-note">手机先保存，回到原网络后再传回电脑。</small></figcaption>
             </figure>
           </article>
           <article class="story-scene film-scene" id="case-inbox">
@@ -785,11 +818,12 @@
               <p>在 WorkBuddy 里置顶「Stella 随手记」，手机分享公开文章链接，回到电脑看原文、目录、摘要和带引文的关联知识。也可在任务中心速览今日安排、最近收录和七天内的期限，选好再请智能体分析。</p>
               <details class="story-details">
                 <summary>怎样接入、安排常用操作？</summary>
-                <p>按「设置与帮助」中的连接指南配置电脑和手机。WorkBuddy 与 Codex 各自记住常用操作和默认模型。长按卡片排序，点图钉固定到工作区。在「我的指令」保存常用要求，换一批材料继续用。</p>
+                <p>按「设置与帮助」中的连接指南配置 WorkBuddy。WorkBuddy 与 Codex 各自记住常用操作和默认模型。点图钉固定操作，在「编辑工作区」里拖动排序，点「完成」保存。在「我的指令」保存常用要求，换一批材料继续用。</p>
               </details>
               <details class="story-details" id="story-settings">
                 <summary>工作台自定义与更多能力</summary>
                 <p>案件和知识工作台可分别设置背景、蒙版、快捷按钮、展示内容、自动轮播与配色，设置保存在本机。</p>
+                <p>在「设置 → 工作空间 → 储存管理」按大小查看各类文件，搜索来源，勾选可重建的缓存一起清理。离线文章和网页图片默认保留。要清理本机对话，在「AI 会话记录」里按日期、案件或任务类型筛选，预览后再确认。</p>
                 <p>会议录音支持转写和纪要。转写服务中断时本机继续录音，重新转写失败仍保留旧稿。若页面与本机服务断开，麦克风会停用，请按提示核对已保存的录音。</p>
               </details>
             </div>
@@ -985,7 +1019,7 @@
     </ol>
   </div>
 </section>
-<div id="install-instructions"><iframe class="inline-install-frame" src="download.html?embedded=1&amp;v=20261226" title="Stella 安装指引" loading="lazy" scrolling="no"></iframe><p class="inline-install-fallback"><a href="download.html">在独立页面打开安装指引 ↗</a></p></div></section>
+<div id="install-instructions"><iframe class="inline-install-frame" src="download.html?embedded=1&amp;v=20261227" title="Stella 安装指引" loading="lazy" scrolling="no"></iframe><p class="inline-install-fallback"><a href="download.html">在独立页面打开安装指引 ↗</a></p></div></section>
 <section class="updates-section wrap" id="updates" aria-labelledby="updates-title">
   <div class="updates-intro">
     <p class="eyebrow section-number">更新日志</p>
@@ -997,6 +1031,66 @@
     </div>
   </div>
   <div class="updates-list">
+    <article class="update-entry release" id="release-mobile">
+      <time class="update-date" datetime="2026-12-27">2026-12-27</time><span class="update-badge">稳定通道</span>
+      <h3>手机离线查案，电脑接着办</h3>
+      <ul>
+        <li>用手机扫码连接运行 Stella 的电脑。出门前更新案件列表，没网时也能查案、记待办。回到原网络，把手机原页面切回前台即可自动同步。</li>
+        <li>WorkBuddy 和 Codex 新会话默认在本机长期保留。已经选过保存期限的，沿用原设置。敏感任务可选「仅本次临时使用」。</li>
+      </ul>
+      <div class="updates-links">
+        <a href="#phone-sync">看手机连接步骤 ↑</a>
+        <a href="#task-center">看选材与授权 ↑</a>
+        <a href="#document-drafting">看起草与补证 ↑</a>
+      </div>
+      <div class="release-heading">
+        <h4>本次更新明细</h4>
+        <button type="button" data-toggle-release hidden>展开全部</button>
+      </div>
+      <details open>
+        <summary>手机同步与离线工作台<span>连接电脑、离线记录、回传与重试</span></summary>
+        <ul>
+          <li><b>手机直连。</b>电脑端「设置 → 手机同步」默认关闭。打开后，在同一可信局域网内用手机扫描两分钟内有效的一次性二维码。可在电脑逐台解除授权。手机首页和设置里都能查看添加到主屏幕的步骤。</li>
+          <li><b>手机布局。</b>首页依次显示工作台、提醒和知识列表。双工作台可直接切换「知识」和「案件」。搜索时收起概览和提醒。案管、邮件和文书工具随横竖屏调整，长标题与操作按钮分开排列。</li>
+          <li><b>离线使用。</b>先在常用入口更新案件列表。看到「离线启动已就绪」才可在断网后重新打开，否则请保留页面。离线可查缓存的案件信息、新建案件、补记录、记待办或保存文章链接和正文。案卷文件留在电脑上。</li>
+          <li><b>传回电脑。</b>保持电脑运行 Stella。待同步项目会在重新连接后提交，失败项可重试，重名案件可改名后再提交。收录链接需要电脑能访问原文，受限网页可改为粘贴正文。</li>
+        </ul>
+      </details>
+      <details>
+        <summary>任务中心选案与授权<span>核对案号、缩小材料范围、确认操作</span></summary>
+        <ul>
+          <li><b>选案。</b>案名、阶段和案号分层显示，滚动时也能搜索和排序。点案名旁的操作可更换案件、解除关联或调整本案材料。电脑上的文件和目录从「添加本地材料」补充。</li>
+          <li><b>选材。</b>普通提问和研究任务关联案件时，若已绑定可用目录且智能体有「材料与归档」权限，默认预选整个案件文件夹。可改选部分原件或移除本案材料。核对接收方和逐份清单并授权后，WorkBuddy 或 Codex 按需调阅。办案成果、隐藏项和链接不在预选范围内。</li>
+          <li><b>确认操作。</b>提示会写明操作对象、风险和拒绝的影响。继续读同一篇已获准的长文、查询已归档文件的保存结果时，减少重复确认。完全访问仍须逐个新任务确认。</li>
+        </ul>
+      </details>
+      <details>
+        <summary>保存会话与找回进度<span>本机全文检索、临时任务与调阅期限</span></summary>
+        <ul>
+          <li><b>找回进度。</b>刷新后回到刚才查看的对话。到「任务与历史」可在本机搜索原文。会话意外中断时，在「未完成」查看已保存的进度。复用要求需重新选材、确认并发送。</li>
+          <li><b>仅本次临时使用。</b>这次不保存对话副本，发送成功后恢复原偏好。操作摘要和回执仍会保留。可分别为两个智能体设置临时使用、保存 7 天、30 天或长期保留。</li>
+          <li><b>原件调阅。</b>保存对话不会延长原件调阅授权。Codex 最长两小时，WorkBuddy 最长 30 分钟。会话副本不保存原始附件，临时成果文件请及时下载或另存。</li>
+        </ul>
+      </details>
+      <details>
+        <summary>起草文书与拖动排序<span>Word 预览、保存初稿、调整证据和常用操作</span></summary>
+        <ul>
+          <li><b>起草文书。</b>检查生成的 Word 时，本机自动预览副本。若只能看首页或核对结构，会说明限制。起草沿用当前智能体的保存期限，已存入案件的文书可从任务记录打开。</li>
+          <li><b>保存初稿。</b>任务中途只改工作成果目录名称，原先确认的选材范围仍然有效，初稿存入本案当前成果目录。如已校验的初稿未能自动保存，可在任务和授权仍有效时下载或重试保存。</li>
+          <li><b>拖动排序。</b>在「编辑工作区」里分别排列 WorkBuddy 和 Codex 的自选操作。起草证据、案件中台的证据目录和图稿、归档清单、系列案共同请求和排序字段、AI 增强策略也能拖动。触屏拖六点手柄，键盘可聚焦手柄后按上下方向键。</li>
+        </ul>
+      </details>
+      <details>
+        <summary>储存管理与源码更新<span>分类查看占用，先预览再清理</span></summary>
+        <ul>
+          <li><b>查看占用。</b>在「设置 → 工作空间 → 储存管理」按大小查看分类，搜索用途，部分分类可翻页查找文件。勾选多类可重建缓存一起清理，结束后逐项查看结果。法院浏览器正在使用时会跳过它的缓存，离线文章和网页图片默认保留。</li>
+          <li><b>清理会话。</b>在「AI 会话记录」按创建日期、案件和任务类型筛选，预览后再清理本机副本。批量清理跳过收藏和进行中的任务，保留原件、另存文件和操作记录。</li>
+          <li><b>保护原件。</b>清理文章原件时排除邮箱发票、附件、立案证件和录音等资料。预览后文件变化会提示重新核对。保留清理期间新关联的原件和已替换的历史备份。</li>
+          <li><b>运行环境。</b>Mac 和 Windows 源码版在安装、更新和启动时核对 64 位 CPython 3.12 及项目虚拟环境。新版本校验失败时保留原启动入口。</li>
+          <li><b>Mac 更新。</b>源码下载超时后，Stella 会给本次下载的辅助进程最多 5 秒完成文件写入，再停止仍无响应的进程。</li>
+        </ul>
+      </details>
+    </article>
     <article class="update-entry release" id="release-agents">
       <time class="update-date" datetime="2026-12-26">2026-12-26</time><span class="update-badge">稳定通道</span>
       <h3>WorkBuddy 与 Codex 接入同一工作台</h3>
@@ -1043,7 +1137,7 @@
           <li><b>Codex 追问。</b>原会话内可停止或继续执行，Enter 发送，Shift+Enter 换行。一般任务可追加材料，归档、立案和 PDF 拆分已锁定原件，需另建任务。临时会话最长两小时，重启服务、改变或撤销授权会结束会话。同一智能体下切换临时任务，未发送的追问与附件分别保留在当前页面。</li>
           <li><b>找回原话。</b>在「任务与历史」按案名、案号或当事人选定案件，切换「任务对话」「本机保存」「操作明细」时沿用筛选。「本机保存」可只看收藏。按日期、类型和问答原文搜索，合并同一任务的有效对话与已存记录。可按原顺序重读，或带上文字准备新任务。</li>
           <li><b>核对操作。</b>按业务、操作和状态筛选，多个关键词可组合，案号兼容全角与半角括号。领取、检索、交回、写入与重试按任务展开，早期推测关联另作标记。可跳转案件、文章和立案页，有准确记录时可定位原件。修正切换智能体、快速输入、撤权后残留旧结果和窄屏误触。</li>
-          <li><b>留存成果。</b>默认临时使用，可选本机保存 7 天、30 天或长期，也能收藏、导出或删除。临时正文到期后仍有任务记录。长答复支持 Markdown、复制、下载和 Word 排版，减少截断和早期问答丢失。保存回答不含原件和 Codex 临时成果文件，所需文件请在会话结束前另存。</li>
+          <li><b>留存成果。</b>可选临时使用、本机保存 7 天、30 天或长期，也能收藏、导出或删除。临时正文到期后仍有任务记录。长答复支持 Markdown、复制、下载和 Word 排版，减少截断和早期问答丢失。保存回答不含原件和 Codex 临时成果文件，所需文件请在会话结束前另存。</li>
           <li><b>转到 Codex 客户端。</b>可预览对话、结果或材料清单，复制到新对话。另开只读连接后，逐条授权读取已存成果，更新后须重新授权，可随时停止共享。新附件的临时交接在领取、来源到期或满 10 分钟时清除，已经发到客户端的内容由客户端管理。</li>
         </ul>
       </details>
@@ -1263,7 +1357,9 @@
     <details><summary>Stella 适合谁？<span aria-hidden="true">＋</span></summary><p>Stella 为律师与法务人员提供本地工作空间。安装后即可整理案件和知识，邮箱、法院与 AI 功能按需配置。律所内部审批、会议和设备接入可联系作者定制。</p></details>
     <details><summary>第一次使用，需要先配置 AI 吗？<span aria-hidden="true">＋</span></summary><p>手动建案、登记日程、整理知识都可以直接开始。要使用原生 AI，可按新手引导接入 DeepSeek、千问或其他模型。要使用任务中心，可单独连接本机 WorkBuddy 或 Codex，分别授权。两种接入方式可以并用。</p></details>
     <details><summary>案件和知识库资料会发到哪里？<span aria-hidden="true">＋</span></summary><p>案件记录、文章和向量索引保存在本机。使用在线模型时，智能检索会发送候选文件的相对路径和相关片段，全卷审阅会分批发送所选材料。选文问答即使关闭网页搜索，也会把问题、选文和相关上下文交给所选模型。启用云端识读或外部数据库前，请核对材料范围与服务授权。</p></details>
-    <details><summary>普通提问和起草文书会读取整案吗？<span aria-hidden="true">＋</span></summary><p>任务中心普通提问仅关联案件时不会调阅原件，需另选文件或目录。起草关联案件后默认允许按需调阅整案，可在「用于起草的材料」里缩小范围。仅供分析的文件仍可被读取，只是不列证。文件名、正文和页图可能发送给智能体的云端模型，发送前请核对接收方与清单。</p></details>
+    <details><summary>普通提问和起草文书会读取整案吗？<span aria-hidden="true">＋</span></summary><p>普通提问和研究任务关联案件时，若已绑定可用目录且智能体有「材料与归档」权限，会预选整个案件文件夹。发送前可以改选部分原件或移除本案材料。起草时可在「用于起草的材料」缩小范围。「仅供分析」仍允许读取，只是不列证。请核对接收方与清单，授权后智能体按需调阅，文件名、正文和页图可能发往云端模型。</p></details>
+    <details><summary>手机上会留下哪些案件资料？<span aria-hidden="true">＋</span></summary><p>离线工作台会在手机上缓存案件基本信息、未完成待办和最近五条备忘录，案卷文件留在电脑上。仅在可信设备上连接。电脑可单独解除授权，离线设备要等恢复连接、收到失效提示后才会清除案件缓存。未发送的内容仍留在手机上。请先同步完毕，再切换浏览器或清除网站数据。</p></details>
+    <details><summary>保存会话，会把案件原件一起保存吗？<span aria-hidden="true">＋</span></summary><p>本机会话副本保存任务要求、材料名称、回答和可用对话，不包含原始附件。新任务默认长期保留，已选过保存期限的沿用原设置。点输入框下方的保存选项可选「仅本次临时使用」，操作摘要和回执仍会保留。需要清理时，在「储存管理 → AI 会话记录」先预览匹配范围。</p></details>
     <details><summary>怎样核对 AI 回答里的金额和出处？<span aria-hidden="true">＋</span></summary><p>先点引文查看原件，逐笔核对收付双方、日期、金额和条件。需要进一步检查时，在文件或组合问答开头输入「深度复核：」，再写问题。模型最多检查本轮 6 处可定位的文件引文节选。算式相符仍需核实凭证和款项归属。</p></details>
     <details><summary>能在什么电脑上运行？<span aria-hidden="true">＋</span></summary><p>Mac 支持 macOS 12 及以上的 Apple 芯片或 Intel 机型。Windows 通过本机浏览器使用，支持 Windows 10 1909 及以上或 Windows 11 的 Intel、AMD 64 位电脑，暂不支持 ARM、32 位或 Windows Server。Windows 版仍在测试，部分组件需另行安装。</p></details>
     <details><summary>在哪里查看源码和许可？<span aria-hidden="true">＋</span></summary><p>可在 <a href="https://github.com/liu-zongjin/apex-legal-os">GitHub 查看应用源码与许可 ↗</a>。第三方材料遵循各自许可，历史安装包以包内的许可为准。</p></details>
