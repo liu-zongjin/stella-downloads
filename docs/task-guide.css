@@ -1,0 +1,107 @@
+/* This issue's links and the three examples share the existing guide typography. */
+.hero-latest {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 1.35em;
+  margin-top: 12px;
+  color: var(--red);
+  font-size: clamp(.8rem, 1.05vw, .96rem);
+  font-weight: 500;
+}
+.hero-latest a { display: inline-flex; align-items: center; min-height: 44px; }
+.hero-latest a::after { content: "↓"; margin-left: .4em; }
+.hero-latest a:hover { text-decoration: underline; text-underline-offset: .25em; }
+
+@media (max-width: 760px) {
+  .hero-latest { justify-content: center; margin-top: 5px; font-size: clamp(.75rem, 3.45vw, .9rem); }
+}
+@media (min-width: 961px) and (max-width: 1160px) {
+  .story-nav { gap: 0; }
+  .story-nav a { padding-inline: .65vw; font-size: .82rem; }
+}
+
+/* The same figures appear inline on touch screens and in the pinned desktop view. */
+.task-scope {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .55em;
+  font-size: .84em; color: var(--muted);
+}
+.task-scope strong {
+  font-weight: 500; padding: .28em .7em; background: #ecebf1;
+  color: #44465c; border-radius: .56em;
+}
+.task-events { padding: 0; margin: 1.6em 0 0; list-style: none; }
+.task-events li {
+  position: relative; padding: 0 0 1.3em 1.65em;
+  display: grid; grid-template-columns: 6em 1fr; line-height: 1.5;
+}
+.task-events li:last-child { padding-bottom: 0; }
+.task-events li:not(:last-child)::before {
+  content: ""; position: absolute; top: .75em; left: .32em;
+  height: 100%; border-left: 1px solid #c4aaae;
+}
+.task-events li::after {
+  content: ""; position: absolute; left: 0; top: .45em;
+  width: .68em; height: .68em; border-radius: 50%;
+  background: var(--red); box-shadow: 0 0 0 .25em #f4e2df;
+}
+.task-events b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--red); }
+.task-events small, .split-list small { color: var(--muted); font-size: .85em; }
+.task-events small { display: block; margin-top: .22em; }
+.page-strip { display: flex; gap: 1.25%; margin: 1.65em 0; }
+.page-strip span {
+  display: grid; place-items: center; width: 10%; aspect-ratio: .76;
+  border-radius: .24em; background: #f6e2df; color: #86252d;
+  box-shadow: inset 0 0 0 1px #35143010; font: 600 .95em/1 var(--sans);
+}
+.page-strip span:nth-child(n+5) { background: #dde7f6; color: #39577c; }
+.page-strip span:last-child { background: #deeae4; color: #346252; }
+.page-strip span:is(:nth-child(5),:last-child) { margin-left: auto; }
+.split-list b { display: block; margin-bottom: .55em; font-size: .92em; }
+.split-list p {
+  margin: 0; padding-block: .75em; display: flex; align-items: center;
+  justify-content: space-between; gap: .4em; font-size: .94em; border-top: 1px solid var(--line);
+}
+.split-list p::before {
+  content: ""; flex: none; width: .32em; height: 1.2em;
+  background: #c57879; border-radius: 1em; margin-right: .28em;
+}
+.split-list p:nth-of-type(2)::before { background: #779ac5; }
+.split-list p:last-child::before { background: #6aa18f; }
+.split-list small { margin-left: auto; white-space: nowrap; }
+.draft-sample > p { font: 500 1.12em/2 var(--serif); margin: 1.2em 0; text-indent: 2em; }
+.draft-sample sup { text-indent: 0; }
+.draft-sample .task-scope { margin-top: 1.35em; }
+@container (max-width: 430px) {
+  .task-events li { grid-template-columns: 1fr; gap: .2em; }
+  .task-scope span { width: 100%; }
+}
+
+/* Keep each group keyboard-accessible and readable even when scripts are disabled. */
+.release-heading {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0 12px; margin: 1.45em 0 .4em;
+}
+.release-heading h4 { margin: 0; font-size: 1rem; font-weight: 600; }
+.release-heading button {
+  min-height: 44px; padding: 0; background: transparent; border: 0;
+  color: var(--red); cursor: pointer; font: 500 .9rem var(--sans);
+}
+.release-heading button:hover { text-decoration: underline; text-underline-offset: .25em; }
+.release details { border-top: 1px solid var(--line); }
+.release summary {
+  display: grid; grid-template-columns: minmax(0,1fr) auto;
+  gap: .2em 1em; padding: 16px 0;
+  font-weight: 560; font-size: clamp(1rem, 1.24vw, 1.18rem); line-height: 1.55;
+}
+.update-entry.release details summary > span {
+  grid-area: 2 / 1; transform: none; color: var(--muted);
+  font-size: .875rem; font-weight: 400;
+}
+.release summary::after {
+  grid-area: 1 / 2 / 3; content: "+"; font: 400 1.4rem/1 var(--sans); color: var(--red);
+}
+.release details[open] summary::after { content: "−"; }
+.release summary:hover, .release details[open] summary { color: var(--red); }
+.release details ul { padding-bottom: 24px; }
+.release details b { color: var(--ink); font-weight: 550; }

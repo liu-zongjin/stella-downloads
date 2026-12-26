@@ -55,6 +55,20 @@
   }
   setupMenu(header?.querySelector('.header-inner'), header?.querySelector('.nav-toggle'), '(max-width: 800px)');
   setupMenu(document.querySelector('.story-intro'), document.querySelector('.chapter-toggle'), '(max-width: 960px)');
+  // Keep the release readable as native disclosures without scripting.
+  for (const button of document.querySelectorAll('[data-toggle-release]')) {
+    const groups = [...button.closest('.release').querySelectorAll('details')];
+    const allOpen = () => groups.every(group => group.open);
+    const syncLabel = () => { button.textContent = allOpen() ? '收起全部' : '展开全部'; };
+    button.addEventListener('click', () => {
+      const open = !allOpen();
+      for (const group of groups) group.open = open;
+      syncLabel();
+    });
+    for (const group of groups) group.addEventListener('toggle', syncLabel);
+    syncLabel();
+    button.hidden = false;
+  }
   const sections = links.map(link => document.querySelector(link.getAttribute('href'))).filter(Boolean);
   if (!('IntersectionObserver' in window)) return;
   const visible = new Set();
