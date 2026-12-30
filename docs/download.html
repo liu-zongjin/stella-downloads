@@ -73,7 +73,7 @@
 
 2. 获取官方稳定分支 stella-stable 的源码，与应用内更新使用同一通道。仓库是 https://github.com/liu-zongjin/apex-legal-os.git。先用 git ls-remote --refs 探测 refs/heads/stella-stable，单次最多等待 20 秒。可用时运行 git clone --progress --depth 1 --single-branch --branch stella-stable --no-tags；源码已经下载过就核对版本后复用。遇到 HTTP/2 错误时，仅为该次 Git 命令加 -c http.version=HTTP/1.1；下载可为该次命令加 -c http.lowSpeedLimit=1024 -c http.lowSpeedTime=60，持续低速时切换线路。逐步说明当前在下载源码、依赖还是浏览器，避免重复全量下载。
 
-3. GitHub 直连超时或太慢时，可用 https://ghfast.top/https://github.com/liu-zongjin/apex-legal-os.git 传输公开 Git 对象，无需登录。优先通过 GitHub 官方 HTTPS 或 https://api.github.com/repos/liu-zongjin/apex-legal-os/branches/stella-stable 独立确认稳定分支的完整提交号。官方查询也不可用时，可用官网在 2026-12-30 核对的首次安装备用提交 1de380ea0f76d086481490dd9504bcc55962cdda。只在新目录获取该提交，例如 git init 后用 git -c fetch.fsckObjects=true fetch --depth 1 --no-tags &lt;下载地址&gt; &lt;完整提交号&gt;。若线路不支持按提交获取，另用新目录浅克隆 stella-stable，保留 -c fetch.fsckObjects=true 并加 --no-checkout，再核对 HEAD。确认 FETCH_HEAD 或 HEAD 与可信提交号完全一致后，使用 git checkout --detach &lt;已核实的提交号&gt; 检出，再执行脚本，并将 origin 设置或恢复为官方仓库。若两条线路均失败，可在另一台能访问 GitHub 的电脑浅克隆后连同 .git 一起拷贝并核对版本。不要关闭 TLS 校验或修改全局 Git、代理与系统安全设置。
+3. GitHub 直连超时或太慢时，可用 https://ghfast.top/https://github.com/liu-zongjin/apex-legal-os.git 传输公开 Git 对象，无需登录。优先通过 GitHub 官方 HTTPS 或 https://api.github.com/repos/liu-zongjin/apex-legal-os/branches/stella-stable 独立确认稳定分支的完整提交号。官方查询也不可用时，可用官网在 2026-12-30 核对的首次安装备用提交 f4dc9fde1562c79ef9e0ed339a4303e5da9d7097。只在新目录获取该提交，例如 git init 后用 git -c fetch.fsckObjects=true fetch --depth 1 --no-tags &lt;下载地址&gt; &lt;完整提交号&gt;。若线路不支持按提交获取，另用新目录浅克隆 stella-stable，保留 -c fetch.fsckObjects=true 并加 --no-checkout，再核对 HEAD。确认 FETCH_HEAD 或 HEAD 与可信提交号完全一致后，使用 git checkout --detach &lt;已核实的提交号&gt; 检出，再执行脚本，并将 origin 设置或恢复为官方仓库。若两条线路均失败，可在另一台能访问 GitHub 的电脑浅克隆后连同 .git 一起拷贝并核对版本。不要关闭 TLS 校验或修改全局 Git、代理与系统安全设置。
 
 4. 在长期保留的源码目录确认 .git 可用，git rev-parse --show-toplevel 指向该目录，git rev-parse HEAD 与核实的提交一致。不要用 ZIP 解压目录或缺少 .git 的副本安装。中国内地网络优先在本次安装进程设置 PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple。若镜像不可达或缺少所需版本，再用官方 https://pypi.org/simple 重试。只复用经安装脚本核实属于本次源码目录的 .venv 和可写的 STELLA_SOURCE_PIP_CACHE；依赖版本冲突时报告具体包名和版本，不自行放宽项目依赖。
 
@@ -83,7 +83,10 @@
 
 7. verify 会使用临时空白资料自检。再打开建好的 Stella Source.app 看实际窗口和首页，通过应用菜单退出，确认后台停止后，从日常使用的入口重新打开，点击应用菜单「检查更新…」，确认能显示已是最新或有可用更新。不要结束归属不明的端口进程。分别报告安装入口、提交号、下载线路、启动和更新检查结果；失败时报告所处步骤和具体错误。
 
-更新：先用应用菜单「检查更新…」，只跟踪 stella-stable。遇到 GitHub 无法访问、更新失败或旧版没有该入口，读取 docs/MACOS_SOURCE_DEPLOYMENT.md 的手动更新流程和 StellaSourceUpdates/logs 中的日志，按失败阶段排查。核对实际应用的 StellaSourceRoot 与 .git。保留 .git 及其关联的工作树缓存。若菜单提供「核对并修复」，可确认后先离线核验。无法恢复时保留原源码、应用和资料，不在原地 git init。核实官方目标及新旧提交关系后，在独立长期目录克隆 stella-stable，按第 4–6 步重建，client 和 verify 都用 STELLA_SOURCE_APP_DIR 指向同一候选应用。按文档备份并切换实际入口，再按第 7 步复测。如果本机曾手动安装领先于稳定通道的 main 提交，等待稳定通道追上，或按文档手动更新到已核验的后续 main。无法核验目标时暂停更新。</textarea>
+更新步骤
+1. 核对正在运行的 Stella、日常 Dock 入口和应用记录的 StellaSourceRoot。在应用菜单点「检查更新…」，只跟踪 stella-stable。若缺少 .git 且菜单提供「核对并修复」，请用户确认后离线核对。旧版没有该选项时，如用户已有维护者提供的离线修复工具，可按文档先核对。修复只补回原版本记录。若随后提示有新版，请用户保存工作并另行确认「立即更新」。
+2. 若检查或更新失败，结合稳定版 docs/MACOS_SOURCE_DEPLOYMENT.md 和 StellaSourceUpdates/logs 排查。若只是网络故障，恢复连接后重试。保留旧应用、源码、资料和旧工作树依赖的缓存。不在原目录 git init，不复制其他副本的 .git。若旧版没有更新入口或本地版本记录无法恢复，在独立长期目录克隆已核实的 stella-stable，按文档比较新旧版本及本地修改。未排除降级风险或未确认如何保留本地改动时暂停。按首次安装第 4–6 步重建，client 和 verify 都用 STELLA_SOURCE_APP_DIR 指向同一候选应用，按文档备份并切换实际入口。
+3. 更新后核对原案件、附件和设置。按首次安装第 7 步退出并从同一日常入口重开，核对新应用的 StellaSourceRevision 与实际源码 HEAD 一致，再点「检查更新…」。仅恢复一次检查不能确认升级完成。若本机 main 领先稳定版，等待稳定版追上。只有用户明确选择 main 时，才按文档手动更新到经核实的后续 main。无法核实目标时暂停切换。</textarea>
         </details>
       </div>
       <div class="source-card" id="windows">
@@ -105,7 +108,7 @@
 
 2. 获取官方稳定分支 stella-stable 的源码，与应用内更新使用同一通道。仓库是 https://github.com/liu-zongjin/apex-legal-os.git。先用 git ls-remote --refs 探测 refs/heads/stella-stable，单次最多等待 20 秒。可用时运行 git clone --progress --depth 1 --single-branch --branch stella-stable --no-tags；源码已经下载过就核对版本后复用。遇到 HTTP/2 错误时，仅为该次 Git 命令加 -c http.version=HTTP/1.1；下载可为该次命令加 -c http.lowSpeedLimit=1024 -c http.lowSpeedTime=60，持续低速时切换线路。逐步说明当前在下载源码、依赖还是浏览器，避免重复全量下载。
 
-3. GitHub 直连超时或太慢时，可用 https://ghfast.top/https://github.com/liu-zongjin/apex-legal-os.git 传输公开 Git 对象，无需登录。优先通过 GitHub 官方 HTTPS 或 https://api.github.com/repos/liu-zongjin/apex-legal-os/branches/stella-stable 独立确认稳定分支的完整提交号。官方查询也不可用时，可用官网在 2026-12-30 核对的首次安装备用提交 1de380ea0f76d086481490dd9504bcc55962cdda。只在新目录获取该提交，例如 git init 后用 git -c fetch.fsckObjects=true fetch --depth 1 --no-tags &lt;下载地址&gt; &lt;完整提交号&gt;。若线路不支持按提交获取，另用新目录浅克隆 stella-stable，保留 -c fetch.fsckObjects=true 并加 --no-checkout，再核对 HEAD。确认 FETCH_HEAD 或 HEAD 与可信提交号完全一致后，使用 git checkout --detach &lt;已核实的提交号&gt; 检出，再执行脚本，并将 origin 设置或恢复为官方仓库。若两条线路均失败，可在另一台能访问 GitHub 的电脑浅克隆后连同 .git 一起拷贝并核对版本。不要关闭 TLS 校验或修改全局 Git、代理与系统安全设置。
+3. GitHub 直连超时或太慢时，可用 https://ghfast.top/https://github.com/liu-zongjin/apex-legal-os.git 传输公开 Git 对象，无需登录。优先通过 GitHub 官方 HTTPS 或 https://api.github.com/repos/liu-zongjin/apex-legal-os/branches/stella-stable 独立确认稳定分支的完整提交号。官方查询也不可用时，可用官网在 2026-12-30 核对的首次安装备用提交 f4dc9fde1562c79ef9e0ed339a4303e5da9d7097。只在新目录获取该提交，例如 git init 后用 git -c fetch.fsckObjects=true fetch --depth 1 --no-tags &lt;下载地址&gt; &lt;完整提交号&gt;。若线路不支持按提交获取，另用新目录浅克隆 stella-stable，保留 -c fetch.fsckObjects=true 并加 --no-checkout，再核对 HEAD。确认 FETCH_HEAD 或 HEAD 与可信提交号完全一致后，使用 git checkout --detach &lt;已核实的提交号&gt; 检出，再执行脚本，并将 origin 设置或恢复为官方仓库。若两条线路均失败，可在另一台能访问 GitHub 的电脑浅克隆后连同 .git 一起拷贝并核对版本。不要关闭 TLS 校验或修改全局 Git、代理与系统安全设置。
 
 4. 在长期保留的源码目录确认 .git 可用，git rev-parse --show-toplevel 指向该目录，git rev-parse HEAD 与核实的提交一致。不要用 ZIP 解压目录或缺少 .git 的副本安装。中国内地网络优先在本次安装进程设置 PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple。若镜像不可达或缺少所需版本，再用官方 https://pypi.org/simple 重试。只复用经安装脚本核实属于本次源码目录的 .venv 和可写的 STELLA_SOURCE_PIP_CACHE；依赖版本冲突时报告具体包名和版本，不自行放宽项目依赖。
 
@@ -113,7 +116,10 @@
 
 6. 打开桌面的 Stella Source (Browser)，确认 http://127.0.0.1:18865/ 实际显示工作台。双击桌面「退出 Stella」，确认 18865 端口不再监听，从同一快捷方式重新打开，点击工作台「检查更新」，确认能显示已是最新或有可用更新。只关闭网页会让服务继续运行。端口被占用时先核实进程归属。分别报告安装入口、提交号、下载线路、启动和更新检查结果；失败时查看 %LOCALAPPDATA%\StellaSource\browser-server.log，并报告所处步骤和具体错误。
 
-更新：先用工作台「检查更新」，只跟踪 stella-stable。遇到 GitHub 无法访问、更新失败或旧版没有该入口，查看 %LOCALAPPDATA%\StellaSourceUpdateLogs 中的日志，核对桌面快捷方式指向的源码目录及 .git。保留 .git 及其关联的工作树缓存。元数据缺失时保留原源码、快捷方式和资料，不在原地 git init。使用独立的 stella-stable 克隆，按 docs/WINDOWS_SOURCE_DEPLOYMENT.md 的手动浏览器更新流程核实版本、备份并切换，按第 6 步复测。依赖下载失败时可在启动手动更新的 PowerShell 进程用第 4 步的 PyPI 源。Windows 手动更新仍需访问官方 GitHub 验证并获取目标分支。若网络暂不可用，可换一条能访问官方仓库的网络再试。如果本机曾手动安装领先于稳定通道的 main 提交，等待稳定通道追上，或按文档显式选择 main 通道，并核实目标是后续提交。无法连接或核验时暂停更新。</textarea>
+更新步骤
+1. 核对日常桌面快捷方式、正在运行的服务和实际源码目录。在工作台点「检查更新」，只跟踪 stella-stable。新版受管安装会在项目 .venv 中保存本机版本清单，请连同 .git 一起保留。若缺少 .git 且出现「核对并修复」，请用户确认后离线核对。恢复原版本记录后会再次检查更新，安装新版仍需单独确认。
+2. 若检查或更新失败，查看 %LOCALAPPDATA%\StellaSourceUpdateLogs，区分本地版本、网络和依赖问题。若只是网络故障，恢复连接后重试。保留原源码、快捷方式、资料和旧工作树依赖的缓存，不在原目录 git init，不复制其他副本的 .git 或清单。若旧版没有更新入口或本地版本记录无法恢复，在独立长期目录克隆已核实的 stella-stable，按新版 docs/WINDOWS_SOURCE_DEPLOYMENT.md 比较新旧版本及本地修改。未排除降级风险或未确认如何保留本地改动时暂停。请用户保存工作，按文档正常停服、备份并切换已确认的实际入口。依赖下载失败可在本次 PowerShell 进程使用第 4 步的 PyPI 源。
+3. 更新后核对原案件、附件和设置。按首次安装第 6 步正常停服，从同一快捷方式重开，再点「检查更新」。只关闭网页或仅恢复一次检查不能确认升级完成。手动更新仍需连接官方 GitHub。若本机 main 领先稳定版，等待稳定版追上。只有用户明确选择 main 时，才按文档手动更新到经核实的后续 main。无法连接或核实目标时暂停切换。</textarea>
         </details>
       </div>
     </div>
