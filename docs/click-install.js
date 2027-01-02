@@ -17,6 +17,8 @@
   if (device) panel.querySelector('[data-device="' + device + '"]').classList.add('this-device');
   let pending = false;
   let expires = 0;
+  let renewAt = 0;
+  let currentRecord;
   let expireTimer;
 
   function decode(value) {
@@ -34,18 +36,36 @@
         content.revision !== panel.dataset.stable || !Number.isSafeInteger(content.issued) ||
         !Number.isSafeInteger(content.expires) || content.expires - content.issued > 365 * 86400 ||
         content.issued * 1000 > Date.now() || content.expires * 1000 <= Date.now()) throw new Error('release');
+    let end = content.expires;
+    let next = 0;
+    if ('renewals' in content || end - content.issued > 31 * 86400) {
+      const day = 86400;
+      const count = 1 + Math.max(0, Math.ceil((end - content.issued - 30 * day) / (16 * day)));
+      if (!Array.isArray(content.renewals) || content.renewals.length !== count) throw new Error('schedule');
+      const slot = Math.min(count - 1, Math.floor((Date.now()/1000 - content.issued) / (16 * day)));
+      const issued = content.issued + slot * 16 * day;
+      end = Math.min(end, issued + 30 * day);
+      // The offline signer uses sorted compact JSON. These fields are all ASCII.
+      const bytes = new TextEncoder().encode(JSON.stringify({expires:end, issued, mac:content.mac,
+        revision:content.revision, role:content.role, windows:content.windows}));
+      if (!await crypto.subtle.verify(algorithm, key, decode(content.renewals[slot]), bytes) ||
+          Date.now() < issued * 1000 || Date.now() >= end * 1000) throw new Error('window');
+      if (slot + 1 < count) next = (issued + 16 * day) * 1000;
+    }
     const files = links.map(link => {
       const bytes = decode(content[link.dataset.system]);
       if (bytes.length < 22 || bytes[0] !== 80 || bytes[1] !== 75 || bytes[2] !== 3 || bytes[3] !== 4)
         throw new Error('archive');
       return new Blob([bytes], { type: 'application/zip' });
     });
-    return { files, expires: content.expires * 1000 };
+    return { files, expires: end * 1000, next };
   }
 
   function clearFiles() {
     clearTimeout(expireTimer);
     expires = 0;
+    renewAt = 0;
+    currentRecord = undefined;
     for (const link of links) {
       if (link.hasAttribute('href')) URL.revokeObjectURL(link.href);
       link.removeAttribute('href');
@@ -64,36 +84,61 @@
     if (!expires) return;
     clearTimeout(expireTimer);
     const wait = expires - Date.now();
-    if (wait <= 0) notice('下载凭证已过期，请重新检查版本。');
-    else expireTimer = setTimeout(checkAge, Math.min(wait, 86400000));
+    if (renewAt && renewAt <= Date.now()) {
+      const saved = currentRecord;
+      if (wait <= 0) clearFiles();
+      if (!pending) refresh(saved);
+    } else if (wait <= 0) notice('下载凭证已过期，请重新检查版本。');
+    else expireTimer = setTimeout(checkAge, Math.min(wait, 86400000, renewAt ? renewAt-Date.now() : Infinity));
   }
 
-  async function refresh() {
+  async function fetchRecord() {
+    for (const delay of [0, 1500, 4000, 8000]) {
+      if (delay) {
+        message.textContent = '网络不稳定，正在自动重连，请稍候…';
+        await new Promise(done => setTimeout(done, delay));
+      }
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
+      try {
+        const response = await fetch('./stella-first-install.json', {
+          cache:'no-store', credentials:'omit', redirect:'error', mode:'same-origin', signal:controller.signal
+        });
+        if (!response.ok) {
+          if (response.status >= 500 || [408,429].includes(response.status)) continue;
+          break;
+        }
+        if (Number(response.headers.get('Content-Length')) > limit) return '';
+        return await response.text();
+      } catch (_) {
+        // A connection may break after headers but before the body is complete.
+      } finally { clearTimeout(timeout); }
+    }
+    throw new Error('network');
+  }
+
+  async function refresh(saved) {
     if (pending) return;
-    notice('正在核对安装文件…', false);
+    if (!saved) notice('正在核对安装文件…', false);
     if (!window.isSecureContext || !window.crypto?.subtle || location.protocol === 'file:') {
       notice('请用电脑上的新版浏览器打开 Stella 官网，才能安全下载。', false);
       return;
     }
     pending = true;
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 10000);
     let received = false;
     try {
-      const response = await fetch('./stella-first-install.json', {
-        cache: 'no-store', credentials: 'omit', redirect: 'error', mode: 'same-origin', signal: controller.signal
-      });
-      if (!response.ok) throw new Error('network');
-      if (Number(response.headers.get('Content-Length')) > limit) throw new Error('size');
-      const raw = await response.text();
+      const raw = saved ? null : await fetchRecord();
       received = true;
-      if (raw.length > limit) throw new Error('size');
-      const record = JSON.parse(raw);
+      if (raw && raw.length > limit) throw new Error('size');
+      const record = saved || JSON.parse(raw);
       if (record === null) {
         notice('直接下载尚未开放。请等待官网发布，已有的 Stella 可以继续使用。');
         return;
       }
       const checked = await verify(record);
+      clearFiles();
+      currentRecord = record;
+      renewAt = checked.next;
       expires = checked.expires;
       links.forEach((link, i) => {
         link.href = URL.createObjectURL(checked.files[i]);
@@ -107,11 +152,10 @@
         '暂时连不上下载服务。请确认网络连接后重新检查。');
     } finally {
       pending = false;
-      clearTimeout(timeout);
     }
   }
 
-  retry.addEventListener('click', refresh);
+  retry.addEventListener('click', () => refresh());
   for (const link of links) link.addEventListener('click', event => {
     checkAge();
     if (!expires || !link.hasAttribute('href')) { event.preventDefault(); return; }

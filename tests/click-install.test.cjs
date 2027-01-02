@@ -24,10 +24,11 @@ function render(initial, navigator = {}) {
     hasAttribute(k){return Object.hasOwn(this,k);}, addEventListener(k,callback){this[k]=callback;}
   });
   const links = [link('windows'), link('mac')];
-  let next = initial, now = stamp, done;
+  let next = initial, now = stamp, done, fetches = 0;
   const pending = () => new Promise(resolve => {done=resolve;});
   const first = pending();
-  const message = {};
+  const message = {set textContent(v){this.value=v;if (/已核验|未能核实|尚未开放|暂时连不上/.test(v)) done();},
+                   get textContent(){return this.value;}};
   const retry = {addEventListener(k,callback){this[k]=callback;}};
   const panel = {dataset:{stable:revision}, querySelectorAll(){return links;}, classList:{add(){},remove(){}}};
   const highlights = [];
@@ -37,19 +38,55 @@ function render(initial, navigator = {}) {
   const url = {createObjectURL:()=> 'blob:fixture',revokeObjectURL(){}};
   const context = {document, location:{protocol:'https:',hash:''}, navigator, window:{isSecureContext:true,
     crypto:crypto.webcrypto, addEventListener(){}}, Date:{now:()=>now*1000}, crypto:crypto.webcrypto,
-    atob, Blob, TextDecoder, AbortController, URL:url,
-    setTimeout:(_,ms)=>ms,clearTimeout:id=>{if(id===10000)done();},
+    atob, Blob, TextDecoder, TextEncoder, AbortController, URL:url,
+    setTimeout:(action,ms)=>{if([1500,4000,8000].includes(ms)) queueMicrotask(action);return ms;},clearTimeout:()=>{},
     fetch:async (url,opts) => {
+      fetches++;
       assert.equal(url,'./stella-first-install.json');
       assert.equal(opts.redirect,'error');
       assert.equal(opts.mode,'same-origin');
-      if (next instanceof Error) throw next;
-      return new Response(JSON.stringify(next));
+      const value = Array.isArray(next) ? next.shift() : next;
+      if (value instanceof Error) throw value;
+      return new Response(JSON.stringify(value));
     }};
   const key = publicKey.export({format:'der',type:'spki'}).toString('base64');
   vm.runInNewContext(js.replace(/const trustedKey = '[^']+';/, "const trustedKey = '"+key+"';"),context);
-  return {links, message, first, highlights, advance:()=>{now+=61;}, retry: data => {next=data;return retry.click();}};
+  return {links, message, first, highlights, fetches:()=>fetches, advance:(seconds=61)=>{now+=seconds;}, retry: data => {next=data;return retry.click();}};
 }
+
+test('interrupted connections recover automatically but a bad signature never retries',async()=>{
+  const state=render([new Error('offline'),new Error('reset'),signed()]);
+  await state.first;
+  assert.equal(state.fetches(),3);
+  assert.match(state.message.textContent,/已核验/);
+  const bad=render([{...signed(),signature:'bad'},signed()]);
+  await bad.first;
+  assert.equal(bad.fetches(),1);
+  assert.ok(bad.links.every(l=>!l.href));
+});
+
+test('offline signatures cover 365 days and cannot be swapped between windows',async()=>{
+  const d=86400;
+  const {mac,windows,role}=JSON.parse(Buffer.from(signed().payload,'base64'));
+  const grant={issued:stamp,expires:stamp+365*d};
+  const renewals=Array.from({length:22},(_,i)=>{
+    const issued=stamp+i*16*d;
+    const payload=JSON.stringify({expires:Math.min(grant.expires,issued+30*d),issued,mac,revision,role,windows});
+    return crypto.sign('sha256',Buffer.from(payload),privateKey).toString('base64');
+  });
+  const record=signed({...grant,renewals});
+  const state=render(record);
+  await state.first;
+  assert.ok(state.links.every(l=>l.href));
+  state.advance(336*d);
+  await state.retry(record);
+  assert.ok(state.links.every(l=>l.href));
+  await state.retry(signed({...grant,renewals:renewals.slice().reverse()}));
+  assert.ok(state.links.every(l=>!l.href));
+  state.advance(29*d);
+  await state.retry(record);
+  assert.ok(state.links.every(l=>!l.href));
+});
 
 test('no unverified download target or mandatory assistant on either entry', () => {
   const section=html.split('class="first-install"')[1].split('id="assisted-install"')[0];
