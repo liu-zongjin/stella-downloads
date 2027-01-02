@@ -139,6 +139,16 @@ document.addEventListener('stella:copy-success',event=>{if(['mac','windows'].inc
 document.addEventListener('stella:platform-changed',event=>{if(['arm','intel','windows'].includes(event.detail)&&lastTab!==event.detail){lastTab=event.detail;sendInteraction('tab',event.detail);}});
 window.addEventListener('pageshow',event=>{if(event.persisted){pvSent=false;seen.clear();start();}});
 window.addEventListener('online',()=>{for(const item of pending.values())item.due=0;schedule();});
+// The download guide creates verified ZIP links locally. Observe the click only
+// after its expiry check. Never transmit the object URL or the file name.
+if(downloadGuide)window.addEventListener('click',event=>{
+  if(!event.isTrusted||event.defaultPrevented||disabled()||document.hidden)return;
+  const link=event.target.closest?.('.first-install.ready a.first-download[data-system][download][href]');
+  if(!link||link.protocol!=='blob:'||link.hasAttribute('aria-disabled'))return;
+  const system=link.dataset.system;
+  if(system==='mac'||system==='windows')
+    enqueue({kind:'download',section:'download-guide',target:'direct-'+system,referrer});
+});
 const player=document.querySelector('video#player');
 if(player&&watchPage){
   let playSent=false;
