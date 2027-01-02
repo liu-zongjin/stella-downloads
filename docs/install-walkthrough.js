@@ -3,7 +3,7 @@
   const tools = window.StellaScrollPreview;
   if (document.documentElement.classList.contains('embedded-guide') || !root || !tools) return;
 
-  const excerpt = '请在这台 Mac 上安装 Stella 源码版。<span class="walk-repository">源码仓库是 github.com/liu-zongjin/apex-legal-os。</span>先检查本机环境和已有安装，按指引完成验证……';
+  const excerpt = '请在这台 Mac 上安装 Stella 源码版。<span class="walk-repository">国内优先使用 gitee.com/liuzongjin/apex-legal-os 的稳定版。</span>先检查本机环境和已有安装，按指引完成验证……';
   const stage = document.createElement('div');
   stage.className = 'walk-stage';
   stage.hidden = true;

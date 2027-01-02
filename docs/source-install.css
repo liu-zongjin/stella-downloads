@@ -19,6 +19,148 @@
   text-decoration: none;
 }
 .skip-demo:hover { background: var(--red); color: white; }
+.delivery-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  min-height: 48px;
+  font-size: .94rem;
+}
+.delivery-status span { flex: 1 1 240px; }
+.delivery-status span::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--red);
+  vertical-align: .12em;
+}
+.first-install.ready .delivery-status span::before { background: var(--ink); }
+#delivery-retry, #support-copy {
+  color: var(--ink);
+  font-weight: 550;
+  border-radius: 24px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 6px 18px;
+}
+#delivery-retry:hover, #support-copy:hover { color: var(--red); border-color: currentColor; }
+.first-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 16px;
+}
+.first-grid article {
+  display: grid;
+  grid-template-rows: auto minmax(3.2em, auto) auto 1fr;
+  align-content: start;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: clamp(22px, 3vw, 38px);
+  background: white;
+  box-shadow: 0 12px 40px -25px #37132122;
+}
+.first-grid h2 {
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font: 600 clamp(1.4rem, 2.2vw, 1.875rem)/1.3 var(--sans);
+  letter-spacing: -.03em;
+}
+.first-grid h2 small {
+  color: var(--muted);
+  font: 500 .875rem/1.5 var(--sans);
+  letter-spacing: normal;
+}
+.first-grid article > p, .first-note, #install-help p {
+  color: var(--muted);
+  font-size: .9375rem;
+  line-height: 1.65;
+  margin: 0;
+}
+.first-download {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 50px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  text-decoration: none;
+  background: var(--ink);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 16px 0 24px;
+}
+.first-download::after { content: "↓"; font-size: 1.125rem; }
+.first-download[aria-disabled="true"] {
+  background: var(--paper);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.first-download[aria-disabled="true"]::after { content: "· 暂不可用"; font-size: .875rem; font-weight: 450; }
+.this-device .first-download[href], .first-download[href]:hover { background: var(--red); color: white; }
+.this-device .first-download[href]:hover { background: var(--ink); }
+.first-grid ol { margin: 0; padding: 0; counter-reset: step; }
+.first-grid li {
+  position: relative;
+  list-style: none;
+  padding-left: 36px;
+  line-height: 1.75;
+}
+.first-grid li + li { margin-top: 16px; }
+.first-grid li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--red);
+  text-align: center;
+  font: 600 .8125rem/24px var(--sans);
+}
+.first-note { margin: 18px 0 0; font-size: .875rem; }
+#install-help { margin: 40px 0 12px; scroll-margin-top: 18px; }
+#install-help h2 { margin: 0 0 12px; font: 600 1.4rem/1.4 var(--sans); }
+#install-help details { border-bottom: 1px solid var(--line); }
+#install-help summary, #assisted-install > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 16px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: center;
+  font-weight: 550;
+}
+#install-help summary::-webkit-details-marker, #assisted-install > summary::-webkit-details-marker { display: none; }
+#install-help summary::after, #assisted-install > summary::after { content: "＋"; color: var(--red); }
+#install-help details[open] summary::after, #assisted-install[open] > summary::after { content: "－"; }
+#install-help p:not(:empty), #support-copy { margin-bottom: 16px; }
+#assisted-install { margin: 4px 0 22px; }
+.show-demo { display: none; }
+.embedded-guide .show-demo { display: inline-block; margin-bottom: 16px; }
+@media (max-width: 740px) {
+  .first-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .first-grid .this-device { order: -1; }
+  .first-grid article { grid-template-rows: auto auto auto 1fr; }
+  .first-grid h2 { gap: 7px; }
+  .first-download { gap: 8px; flex-wrap: wrap; }
+}
 .beta-notice {
   grid-column: 1 / -1;
   margin-top: 12px;

@@ -5,7 +5,7 @@
 <script>if(new URLSearchParams(location.search).get("embedded")==="1")document.documentElement.classList.add("embedded-guide");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>安装指引 · Stella</title>
-<meta name="description" content="复制适合电脑系统的安装指令，让 AI 助手从源码安装 Stella。">
+<meta name="description" content="了解 Stella 在 Windows 和 Mac 上的下载与安装步骤，以及遇到问题时如何继续。">
 <link rel="stylesheet" href="analytics-20261021.css">
 <script defer src="analytics-20261031.js?v=20261130-stats"></script>
 <script defer src="source-install.js?v=20261219-4"></script>
@@ -16,7 +16,8 @@
 
 <meta name="theme-color" content="#faf9f7">
 <link rel="stylesheet" href="subpage.css?v=20261218.2">
-<link rel="stylesheet" href="source-install.css?v=20261218.2">
+<link rel="stylesheet" href="source-install.css?v=20270102.4">
+<script defer src="click-install.js?v=20270102.4"></script>
 </head>
 <body>
 <header>
@@ -27,9 +28,65 @@
 <section id="download">
   <div class="intro">
     <h1 id="agent-title">安装 Stella</h1>
-    <p>Mac 桌面版和 Windows 浏览器版已发布。首次安装请复制下方指令，发给电脑上的 AI 助手。已安装的用户请打开原来的 Stella，点「检查更新」。</p>
-    <a class="skip-demo" href="#install-options">前往安装指令 <span aria-hidden="true">↓</span></a>
+    <p>首次安装，请选你的电脑。已安装 Stella，请打开原来的应用，点「检查更新」。</p>
+    <a class="skip-demo" href="#install-help">安装遇到问题 <span aria-hidden="true">↓</span></a>
   </div>
+  <section class="first-install" data-stable="a78684fd9d6e5e872fcfae4f83a59cb914bf0c36" aria-label="首次下载">
+    <div class="delivery-status">
+      <span role="status" id="delivery-message">请在电脑浏览器中打开官网并启用 JavaScript，以便核验下载文件。</span>
+      <button type="button" id="delivery-retry" hidden>重新检查</button>
+    </div>
+    <div class="first-grid">
+      <article data-device="windows">
+        <h2><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 4.5 10.8 3.3V11H2zm10.1-1.4L22 1.7V11h-9.9zM2 12.4h8.8V20.7L2 19.5zm10.1 0H22v9.9l-9.9-1.4z"/></svg>Windows <small>浏览器版</small></h2>
+        <p>推荐 Windows 11 · Intel 或 AMD 64 位<br>Windows 10 从 1909 版起可试用工作台</p>
+        <a class="first-download" data-system="windows" download="Stella-Windows.zip" aria-describedby="delivery-message" aria-disabled="true">下载 Windows 版</a>
+        <ol>
+          <li>右键点下载的压缩包，选<strong>全部解压缩</strong>或<strong>全部提取</strong>，再点「提取」。</li>
+          <li>双击新文件夹里的<strong>安装 Stella</strong>。如提示安装 Python，点「确定」，等安装窗口出现后点「开始安装」。</li>
+          <li>工作台打开后就能用。以后双击桌面的 <strong>Stella</strong> 即可。</li>
+        </ol>
+      </article>
+      <article data-device="mac">
+        <h2><svg width="28" height="26" viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="22" height="16" rx="2.4"/><path d="M14 19v4m-5 0h10M3 15.5h22"/></svg>Mac <small>桌面版</small></h2>
+        <p>推荐 macOS 14 或更新版本<br>Apple 芯片和 Intel 机型使用同一个文件</p>
+        <a class="first-download" data-system="mac" download="Stella-Mac.zip" aria-describedby="delivery-message" aria-disabled="true">下载 Mac 版</a>
+        <ol>
+          <li>双击压缩包解压。看到 <strong>Stella-Mac</strong> 文件夹后，打开它。</li>
+          <li>双击<strong>安装 Stella</strong>，点「开始安装」。保留进度窗口，无需输入命令。</li>
+          <li>按系统提示确认所需工具。安装完成后点<strong>打开 Stella</strong>。</li>
+        </ol>
+      </article>
+    </div>
+    <p class="first-note">请保持联网。官网会核对 Stella 的发布签名，安装时还会下载所需工具。如果系统阻止打开，请停止安装，查看下方说明。</p>
+  </section>
+  <section id="install-help" aria-labelledby="help-title">
+    <h2 id="help-title">安装遇到问题</h2>
+    <details><summary>下载后没看到文件，或双击没有反应</summary>
+      <p>点浏览器右上角的「下载」，找到 Stella，点「在文件夹中显示」。先解压，再打开「安装 Stella」。如果安装已经开始，请查看屏幕下方的任务栏或程序坞，看看是否有等待确认的窗口。</p>
+    </details>
+    <details><summary>系统提示无法验证、禁止运行或需要管理员</summary>
+      <p>安装引导没有 Windows 或 Apple 的开发者证书。若电脑不允许打开，请保留安全设置，不要安装来历不明的证书。点「复制求助说明」，发给单位管理员或 Stella 维护者。说明不包含个人资料。</p>
+      <button type="button" id="support-copy" hidden>复制求助说明</button>
+      <p id="support-result" role="status"></p>
+    </details>
+    <details><summary>下载中断、等待太久，或一张网没有就绪</summary>
+      <p>恢复网络后在原窗口点「重试」，已核验的文件会继续使用。Windows 安装窗口若已转到后台，再双击「安装 Stella」即可返回。工作台已打开时，点「修复一张网」再点「检查并修复」。</p>
+    </details>
+    <details><summary>Windows 上怎么退出和重新打开 Stella？</summary>
+      <p>只关闭网页，Stella 会继续在后台运行。要完全退出，请先保存工作，点「设置」里的「退出 Stella」，再点「已保存，退出」。下次双击桌面的「Stella」就能打开。</p>
+      <p>首次打开时，一张网和扫描件识别会在后台继续准备。可以先做其他工作。</p>
+    </details>
+    <details><summary>怎么知道 Windows 电脑能不能安装？</summary>
+      <p>点「开始」→「设置」→「系统」→「关于」，查看 Windows 版本、处理器和系统类型。需要 Intel 或 AMD 的 64 位电脑。Windows 10 的部分浏览器自动化功能可能受限，需要使用一张网时建议选择 Windows 11。</p>
+    </details>
+    <details><summary>Mac 提示需要更新系统</summary>
+      <p>点左上角苹果菜单，选择「关于本机」查看版本。macOS 12 和 13 缺少当前浏览器组件的安装来源。请先备份，再点「打开软件更新」。如果电脑不能升级，请保留原应用和资料，暂缓新装。<a href="https://support.apple.com/zh-cn/108382" target="_blank" rel="noopener noreferrer">查看 Apple 说明 ↗</a></p>
+    </details>
+  </section>
+  <details id="assisted-install">
+    <summary>其他安装方式与旧版本迁移</summary>
+    <a class="show-demo" href="download.html#assisted-install" target="_blank" rel="noopener">在独立页面查看辅助安装演示 ↗</a>
   <section class="source-agent" id="agent-install" aria-labelledby="agent-title">
     <section class="walkthrough" aria-label="安装演示" data-walkthrough>
   <div class="walk-fallback">
@@ -57,26 +114,18 @@
         <span class="source-copy-status" aria-live="polite"></span>
         <details class="source-prompt">
           <summary>查看完整指令</summary>
-          <textarea id="source-prompt-mac" readonly aria-label="Mac AI 安装指令">请在这台 Mac 上首次安装 Stella 源码版。按没有代理的中国内地网络准备。若发现正在使用的 Stella 源码版，直接转到下方更新步骤。
+          <textarea id="source-prompt-mac" readonly aria-label="Mac AI 安装指令">请帮我在这台 Mac 上安装或升级 Stella 源码桌面版，按无法访问 GitHub 的国内网络环境操作。先依据 Dock 实际入口和 StellaSourceRoot 找到现有应用及资料。已装新版优先从左上角「检查更新」，能正常更新就不用重装。若旧版仅支持 GitHub，请从原应用检查更新。无法核实版本时保留原安装，停止操作并联系维护者。仅在本人保存工作并同意后才退出或切换版本。保留原路径、Dock 入口、账号、知识库、案件、附件和可恢复备份。
 
-1. 检查系统、架构、磁盘空间、Git 和适用的 64 位 CPython 3.12，复用符合要求的工具。用当前用户可写、长期保留的新目录。缺少系统组件时按平台文档从官方渠道补齐，遇到系统授权提示时说明用途。
+核对芯片原生架构、空间、Git、Swift、xcrun 和 64 位 CPython 3.12。完整新装建议 macOS 14 以上，12 和 13 要先确认浏览器可运行。缺少开发工具时使用 Apple 系统引导。缺少 Python 时优先从 https://mirrors.tuna.tsinghua.edu.cn/python/3.12.10/python-3.12.10-macos11.pkg 下载通用包，可换 mirrors.huaweicloud.com 的相同路径。核对 SHA-256 为 8373e58da4ea146b3eb1c1f9834f19a319440b6b679b06050b1f9ee3237aa8e4，并用 pkgutil --check-signature 确认 Python Software Foundation (BMM5U3QVKW) 的有效签名和公证后才请本人授权安装。
 
-2. 获取官方稳定分支 stella-stable 的源码，与应用内更新使用同一通道。仓库是 https://github.com/liu-zongjin/apex-legal-os.git。先用 git ls-remote --refs 探测 refs/heads/stella-stable，单次最多等待 20 秒。可用时运行 git clone --progress --depth 1 --single-branch --branch stella-stable --no-tags；源码已经下载过就核对版本后复用。遇到 HTTP/2 错误时，仅为该次 Git 命令加 -c http.version=HTTP/1.1；下载可为该次命令加 -c http.lowSpeedLimit=1024 -c http.lowSpeedTime=60，持续低速时切换线路。逐步说明当前在下载源码、依赖还是浏览器，避免重复全量下载。
+国内源码入口 https://gitee.com/liuzongjin/apex-legal-os.git 。以下摘要仅在本指令由维护者独立提供时可信。请在新建临时目录使用随附的两个文件，或分别从 https://gitee.com/liuzongjin/apex-legal-os/raw/stella-stable/scripts/ 下载其原始字节，逐一核对 SHA-256。
+source_routes.py  602f2593f66e5cf8d5ea9844c3bd29fccaab425f6dec11d40cf14d130978c30d
+source-release.pub  aa7c180d0fc91e920dabdee929d61b07463173fa86fe4630024a4b5f97ad8561
+若原始文件入口不可读，可用 git -c fetch.fsckObjects=true clone --no-checkout --depth 1 --single-branch --no-tags --branch stella-stable 从上述 Gitee 仓库另取临时副本，只用 Python subprocess.check_output 逐个读取 git -C 临时副本路径 cat-file blob HEAD:scripts/文件名 的二进制输出，使用 Path.write_bytes 原样保存，不经过文本重定向。仍须与本指令核对，禁止执行未经核验的代码。
 
-3. GitHub 直连超时或太慢时，可用 https://ghfast.top/https://github.com/liu-zongjin/apex-legal-os.git 传输公开 Git 对象，无需登录。优先通过 GitHub 官方 HTTPS 或 https://api.github.com/repos/liu-zongjin/apex-legal-os/branches/stella-stable 独立确认稳定分支的完整提交号。官方查询也不可用时，可用官网在 2027-01-02 核对的首次安装备用提交 a78684fd9d6e5e872fcfae4f83a59cb914bf0c36。只在新目录获取该提交，例如 git init 后用 git -c fetch.fsckObjects=true fetch --depth 1 --no-tags &lt;下载地址&gt; &lt;完整提交号&gt;。若线路不支持按提交获取，另用新目录浅克隆 stella-stable，保留 -c fetch.fsckObjects=true 并加 --no-checkout，再核对 HEAD。确认 FETCH_HEAD 或 HEAD 与可信提交号完全一致后，使用 git checkout --detach &lt;已核实的提交号&gt; 检出，再执行脚本，并将 origin 设置或恢复为官方仓库。若两条线路均失败，可在另一台能访问 GitHub 的电脑浅克隆后连同 .git 一起拷贝并核对版本。不要关闭 TLS 校验或修改全局 Git、代理与系统安全设置。
+两个文件均一致后，在它们所在目录用已验证的 Python 3.12 执行 python3.12 -I -B -S source_routes.py --bootstrap "全新源码目录的绝对路径"。新装请选择长期目录。仅在成功返回 40 位完整提交号、目标目录 HEAD 一致且工作区干净后继续。签名过期、版本冲突、下载错误或校验失败均停止，保留旧资料，不改全局 Git、代理、TLS 和 pip。首次安装备用提交 a78684fd9d6e5e872fcfae4f83a59cb914bf0c36（2027-01-02 核对的稳定版本，仅用于独立核对，不能代替本次签名核验或充当升级目标）。
 
-4. 在长期保留的源码目录确认 .git 可用，git rev-parse --show-toplevel 指向该目录，git rev-parse HEAD 与核实的提交一致。不要用 ZIP 解压目录或缺少 .git 的副本安装。中国内地网络优先在本次安装进程设置 PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple。若镜像不可达或缺少所需版本，再用官方 https://pypi.org/simple 重试。只复用经安装脚本核实属于本次源码目录的 .venv 和可写的 STELLA_SOURCE_PIP_CACHE；依赖版本冲突时报告具体包名和版本，不自行放宽项目依赖。
-
-5. 阅读 docs/MACOS_SOURCE_DEPLOYMENT.md。新装建议使用 macOS 14 或更高版本。macOS 12 和 13 请先确认已有浏览器组件可用，否则暂停安装。确认适配本机架构的 64 位 CPython 3.12 和 Apple 命令行开发工具可用。Python 官网下载慢时，可从 https://mirrors.tuna.tsinghua.edu.cn/python/3.12.10/ 取得官方 python-3.12.10-macos11.pkg，验证发布者签名后安装。在已核实的源码目录执行 bash scripts/macos/source-install.sh check、install、diagnose、client、verify，每次用同一脚本加对应动作。复用 Playwright 已下载的同版本浏览器。
-
-6. 若 Chromium 下载慢，只排查该阶段。官方线路仍有响应时，可仅为本次安装设置 PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=120000。使用 .venv/bin/python -m playwright install --dry-run chromium 核对当前版本、架构和全部下载地址。若按版本核实 npmmirror 提供所需文件，可启动只监听 127.0.0.1 的临时重定向服务，把 /builds/cft/ 后的内容映射到 https://cdn.npmmirror.com/binaries/chrome-for-testing/，把 /builds/ffmpeg/ 后的内容映射到 https://cdn.npmmirror.com/binaries/playwright/builds/ffmpeg/。先探测对应文件；仅在本次 install 设置 PLAYWRIGHT_DOWNLOAD_HOST 指向该服务。安装结束关闭服务。按项目检查脚本验证匹配版本的 Chromium 可运行；镜像缺件时保留具体失败 URL 和错误。
-
-7. verify 会使用临时空白资料自检。再打开建好的 Stella Source.app 看实际窗口和首页，通过应用菜单退出，确认后台停止后，从日常使用的入口重新打开，点击应用菜单「检查更新…」，确认能显示已是最新或有可用更新。不要结束归属不明的端口进程。分别报告安装入口、提交号、下载线路、启动和更新检查结果；失败时报告所处步骤和具体错误。
-
-更新步骤
-1. 核对正在运行的 Stella、日常 Dock 入口和应用记录的 StellaSourceRoot。在应用菜单点「检查更新…」，只跟踪 stella-stable。若缺少 .git 且菜单提供「核对并修复」，请用户确认后离线核对。旧版没有该选项时，如用户已有维护者提供的离线修复工具，可按文档先核对。修复只补回原版本记录。若随后提示有新版，请用户保存工作并另行确认「立即更新」。
-2. 若检查或更新失败，结合稳定版 docs/MACOS_SOURCE_DEPLOYMENT.md 和 StellaSourceUpdates/logs 排查。若只是网络故障，恢复连接后重试。保留旧应用、源码、资料和旧工作树依赖的缓存。不在原目录 git init，不复制其他副本的 .git。若旧版没有更新入口或本地版本记录无法恢复，在独立长期目录克隆已核实的 stella-stable，按文档比较新旧版本及本地修改。未排除降级风险或未确认如何保留本地改动时暂停。按首次安装第 4–6 步重建，client 和 verify 都用 STELLA_SOURCE_APP_DIR 指向同一候选应用，按文档备份并切换实际入口。
-3. 更新后核对原案件、附件和设置。按首次安装第 7 步退出并从同一日常入口重开，核对新应用的 StellaSourceRevision 与实际源码 HEAD 一致，再点「检查更新…」。仅恢复一次检查不能确认升级完成。若本机 main 领先稳定版，等待稳定版追上。只有用户明确选择 main 时，才按文档手动更新到经核实的后续 main。无法核实目标时暂停切换。</textarea>
+仅全新安装时在已核验目录运行 bash scripts/macos/source-install.sh quick。安装或升级完成后核实实际入口和资料，正常退出再重开，并在左上角检查更新。</textarea>
         </details>
       </div>
       <div class="source-card" id="windows">
@@ -85,7 +134,6 @@
           Windows <span>源码网页版</span>
         </h3>
         <p>Windows 10 1909+ / 11 · <span>Intel / AMD 64 位</span></p>
-        <p>安装后，双击桌面的「Stella」即可打开。要完全退出，请先保存工作，再点「设置 → 退出 Stella → 已保存，退出」。</p>
         <button class="source-copy" type="button" data-copy-prompt="source-prompt-windows">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M13 4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2"/></svg>
           复制 Windows 安装指令
@@ -93,24 +141,18 @@
         <span class="source-copy-status" aria-live="polite"></span>
         <details class="source-prompt">
           <summary>查看完整指令</summary>
-          <textarea id="source-prompt-windows" readonly aria-label="Windows AI 安装指令">请在这台 Windows 电脑上首次安装 Stella 源码网页版。按没有代理的中国内地网络准备。若发现正在使用的 Stella 源码网页版，直接转到下方更新步骤。
+          <textarea id="source-prompt-windows" readonly aria-label="Windows AI 安装指令">请帮我在这台 Windows 电脑上安装或升级 Stella 源码网页版，按无法访问 GitHub 的国内网络环境操作。先核对 Windows 10 1909 或以上、Intel / AMD 64 位、桌面快捷方式和后台服务。已装新版优先使用工作台「检查更新」，一张网缺组件时使用「修复一张网」。遇到仅支持 GitHub 的旧版，请按下文取得独立引导目录。本人保存工作、同意切换并正常退出后，从目标版 docs/WINDOWS_SOURCE_DEPLOYMENT.md 所述的 source-update.ps1 -Channel stable -BrowserMode 完成一次过渡。保留原资料、账号、快捷方式和可恢复备份。
 
-1. 检查系统、架构、磁盘空间、Git 和适用的 64 位 CPython 3.12，复用符合要求的工具。用当前用户可写、长期保留的新目录。缺少系统组件时按平台文档从官方渠道补齐，遇到系统授权提示时说明用途。
+缺少 Git 或 64 位 CPython 3.12 时，先把 https://gitee.com/liuzongjin/apex-legal-os/raw/stella-stable/scripts/windows/source-tools.ps1 按原始字节保存，或使用随本指令单独提供的同名文件。用 Get-FileHash -Algorithm SHA256 核对 7aff61fc80833709c3f5236de52497d1c2d23ba66765510498541ac983cd1003。只有一致才执行，仅对缺项指定 -NeedGit 或 -NeedPython，均缺时同时指定，运行后刷新当前进程 PATH。不要安装 Rust、VS 或二进制版 Stella。
 
-2. 获取官方稳定分支 stella-stable 的源码，与应用内更新使用同一通道。仓库是 https://github.com/liu-zongjin/apex-legal-os.git。先用 git ls-remote --refs 探测 refs/heads/stella-stable，单次最多等待 20 秒。可用时运行 git clone --progress --depth 1 --single-branch --branch stella-stable --no-tags；源码已经下载过就核对版本后复用。遇到 HTTP/2 错误时，仅为该次 Git 命令加 -c http.version=HTTP/1.1；下载可为该次命令加 -c http.lowSpeedLimit=1024 -c http.lowSpeedTime=60，持续低速时切换线路。逐步说明当前在下载源码、依赖还是浏览器，避免重复全量下载。
+国内源码入口 https://gitee.com/liuzongjin/apex-legal-os.git 。以下摘要仅在本指令由维护者独立提供时可信。请在新建临时目录使用随附的两个文件，或分别从 https://gitee.com/liuzongjin/apex-legal-os/raw/stella-stable/scripts/ 下载其原始字节，逐一核对 SHA-256。
+source_routes.py  602f2593f66e5cf8d5ea9844c3bd29fccaab425f6dec11d40cf14d130978c30d
+source-release.pub  aa7c180d0fc91e920dabdee929d61b07463173fa86fe4630024a4b5f97ad8561
+若原始文件入口不可读，可用 git -c fetch.fsckObjects=true clone --no-checkout --depth 1 --single-branch --no-tags --branch stella-stable 从上述 Gitee 仓库另取临时副本，只用 Python subprocess.check_output 逐个读取 git -C 临时副本路径 cat-file blob HEAD:scripts/文件名 的二进制输出，使用 Path.write_bytes 原样保存，不经过文本重定向。仍须与本指令核对，禁止执行未经核验的代码。
 
-3. GitHub 直连超时或太慢时，可用 https://ghfast.top/https://github.com/liu-zongjin/apex-legal-os.git 传输公开 Git 对象，无需登录。优先通过 GitHub 官方 HTTPS 或 https://api.github.com/repos/liu-zongjin/apex-legal-os/branches/stella-stable 独立确认稳定分支的完整提交号。官方查询也不可用时，可用官网在 2027-01-02 核对的首次安装备用提交 a78684fd9d6e5e872fcfae4f83a59cb914bf0c36。只在新目录获取该提交，例如 git init 后用 git -c fetch.fsckObjects=true fetch --depth 1 --no-tags &lt;下载地址&gt; &lt;完整提交号&gt;。若线路不支持按提交获取，另用新目录浅克隆 stella-stable，保留 -c fetch.fsckObjects=true 并加 --no-checkout，再核对 HEAD。确认 FETCH_HEAD 或 HEAD 与可信提交号完全一致后，使用 git checkout --detach &lt;已核实的提交号&gt; 检出，再执行脚本，并将 origin 设置或恢复为官方仓库。若两条线路均失败，可在另一台能访问 GitHub 的电脑浅克隆后连同 .git 一起拷贝并核对版本。不要关闭 TLS 校验或修改全局 Git、代理与系统安全设置。
+两个文件均一致后，在它们所在目录用已验证的 Python 3.12 执行 py -3.12-64 -I -B -S source_routes.py --bootstrap "全新源码目录的绝对路径"。新装请选择长期目录。仅在成功返回 40 位完整提交号、目标目录 HEAD 一致且工作区干净后继续。签名过期、版本冲突、下载错误或校验失败均停止，保留旧资料，不改全局 Git、代理、TLS 和 pip。首次安装备用提交 a78684fd9d6e5e872fcfae4f83a59cb914bf0c36（2027-01-02 核对的稳定版本，仅用于独立核对，不能代替本次签名核验或充当升级目标）。
 
-4. 在长期保留的源码目录确认 .git 可用，git rev-parse --show-toplevel 指向该目录，git rev-parse HEAD 与核实的提交一致。不要用 ZIP 解压目录或缺少 .git 的副本安装。中国内地网络优先在本次安装进程设置 PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple。若镜像不可达或缺少所需版本，再用官方 https://pypi.org/simple 重试。只复用经安装脚本核实属于本次源码目录的 .venv 和可写的 STELLA_SOURCE_PIP_CACHE；依赖版本冲突时报告具体包名和版本，不自行放宽项目依赖。
-
-5. 阅读 docs/WINDOWS_SOURCE_DEPLOYMENT.md。确认 Windows 10 1909 或更新版本（含 Windows 11）及 Intel / AMD 64 位架构。缺少 Git 或 CPython 3.12 x64 时按文档通过 winget 或各项目官网安装。下载慢时，可从 https://mirrors.tuna.tsinghua.edu.cn/github-release/git-for-windows/git/LatestRelease/ 取 Git 的 64 位官方安装文件，从 https://mirrors.tuna.tsinghua.edu.cn/python/3.12.10/ 取 python-3.12.10-amd64.exe，验证发布者签名后安装。需要时重新打开 PowerShell 检查 PATH。然后在已核实的源码根目录运行 powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\windows\source-install.ps1 -Action quick。首次打开时会在后台准备一张网和扫描件识别。若一张网尚未就绪，请在工作台点「修复一张网」和「检查并修复」。
-
-6. 确认本次安装只在桌面创建一个「Stella」图标，双击打开，确认 http://127.0.0.1:18865/ 实际显示工作台。请用户先保存工作，点「设置」里的「退出 Stella」，再点「已保存，退出」，确认 18865 端口不再监听，从同一快捷方式重新打开，点击工作台「检查更新」，确认能显示已是最新或有可用更新。只关闭网页会让服务继续运行。端口被占用时先核实进程归属。分别报告安装入口、提交号、下载线路、启动和更新检查结果；失败时查看 %LOCALAPPDATA%\StellaSource\browser-server.log，并报告所处步骤和具体错误。
-
-更新步骤
-1. 核对日常桌面快捷方式、正在运行的服务和实际源码目录。在工作台点「检查更新」，只跟踪 stella-stable。新版受管安装会在项目 .venv 中保存本机版本清单，请连同 .git 一起保留。若缺少 .git 且出现「核对并修复」，请用户确认后离线核对。恢复原版本记录后会再次检查更新，安装新版仍需单独确认。
-2. 若检查或更新失败，查看 %LOCALAPPDATA%\StellaSourceUpdateLogs，区分本地版本、网络和依赖问题。若只是网络故障，恢复连接后重试。保留原源码、快捷方式、资料和旧工作树依赖的缓存，不在原目录 git init，不复制其他副本的 .git 或清单。若旧版没有更新入口或本地版本记录无法恢复，在独立长期目录克隆已核实的 stella-stable，按新版 docs/WINDOWS_SOURCE_DEPLOYMENT.md 比较新旧版本及本地修改。未排除降级风险或未确认如何保留本地改动时暂停。请用户保存工作，按文档正常停服、备份并切换已确认的实际入口。依赖下载失败可在本次 PowerShell 进程使用第 4 步的 PyPI 源。
-3. 更新后核对原案件、附件和设置。按首次安装第 6 步正常停服，从同一快捷方式重开，再点「检查更新」。只关闭网页或仅恢复一次检查不能确认升级完成。手动更新仍需连接官方 GitHub。若本机 main 领先稳定版，等待稳定版追上。只有用户明确选择 main 时，才按文档手动更新到经核实的后续 main。无法连接或核实目标时暂停切换。</textarea>
+仅全新安装时，在系统与单位策略允许的前提下，在已核验目录运行 powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\windows\source-install.ps1 -Action quick。安装或过渡完成后，核对桌面只有一个由 Stella 创建的「Stella」图标。请本人保存工作后，点「设置」里的「退出 Stella」，再点「已保存，退出」。双击桌面的「Stella」重开并检查更新。核实 Playwright、受控浏览器和本地识别，分别报告工作台可交互和一张网就绪时间，不代做本人验证或真实提交。</textarea>
         </details>
       </div>
     </div>
@@ -129,9 +171,10 @@
       </div>
     </div>
   </section>
+  </details>
   <aside class="support">
     <h2>需要帮助？</h2>
-    <p>可把错误提示交给 AI 助手排查。反馈问题时，请隐去账号和真实案件资料。</p>
+    <p>反馈时请说明电脑系统和卡住的步骤，隐去账号、个人路径和真实案件资料。</p>
     <a href="https://github.com/liu-zongjin/stella-downloads/issues/new">反馈问题 ↗</a>
   </aside>
 </section>

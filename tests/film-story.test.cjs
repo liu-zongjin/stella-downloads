@@ -155,3 +155,18 @@ test('update log shows the December 1 and 2 changes in stable and retains older 
   }
   assert.ok(dates.includes('2026-11-17'));
 });
+
+test('portable domestic instructions match both copy buttons and preserve independent checks', () => {
+  const page = read('download.html');
+  const portable = read('stella-cn-install.txt');
+  for (const platform of ['mac', 'windows']) {
+    const text = page.match(new RegExp('<textarea id="source-prompt-' + platform + '"[^>]*>([\\s\\S]*?)</textarea>'))[1];
+    assert.ok(portable.includes(text));
+    assert.match(text, /source_routes\.py  [a-f0-9]{64}\nsource-release\.pub  [a-f0-9]{64}/);
+    assert.ok(text.includes('-I -B -S source_routes.py --bootstrap'));
+    assert.ok(!text.includes('https://github.com/'));
+    assert.ok(text.includes('https://gitee.com/liuzongjin/apex-legal-os.git'));
+    assert.ok(text.includes(platform === 'mac' ? 'bash scripts/macos/source-install.sh quick' : '-Channel stable -BrowserMode'));
+    if (platform === 'windows') assert.match(text, /Get-FileHash -Algorithm SHA256 核对 [a-f0-9]{64}/);
+  }
+});
