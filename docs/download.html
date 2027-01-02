@@ -8,12 +8,10 @@
 <meta name="description" content="复制适合电脑系统的安装指令，让 AI 助手从源码安装 Stella。">
 <link rel="stylesheet" href="analytics-20261021.css">
 <script defer src="analytics-20261031.js?v=20261130-stats"></script>
-<link rel="stylesheet" href="windows-beta-20261031.css?v=20261031">
 <script defer src="source-install.js?v=20261219-4"></script>
 <link rel="stylesheet" href="install-walkthrough.css?v=20261218.2">
 <script defer src="scroll-preview.js?v=1"></script>
 <script defer src="install-walkthrough.js?v=20261218.2"></script>
-<script defer src="windows-beta-20261031.js?v=20261031"></script>
 <link rel="stylesheet" href="typography-20261104.css">
 
 <meta name="theme-color" content="#faf9f7">
@@ -29,16 +27,8 @@
 <section id="download">
   <div class="intro">
     <h1 id="agent-title">安装 Stella</h1>
-    <p>Mac 使用桌面版，Windows 从本机浏览器打开。</p>
+    <p>Windows 浏览器版已发布。首次安装请复制下方指令，发给电脑上的 AI 助手。已安装的用户请打开原来的 Stella，点「检查更新」。</p>
     <a class="skip-demo" href="#install-options">前往安装指令 <span aria-hidden="true">↓</span></a>
-    <aside class="beta-notice" data-windows-beta hidden aria-labelledby="beta-notice-title">
-      <h2 id="beta-notice-title">Windows 源码网页版仍在测试中</h2>
-      <ul>
-        <li>首次安装仅准备浏览器版的基本依赖。法院自动化等功能需要另行安装组件。</li>
-        <li>部分组件可能无法安装或启动，影响相应功能。如有条件，建议日常使用 Mac 版。升级前请备份重要资料。</li>
-      </ul>
-      <p class="beta-notice-link"><a href="#windows">查看 Windows 安装指令</a> · <a href="https://github.com/liu-zongjin/stella-downloads/issues/new">反馈问题 ↗</a></p>
-    </aside>
   </div>
   <section class="source-agent" id="agent-install" aria-labelledby="agent-title">
     <section class="walkthrough" aria-label="安装演示" data-walkthrough>
@@ -73,7 +63,7 @@
 
 2. 获取官方稳定分支 stella-stable 的源码，与应用内更新使用同一通道。仓库是 https://github.com/liu-zongjin/apex-legal-os.git。先用 git ls-remote --refs 探测 refs/heads/stella-stable，单次最多等待 20 秒。可用时运行 git clone --progress --depth 1 --single-branch --branch stella-stable --no-tags；源码已经下载过就核对版本后复用。遇到 HTTP/2 错误时，仅为该次 Git 命令加 -c http.version=HTTP/1.1；下载可为该次命令加 -c http.lowSpeedLimit=1024 -c http.lowSpeedTime=60，持续低速时切换线路。逐步说明当前在下载源码、依赖还是浏览器，避免重复全量下载。
 
-3. GitHub 直连超时或太慢时，可用 https://ghfast.top/https://github.com/liu-zongjin/apex-legal-os.git 传输公开 Git 对象，无需登录。优先通过 GitHub 官方 HTTPS 或 https://api.github.com/repos/liu-zongjin/apex-legal-os/branches/stella-stable 独立确认稳定分支的完整提交号。官方查询也不可用时，可用官网在 2026-12-30 核对的首次安装备用提交 f4dc9fde1562c79ef9e0ed339a4303e5da9d7097。只在新目录获取该提交，例如 git init 后用 git -c fetch.fsckObjects=true fetch --depth 1 --no-tags &lt;下载地址&gt; &lt;完整提交号&gt;。若线路不支持按提交获取，另用新目录浅克隆 stella-stable，保留 -c fetch.fsckObjects=true 并加 --no-checkout，再核对 HEAD。确认 FETCH_HEAD 或 HEAD 与可信提交号完全一致后，使用 git checkout --detach &lt;已核实的提交号&gt; 检出，再执行脚本，并将 origin 设置或恢复为官方仓库。若两条线路均失败，可在另一台能访问 GitHub 的电脑浅克隆后连同 .git 一起拷贝并核对版本。不要关闭 TLS 校验或修改全局 Git、代理与系统安全设置。
+3. GitHub 直连超时或太慢时，可用 https://ghfast.top/https://github.com/liu-zongjin/apex-legal-os.git 传输公开 Git 对象，无需登录。优先通过 GitHub 官方 HTTPS 或 https://api.github.com/repos/liu-zongjin/apex-legal-os/branches/stella-stable 独立确认稳定分支的完整提交号。官方查询也不可用时，可用官网在 2027-01-02 核对的首次安装备用提交 dc663d1577e543d185c17a96b4ab19bfef54960f。只在新目录获取该提交，例如 git init 后用 git -c fetch.fsckObjects=true fetch --depth 1 --no-tags &lt;下载地址&gt; &lt;完整提交号&gt;。若线路不支持按提交获取，另用新目录浅克隆 stella-stable，保留 -c fetch.fsckObjects=true 并加 --no-checkout，再核对 HEAD。确认 FETCH_HEAD 或 HEAD 与可信提交号完全一致后，使用 git checkout --detach &lt;已核实的提交号&gt; 检出，再执行脚本，并将 origin 设置或恢复为官方仓库。若两条线路均失败，可在另一台能访问 GitHub 的电脑浅克隆后连同 .git 一起拷贝并核对版本。不要关闭 TLS 校验或修改全局 Git、代理与系统安全设置。
 
 4. 在长期保留的源码目录确认 .git 可用，git rev-parse --show-toplevel 指向该目录，git rev-parse HEAD 与核实的提交一致。不要用 ZIP 解压目录或缺少 .git 的副本安装。中国内地网络优先在本次安装进程设置 PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple。若镜像不可达或缺少所需版本，再用官方 https://pypi.org/simple 重试。只复用经安装脚本核实属于本次源码目录的 .venv 和可写的 STELLA_SOURCE_PIP_CACHE；依赖版本冲突时报告具体包名和版本，不自行放宽项目依赖。
 
@@ -95,6 +85,7 @@
           Windows <span>源码网页版</span>
         </h3>
         <p>Windows 10 1909+ / 11 · <span>Intel / AMD 64 位</span></p>
+        <p>安装后，双击桌面的「Stella」即可打开。要完全退出，请先保存工作，再点「设置 → 退出 Stella → 已保存，退出」。</p>
         <button class="source-copy" type="button" data-copy-prompt="source-prompt-windows">
           <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M13 4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2"/></svg>
           复制 Windows 安装指令
@@ -108,13 +99,13 @@
 
 2. 获取官方稳定分支 stella-stable 的源码，与应用内更新使用同一通道。仓库是 https://github.com/liu-zongjin/apex-legal-os.git。先用 git ls-remote --refs 探测 refs/heads/stella-stable，单次最多等待 20 秒。可用时运行 git clone --progress --depth 1 --single-branch --branch stella-stable --no-tags；源码已经下载过就核对版本后复用。遇到 HTTP/2 错误时，仅为该次 Git 命令加 -c http.version=HTTP/1.1；下载可为该次命令加 -c http.lowSpeedLimit=1024 -c http.lowSpeedTime=60，持续低速时切换线路。逐步说明当前在下载源码、依赖还是浏览器，避免重复全量下载。
 
-3. GitHub 直连超时或太慢时，可用 https://ghfast.top/https://github.com/liu-zongjin/apex-legal-os.git 传输公开 Git 对象，无需登录。优先通过 GitHub 官方 HTTPS 或 https://api.github.com/repos/liu-zongjin/apex-legal-os/branches/stella-stable 独立确认稳定分支的完整提交号。官方查询也不可用时，可用官网在 2026-12-30 核对的首次安装备用提交 f4dc9fde1562c79ef9e0ed339a4303e5da9d7097。只在新目录获取该提交，例如 git init 后用 git -c fetch.fsckObjects=true fetch --depth 1 --no-tags &lt;下载地址&gt; &lt;完整提交号&gt;。若线路不支持按提交获取，另用新目录浅克隆 stella-stable，保留 -c fetch.fsckObjects=true 并加 --no-checkout，再核对 HEAD。确认 FETCH_HEAD 或 HEAD 与可信提交号完全一致后，使用 git checkout --detach &lt;已核实的提交号&gt; 检出，再执行脚本，并将 origin 设置或恢复为官方仓库。若两条线路均失败，可在另一台能访问 GitHub 的电脑浅克隆后连同 .git 一起拷贝并核对版本。不要关闭 TLS 校验或修改全局 Git、代理与系统安全设置。
+3. GitHub 直连超时或太慢时，可用 https://ghfast.top/https://github.com/liu-zongjin/apex-legal-os.git 传输公开 Git 对象，无需登录。优先通过 GitHub 官方 HTTPS 或 https://api.github.com/repos/liu-zongjin/apex-legal-os/branches/stella-stable 独立确认稳定分支的完整提交号。官方查询也不可用时，可用官网在 2027-01-02 核对的首次安装备用提交 dc663d1577e543d185c17a96b4ab19bfef54960f。只在新目录获取该提交，例如 git init 后用 git -c fetch.fsckObjects=true fetch --depth 1 --no-tags &lt;下载地址&gt; &lt;完整提交号&gt;。若线路不支持按提交获取，另用新目录浅克隆 stella-stable，保留 -c fetch.fsckObjects=true 并加 --no-checkout，再核对 HEAD。确认 FETCH_HEAD 或 HEAD 与可信提交号完全一致后，使用 git checkout --detach &lt;已核实的提交号&gt; 检出，再执行脚本，并将 origin 设置或恢复为官方仓库。若两条线路均失败，可在另一台能访问 GitHub 的电脑浅克隆后连同 .git 一起拷贝并核对版本。不要关闭 TLS 校验或修改全局 Git、代理与系统安全设置。
 
 4. 在长期保留的源码目录确认 .git 可用，git rev-parse --show-toplevel 指向该目录，git rev-parse HEAD 与核实的提交一致。不要用 ZIP 解压目录或缺少 .git 的副本安装。中国内地网络优先在本次安装进程设置 PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple。若镜像不可达或缺少所需版本，再用官方 https://pypi.org/simple 重试。只复用经安装脚本核实属于本次源码目录的 .venv 和可写的 STELLA_SOURCE_PIP_CACHE；依赖版本冲突时报告具体包名和版本，不自行放宽项目依赖。
 
-5. 阅读 docs/WINDOWS_SOURCE_DEPLOYMENT.md。确认 Windows 10 1909 或更新版本（含 Windows 11）及 Intel / AMD 64 位架构。缺少 Git 或 CPython 3.12 x64 时按文档通过 winget 或各项目官网安装。下载慢时，可从 https://mirrors.tuna.tsinghua.edu.cn/github-release/git-for-windows/git/LatestRelease/ 取 Git 的 64 位官方安装文件，从 https://mirrors.tuna.tsinghua.edu.cn/python/3.12.10/ 取 python-3.12.10-amd64.exe，验证发布者签名后安装。需要时重新打开 PowerShell 检查 PATH。然后在已核实的源码根目录运行 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\windows\source-install.ps1 -Action quick。只安装浏览器模式所需依赖。跳过 Rust、Visual C++ 构建工具、WebView2 Runtime 和法院自动化 Chromium。需要使用法院浏览器自动化时，再按文档运行 install-browser。
+5. 阅读 docs/WINDOWS_SOURCE_DEPLOYMENT.md。确认 Windows 10 1909 或更新版本（含 Windows 11）及 Intel / AMD 64 位架构。缺少 Git 或 CPython 3.12 x64 时按文档通过 winget 或各项目官网安装。下载慢时，可从 https://mirrors.tuna.tsinghua.edu.cn/github-release/git-for-windows/git/LatestRelease/ 取 Git 的 64 位官方安装文件，从 https://mirrors.tuna.tsinghua.edu.cn/python/3.12.10/ 取 python-3.12.10-amd64.exe，验证发布者签名后安装。需要时重新打开 PowerShell 检查 PATH。然后在已核实的源码根目录运行 powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\windows\source-install.ps1 -Action quick。首次打开时会在后台准备一张网和扫描件识别。若一张网尚未就绪，请在工作台点「修复一张网」和「检查并修复」。
 
-6. 打开桌面的 Stella Source (Browser)，确认 http://127.0.0.1:18865/ 实际显示工作台。双击桌面「退出 Stella」，确认 18865 端口不再监听，从同一快捷方式重新打开，点击工作台「检查更新」，确认能显示已是最新或有可用更新。只关闭网页会让服务继续运行。端口被占用时先核实进程归属。分别报告安装入口、提交号、下载线路、启动和更新检查结果；失败时查看 %LOCALAPPDATA%\StellaSource\browser-server.log，并报告所处步骤和具体错误。
+6. 确认本次安装只在桌面创建一个「Stella」图标，双击打开，确认 http://127.0.0.1:18865/ 实际显示工作台。请用户先保存工作，点「设置」里的「退出 Stella」，再点「已保存，退出」，确认 18865 端口不再监听，从同一快捷方式重新打开，点击工作台「检查更新」，确认能显示已是最新或有可用更新。只关闭网页会让服务继续运行。端口被占用时先核实进程归属。分别报告安装入口、提交号、下载线路、启动和更新检查结果；失败时查看 %LOCALAPPDATA%\StellaSource\browser-server.log，并报告所处步骤和具体错误。
 
 更新步骤
 1. 核对日常桌面快捷方式、正在运行的服务和实际源码目录。在工作台点「检查更新」，只跟踪 stella-stable。新版受管安装会在项目 .venv 中保存本机版本清单，请连同 .git 一起保留。若缺少 .git 且出现「核对并修复」，请用户确认后离线核对。恢复原版本记录后会再次检查更新，安装新版仍需单独确认。
