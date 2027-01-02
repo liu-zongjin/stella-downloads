@@ -4,11 +4,11 @@
 核对芯片原生架构、空间、Git、Swift、xcrun 和 64 位 CPython 3.12。完整新装建议 macOS 14 以上，12 和 13 要先确认浏览器可运行。缺少开发工具时使用 Apple 系统引导。缺少 Python 时优先从 https://mirrors.tuna.tsinghua.edu.cn/python/3.12.10/python-3.12.10-macos11.pkg 下载通用包，可换 mirrors.huaweicloud.com 的相同路径。核对 SHA-256 为 8373e58da4ea146b3eb1c1f9834f19a319440b6b679b06050b1f9ee3237aa8e4，并用 pkgutil --check-signature 确认 Python Software Foundation (BMM5U3QVKW) 的有效签名和公证后才请本人授权安装。
 
 国内源码入口 https://gitee.com/liuzongjin/apex-legal-os.git 。以下摘要仅在本指令由维护者独立提供时可信。请在新建临时目录使用随附的两个文件，或分别从 https://gitee.com/liuzongjin/apex-legal-os/raw/stella-stable/scripts/ 下载其原始字节，逐一核对 SHA-256。
-source_routes.py  b641fe092deb646740b53fbb0675c24bda95f0252c35f47238c3ee9865cd1c9e
+source_routes.py  e1970caf4b67e74991a7e37f3cb53f1e9f02d215c0220ab14780e6182a78540e
 source-release.pub  aa7c180d0fc91e920dabdee929d61b07463173fa86fe4630024a4b5f97ad8561
 若原始文件入口不可读，可用 git -c fetch.fsckObjects=true clone --no-checkout --depth 1 --single-branch --no-tags --branch stella-stable 从上述 Gitee 仓库另取临时副本，只用 Python subprocess.check_output 逐个读取 git -C 临时副本路径 cat-file blob HEAD:scripts/文件名 的二进制输出，使用 Path.write_bytes 原样保存，不经过文本重定向。仍须与本指令核对，禁止执行未经核验的代码。
 
-两个文件均一致后，在它们所在目录用已验证的 Python 3.12 执行 python3.12 -I -B -S source_routes.py --bootstrap "全新源码目录的绝对路径"。新装请选择长期目录。仅在成功返回 40 位完整提交号、目标目录 HEAD 一致且工作区干净后继续。签名过期、版本冲突、下载错误或校验失败均停止，保留旧资料，不改全局 Git、代理、TLS 和 pip。首次安装备用提交 7b51b3ec2ba730ff01c0f71e1652bbf711a61924（2027-01-02 核对的稳定版本，仅用于独立核对，不能代替本次签名核验或充当升级目标）。
+两个文件均一致后，在它们所在目录用已验证的 Python 3.12 执行 python3.12 -I -B -S source_routes.py --bootstrap "全新源码目录的绝对路径"。新装请选择长期目录。仅在成功返回 40 位完整提交号、目标目录 HEAD 一致且工作区干净后继续。签名过期、版本冲突、下载错误或校验失败均停止，保留旧资料，不改全局 Git、代理、TLS 和 pip。首次安装备用提交 d4f807bf764d3b3b5d7b944e2201e6b455f18fc8（2027-01-02 核对的稳定版本，仅用于独立核对，不能代替本次签名核验或充当升级目标）。
 
 仅全新安装时在已核验目录运行 bash scripts/macos/source-install.sh quick。安装或升级完成后核实实际入口和资料，正常退出再重开，并在左上角检查更新。
 
@@ -18,10 +18,10 @@ source-release.pub  aa7c180d0fc91e920dabdee929d61b07463173fa86fe4630024a4b5f97ad
 缺少 Git 或 64 位 CPython 3.12 时，先把 https://gitee.com/liuzongjin/apex-legal-os/raw/stella-stable/scripts/windows/source-tools.ps1 按原始字节保存，或使用随本指令单独提供的同名文件。用 Get-FileHash -Algorithm SHA256 核对 7aff61fc80833709c3f5236de52497d1c2d23ba66765510498541ac983cd1003。只有一致才执行，仅对缺项指定 -NeedGit 或 -NeedPython，均缺时同时指定，运行后刷新当前进程 PATH。不要安装 Rust、VS 或二进制版 Stella。
 
 国内源码入口 https://gitee.com/liuzongjin/apex-legal-os.git 。以下摘要仅在本指令由维护者独立提供时可信。请在新建临时目录使用随附的两个文件，或分别从 https://gitee.com/liuzongjin/apex-legal-os/raw/stella-stable/scripts/ 下载其原始字节，逐一核对 SHA-256。
-source_routes.py  b641fe092deb646740b53fbb0675c24bda95f0252c35f47238c3ee9865cd1c9e
+source_routes.py  e1970caf4b67e74991a7e37f3cb53f1e9f02d215c0220ab14780e6182a78540e
 source-release.pub  aa7c180d0fc91e920dabdee929d61b07463173fa86fe4630024a4b5f97ad8561
 若原始文件入口不可读，可用 git -c fetch.fsckObjects=true clone --no-checkout --depth 1 --single-branch --no-tags --branch stella-stable 从上述 Gitee 仓库另取临时副本，只用 Python subprocess.check_output 逐个读取 git -C 临时副本路径 cat-file blob HEAD:scripts/文件名 的二进制输出，使用 Path.write_bytes 原样保存，不经过文本重定向。仍须与本指令核对，禁止执行未经核验的代码。
 
-两个文件均一致后，在它们所在目录用已验证的 Python 3.12 执行 py -3.12-64 -I -B -S source_routes.py --bootstrap "全新源码目录的绝对路径"。新装请选择长期目录。仅在成功返回 40 位完整提交号、目标目录 HEAD 一致且工作区干净后继续。签名过期、版本冲突、下载错误或校验失败均停止，保留旧资料，不改全局 Git、代理、TLS 和 pip。首次安装备用提交 7b51b3ec2ba730ff01c0f71e1652bbf711a61924（2027-01-02 核对的稳定版本，仅用于独立核对，不能代替本次签名核验或充当升级目标）。
+两个文件均一致后，在它们所在目录用已验证的 Python 3.12 执行 py -3.12-64 -I -B -S source_routes.py --bootstrap "全新源码目录的绝对路径"。新装请选择长期目录。仅在成功返回 40 位完整提交号、目标目录 HEAD 一致且工作区干净后继续。签名过期、版本冲突、下载错误或校验失败均停止，保留旧资料，不改全局 Git、代理、TLS 和 pip。首次安装备用提交 d4f807bf764d3b3b5d7b944e2201e6b455f18fc8（2027-01-02 核对的稳定版本，仅用于独立核对，不能代替本次签名核验或充当升级目标）。
 
 仅全新安装时，在系统与单位策略允许的前提下，在已核验目录运行 powershell -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\windows\source-install.ps1 -Action quick。安装或过渡完成后，核对桌面只有一个由 Stella 创建的「Stella」图标。请本人保存工作后，点「设置」里的「退出 Stella」，再点「已保存，退出」。双击桌面的「Stella」重开并检查更新。核实 Playwright、受控浏览器和本地识别，分别报告工作台可交互和一张网就绪时间，不代做本人验证或真实提交。
